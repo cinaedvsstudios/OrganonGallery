@@ -27,6 +27,11 @@ jobs:
           node --check app.js
           node --check zip-download.js
           node verify/downloads.cjs
+      - name: Verify the four restored templates in Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install chromium
+          node verify/browser.cjs
       - name: Save generated package sources for offline local use
         if: contains(github.event.head_commit.message, '[sync-gallery-assets]')
         run: |

@@ -1,8 +1,8 @@
 # Dynamic download consolidation — 2026-12-10
 
 - Overview, Workspace, Data Room and Pocket Panel are now marked downloadable; the builder retains their original inline renderer and helper code. Pocket Panel includes the same native Manifest V3 packaging pattern as other toolbar popups, without site permissions.
-- Build one browser source package per template (46 total). The existing browser ZIP writer applies the selected palette and style at download time; no static palette ZIP generation is needed. The 882 legacy archives remain in Git until dynamic package verification succeeds.
-- Added deployment verification for all 46 dynamic ZIPs, 21 palettes, instructions, manifest, referenced assets and bootstrap syntax. Actual browser interaction and native Chrome installation still need confirmation. Historical progress below is retained for context; older counts/paths are superseded.
+- Build one browser source package per template (46 total). The existing browser ZIP writer applies the selected palette and style at download time; no static palette ZIP generation is needed. All 882 legacy static ZIP archives were removed from the current Git tree after automated dynamic download verification passed; prior versions remain in Git history.
+- GitHub Actions run 48432916170 successfully built and verified all 46 dynamic ZIPs, all 21 palettes, instructions, manifests, referenced assets and bootstrap syntax, then committed all 46 source packages (f8eb4d1). The custom Pages deploy step failed to locate its uploaded artifact; the separate GitHub Pages branch build was triggered. Added Chromium smoke tests in verify/browser.cjs for real gallery ZIP downloads, palette selection and desktop/mobile standalone interactions, including the native Pocket Panel popup HTML; results must be checked before declaring browser acceptance. Actual Chrome-profile installation is not performed. Historical progress below is retained for context; older counts/paths are superseded.
 
 # OrganonGallery — progress and continuation plan
 
