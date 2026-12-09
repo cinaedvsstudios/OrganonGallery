@@ -1,3 +1,9 @@
+# Dynamic download consolidation — 2026-12-10
+
+- Overview, Workspace, Data Room and Pocket Panel are now marked downloadable; the builder retains their original inline renderer and helper code. Pocket Panel includes the same native Manifest V3 packaging pattern as other toolbar popups, without site permissions.
+- Build one browser source package per template (46 total). The existing browser ZIP writer applies the selected palette and style at download time; no static palette ZIP generation is needed. The 882 legacy archives remain in Git until dynamic package verification succeeds.
+- Added deployment verification for all 46 dynamic ZIPs, 21 palettes, instructions, manifest, referenced assets and bootstrap syntax. Actual browser interaction and native Chrome installation still need confirmation. Historical progress below is retained for context; older counts/paths are superseded.
+
 # OrganonGallery — progress and continuation plan
 
 ## 11 NEW UI/UX STARTERS — 2026-11-20

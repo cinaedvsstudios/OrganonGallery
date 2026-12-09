@@ -63,7 +63,7 @@ PROFILES = {
     'pocket-panel': (
         'index.html',
         'What should each setting toggle control, and what is the note used for? Should preferences/notes persist locally, sync through Chrome, or be exported? Is any interaction with the active tab needed? Should it stay a compact toolbar popup?',
-        'Pocket Panel is currently a preview-only UI study with toggles and a note field; it has no native downloadable extension package. Do not represent it as an installed or connected extension.'),
+        'Preserve the compact toolbar popup, three working preference toggles, note field, Save note feedback and settings dialog. The native Manifest V3 popup requires no site permissions. Preferences and notes are demonstration state only; no persistent storage or active-tab integration is implemented.'),
     'usage-analytics': (
         'collection.js',
         'What does one query/activity row represent, where does it come from, and how are total, daily average and peak calculated? Which date range, timezone and weekend rules apply? What labels and units belong on bar/line/area/pie/ring charts, and which columns should the export contain?',
@@ -136,9 +136,9 @@ PROFILES = {
         'registry-reports.js',
         'What registry entities and country/city/classification/origin/status values are required? Define the five filters, edit/add/delete rules, validation and sorting. What is the country/location relationship and duplicate key? Should imports merge or replace, what does reset restore, and what scope should CSV/JSON exports include?',
         'Preserve combinable filters, sortable results, country/location forms, JSON import/export/reset and filtered CSV export. Treat imported strings as data and validate the schema.'),
-    'overview': ('index.html', 'Which summary metrics, activity sources and period rules are needed?', 'Preview-only dashboard study; no downloadable package yet.'),
-    'workspace': ('index.html', 'Which task columns, fields, move rules and persistence are needed?', 'Preview-only task-board study; no downloadable package yet.'),
-    'data-room': ('index.html', 'Which record schema, keys, data source and edit permissions are needed?', 'Preview-only database study; no downloadable package yet.'),
+    'overview': ('index.html', 'Which summary metrics, activity sources and period rules are needed?', 'Preserve the sidebar, three summary cards, weekly activity chart with clickable bars and period selector, recent-activity dialog and File/Edit/View menus. Values are sample data, not live analytics.'),
+    'workspace': ('index.html', 'Which task columns, fields, move rules and persistence are needed?', 'Preserve the three task columns, Add task prompt, move actions cycling between stages, reset and focus controls. Tasks are session-only sample data; Save demonstrates feedback rather than persistence.'),
+    'data-room': ('index.html', 'Which record schema, keys, data source and edit permissions are needed?', 'Preserve searchable records, add and delete actions, schema dialog, reset and focus controls. Records are session-only demo data; no real database or persistence is connected.'),
 }
 
 PROFILES.update({

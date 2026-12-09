@@ -108,7 +108,8 @@ window.ORGANON_CATALOG = [
       "Interactive chart and period selector",
       "Summary cards & sample activity",
       "Responsive dashboard layout"
-    ]
+    ],
+    "ready": true
   },
   {
     "id": "workspace",
@@ -123,7 +124,8 @@ window.ORGANON_CATALOG = [
       "Add and move sample tasks",
       "File, Edit, View menus",
       "Responsive workspace layout"
-    ]
+    ],
+    "ready": true
   },
   {
     "id": "data-room",
@@ -138,7 +140,8 @@ window.ORGANON_CATALOG = [
       "Add & delete demo records",
       "Table and schema views",
       "Local demo data; no database connection"
-    ]
+    ],
+    "ready": true
   },
   {
     "id": "pocket-panel",
@@ -153,7 +156,8 @@ window.ORGANON_CATALOG = [
       "Working settings toggles",
       "Sample note & save action",
       "Preview of UI; no extension permissions"
-    ]
+    ],
+    "ready": true
   },
   {
     "id": "record-admin",
