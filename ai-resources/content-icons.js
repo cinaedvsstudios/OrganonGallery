@@ -6,8 +6,8 @@ const lib=window.OrganonIcons;if(!lib)return;
 const valid=new Set(lib.all.map(i=>i.id));
 const routes={"ai-start":"idea","ai-method":"workflow","ai-templates":"local-files","ai-template":"reading","ai-wizard":"compass","ai-solutions":"puzzle","ai-workflows":"automation","ai-workspace":"progress","ai-google-workspace":"cloud-storage","ai-courses":"learning","ai-course":"learning","ai-recommendations":"reading","project-prompt":"prompt","ai-prompt":"prompt","basket":"delivery"};
 const groups={
- "idea":["Turn an idea into a project.","AI as your project partner","You can start small","Start with a working example","What would you like to achieve?","Ready to begin"],
- "workflow":["The methodology","One flexible lifecycle","Hybrid by design","A flexible hybrid method","Workflow and process","Workflow gallery","Framework that adapts","A framework that adapts"],
+ "idea":["What would you like to do?","Start a project","Turn an idea into a project.","AI as your project partner","You can start small","Start with a working example","What would you like to achieve?","Ready to begin"],
+ "workflow":["Organon in practice — this Gallery","The methodology","One flexible lifecycle","Hybrid by design","A flexible hybrid method","Workflow and process","Workflow gallery","Framework that adapts","A framework that adapts"],
  "project-plan":["HERMES","Project planning","Detailed project plan","Project management methods used","Project plan","Main design","Plan a small project"],
  "research":["The origins of the methodology","Double Diamond","Double Diamond — exploration and delivery","Research and comparison","Research and discovery","Research, then choose","Research changes the plan","Research","Understand before building","Examples from higher education and startup programmes"],
  "iteration":["Lean and agile","Why iterate?","Review & iteration","Check the real result","Reviewable versions and real acceptance","Reviewed"],
@@ -25,7 +25,7 @@ const groups={
  "data-model":["Data model","Organise a dataset","Static JSON-driven interface","Incremental structured data and deterministic processing","Canonical content plus generated indexes"],
  "analytics":["ChatGPT Advanced Data Analysis","Data collection and analysis"],
  "automation":["Repeatable automation","Generative AI Automation","External job identity and recovery","Workflow gallery"],
- "design":["Creative production","Exact template and reference preservation","Using Organon design templates","Browse the design gallery","Choose colour and style","Add useful elements","Select a base design","Add one element","Additional elements","Illustrations"],
+ "design":["Create something","Creative production","Exact template and reference preservation","Using Organon design templates","Browse the design gallery","Choose colour and style","Add useful elements","Select a base design","Add one element","Additional elements","Illustrations"],
  "code":["Build a small tool","Simple web tool and local state","Build Anything with AI — No Code Required","Chat versus execution"],
  "team":["Parallel workstreams","Worker coordination"],
  "decision":["Decision register","Decisions","Choose the right level"],
@@ -39,8 +39,8 @@ const groups={
  "database":["Humans and AI can use the same catalogue"],
  "puzzle":["An adaptable approach","Proven solutions","Add modules without starting over","Staged migration and compatible formats","AI project framework","Included solution patterns"],
  "security":["Private and public separation","Trustworthy Generative AI"],
- "delivery":["Your selected package","Package summary","Download package","Build your package","Completion and handover"],
- "learning":["Learn with Organon","Further learning","Build your skills beyond Organon.","Alternative specializations and Google learning","Become a more capable AI project partner.","Using Organon project management templates","AI project management — from idea to result","ChatGPT for Project Management — Leveraging AI for Success","Try the Workspace example"],
+ "delivery":["Your package is ready. What next?","Your selected package","Package summary","Download package","Build your package","Completion and handover"],
+ "learning":["Learn about AI","Learn with Organon","Further learning","Build your skills beyond Organon.","Alternative specializations and Google learning","Become a more capable AI project partner.","Using Organon project management templates","AI project management — from idea to result","ChatGPT for Project Management — Leveraging AI for Success","Try the Workspace example"],
  "trophy":["Module A complete","Practice module complete"],
  "looking":["GPT Vision: Seeing the World through Generative AI"],
  "balance":["Use a separate project framework when useful"],
