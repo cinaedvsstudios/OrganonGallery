@@ -8,7 +8,44 @@ let category='all',search='',sort='featured',selectedTheme='original',device='de
 let galleryPaletteState;
 const main=document.querySelector('#main');
 let selectedStyle={...window.ORGANON_STYLES.default};
-function previewUrl(t){return './previews/demo.html?'+new URLSearchParams({kind:t.kind,theme:selectedTheme,template:t.id,appearance:JSON.stringify(selectedStyle)})}
+const elementSettings=new Map();
+function elementSettingsFor(t){
+ if(!window.OrganonElementConfig.schema(t.kind).length)return null;
+ if(!elementSettings.has(t.id))elementSettings.set(t.id,window.OrganonElementConfig.normalize(t.kind));
+ return elementSettings.get(t.id);
+}
+function previewUrl(t){
+ const params=new URLSearchParams({kind:t.kind,theme:selectedTheme,template:t.id,appearance:JSON.stringify(selectedStyle)});
+ const settings=elementSettingsFor(t);if(settings)params.set('element_config',JSON.stringify(settings));
+ return './previews/demo.html?'+params;
+}
+function elementConfigMarkup(t){
+ const settings=elementSettingsFor(t);if(!settings)return '';
+ return '<details class="element-config" id="element-config" hidden><summary>Element configuration</summary><div class="element-config-fields">'+window.OrganonElementConfig.schema(t.kind).map(f=>{
+  const id='element-option-'+f.key,v=settings[f.key];
+  if(f.type==='checkbox')return '<label class="element-config-check" for="'+id+'"><input id="'+id+'" data-element-setting="'+f.key+'" type="checkbox" '+(v?'checked':'')+'>'+f.label+'</label>';
+  if(f.type==='range')return '<label for="'+id+'">'+f.label+' <output id="'+id+'-value">'+v+'</output><input id="'+id+'" data-element-setting="'+f.key+'" type="range" min="'+f.min+'" max="'+f.max+'" step="'+f.step+'" value="'+v+'"></label>';
+  if(f.type==='text')return '<label for="'+id+'">'+f.label+'<input id="'+id+'" data-element-setting="'+f.key+'" type="url" placeholder="https://…" value="'+String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'"></label>';
+  return '<label for="'+id+'">'+f.label+'<select id="'+id+'" data-element-setting="'+f.key+'">'+f.choices.map(([value,label])=>'<option value="'+value+'" '+(String(value)===String(v)?'selected':'')+'>'+label+'</option>').join('')+'</select></label>';
+ }).join('')+'</div></details>';
+}
+function bindElementConfig(t,frame){
+ const box=document.querySelector('#element-config');if(!box)return;
+ box.querySelectorAll('[data-element-setting]').forEach(input=>{
+  if(input.type==='range')input.oninput=()=>document.querySelector('#'+input.id+'-value').textContent=input.value;
+  input.onchange=()=>{
+   const value=input.type==='checkbox'?input.checked:input.type==='range'?Number(input.value):input.value;
+   elementSettings.set(t.id,window.OrganonElementConfig.normalize(t.kind,{...elementSettingsFor(t),[input.dataset.elementSetting]:value}));
+   if(input.type==='url')input.value=elementSettingsFor(t)[input.dataset.elementSetting];
+   frame.src=previewUrl(t);
+  };
+ });
+}
+function syncElementFullscreen(){
+ const panel=document.querySelector('#preview-panel'),config=document.querySelector('#element-config'),btn=document.querySelector('#fullscreen span');
+ const active=!!panel&&(document.fullscreenElement===panel||panel.classList.contains('element-fullscreen'));
+ if(config)config.hidden=!active;if(btn)btn.textContent=active?'Exit fullscreen':'Fullscreen';
+}
 function syncPreview(){const frame=document.querySelector('#preview');if(!frame)return;frame.contentWindow.postMessage({type:'organon-theme',theme:selectedTheme},location.protocol==='file:'?'*':location.origin);frame.contentWindow.postMessage({type:'organon-style',settings:selectedStyle},location.protocol==='file:'?'*':location.origin)}
 function persist(){try{localStorage.setItem('organon-saved',JSON.stringify([...saved]))}catch{}}
 function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),3000)}
@@ -60,13 +97,13 @@ function renderGallery(){nav();const title=categories.find(c=>c[0]===category)[2
 function downloadStem(t){return (t.category==='elements'?'additional-element-':'')+t.id}
 function renderDetail(t){
  nav();document.querySelector('#page-title').textContent=t.name;
- const download=document.querySelector('#top-download');download.hidden=!t.ready;download.onclick=async e=>{e.preventDefault();download.disabled=true;download.textContent='Preparing ZIP…';try{const blob=await window.createStyledDownload(t.id,selectedTheme,selectedStyle);const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=downloadStem(t)+'-'+selectedTheme+'.zip';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('ZIP includes build instructions, palette and style.')}catch(error){notify(error.message)}finally{download.disabled=false;download.textContent='Download ZIP'}};
- main.innerHTML=`<button class="back-button" id="back">${icon('back')} Back to collection</button>${t.ready?'':'<p class="study-caption">Interactive layout study. Download not available yet.</p>'}<section class="preview-panel" id="preview-panel" aria-label="Interactive template preview"><div class="preview-toolbar"><span class="preview-title">Live preview</span><div class="device-controls">${[['desktop','desktop','100%'],['tablet','tablet','768px'],['mobile','mobile','375px']].map(([id,ico,width])=>`<button class="device-button ${device===id?'active':''}" data-device="${id}" data-width="${width}" aria-label="${id} preview" aria-pressed="${device===id}" title="${id} preview">${icon(ico)}</button>`).join('')}</div><button class="button" id="fullscreen">${icon('fullscreen')} <span>Fullscreen</span></button></div><div class="preview-viewport"><iframe id="preview" title="${t.name} interactive preview" src="${previewUrl(t)}" allow="geolocation" sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-forms"></iframe></div></section>`;
+ const download=document.querySelector('#top-download');download.hidden=!t.ready;download.onclick=async e=>{e.preventDefault();download.disabled=true;download.textContent='Preparing ZIP…';try{const blob=await window.createStyledDownload(t.id,selectedTheme,selectedStyle,elementSettingsFor(t));const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=downloadStem(t)+'-'+selectedTheme+'.zip';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('ZIP includes build instructions, palette and style.')}catch(error){notify(error.message)}finally{download.disabled=false;download.textContent='Download ZIP'}};
+ main.innerHTML=`<button class="back-button" id="back">${icon('back')} Back to collection</button>${t.ready?'':'<p class="study-caption">Interactive layout study. Download not available yet.</p>'}<section class="preview-panel" id="preview-panel" aria-label="Interactive template preview"><div class="preview-toolbar"><span class="preview-title">Live preview</span><div class="device-controls">${[['desktop','desktop','100%'],['tablet','tablet','768px'],['mobile','mobile','375px']].map(([id,ico,width])=>`<button class="device-button ${device===id?'active':''}" data-device="${id}" data-width="${width}" aria-label="${id} preview" aria-pressed="${device===id}" title="${id} preview">${icon(ico)}</button>`).join('')}</div><button class="button" id="fullscreen">${icon('fullscreen')} <span>Fullscreen</span></button></div><div class="preview-viewport"><iframe id="preview" title="${t.name} interactive preview" src="${previewUrl(t)}" allow="geolocation" sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-forms${window.OrganonElementConfig.schema(t.kind).some(f=>f.key==='imageLink')?' allow-popups':''}"></iframe></div>${elementConfigMarkup(t)}</section>`;
  document.querySelector('#back').onclick=()=>{location.hash=''};
- const frame=document.querySelector('#preview');frame.style.width=device==='mobile'?'375px':device==='tablet'?'768px':'100%';frame.onload=syncPreview;
+ const frame=document.querySelector('#preview');frame.style.width=device==='mobile'?'375px':device==='tablet'?'768px':'100%';frame.onload=syncPreview;bindElementConfig(t,frame);
  document.querySelectorAll('[data-device]').forEach(b=>b.onclick=()=>{device=b.dataset.device;frame.style.width=b.dataset.width;document.querySelectorAll('[data-device]').forEach(el=>{el.classList.toggle('active',el===b);el.setAttribute('aria-pressed',el===b)})});
- document.querySelector('#fullscreen').onclick=async()=>{const panel=document.querySelector('#preview-panel');if(document.fullscreenElement){await document.exitFullscreen();return}try{if(!panel.requestFullscreen)throw Error('Unsupported');await panel.requestFullscreen()}catch{window.open(`${previewUrl(t)}`,'_blank','noopener')}};
- document.onfullscreenchange=()=>{const btn=document.querySelector('#fullscreen span');if(btn)btn.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'};
+ document.querySelector('#fullscreen').onclick=async()=>{const panel=document.querySelector('#preview-panel');if(panel.classList.contains('element-fullscreen')){panel.classList.remove('element-fullscreen');syncElementFullscreen();return}if(document.fullscreenElement){await document.exitFullscreen();return}try{if(!panel.requestFullscreen)throw Error('Unsupported');await panel.requestFullscreen()}catch{if(elementSettingsFor(t)){panel.classList.add('element-fullscreen');syncElementFullscreen()}else window.open(`${previewUrl(t)}`,'_blank','noopener')}};
+ document.onfullscreenchange=syncElementFullscreen;
 }
 function renderPaletteMenu(){
  applyGalleryPalette();

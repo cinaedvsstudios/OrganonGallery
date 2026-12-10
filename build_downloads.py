@@ -39,6 +39,7 @@ for slug, kind in templates:
     else:
         html = html[:start] + escape_helper + '\n' + kind + '();\n' + html[dispatch.end():]
     html = html.replace('showTemplateDetails();','').replace('<script src="../catalog.js"></script>','')
+    html = html.replace('<script src="./demo-images.js"></script>', '')
     html = html.replace('../palettes.js', './palettes.js')
     html = html.replace('../styles.js', './styles.js')
     asset_group = 'websites' if kind in ['editorial', 'panorama'] else 'elements' if kind in ['navigation', 'gallery', 'controls'] else None
@@ -50,7 +51,7 @@ for slug, kind in templates:
     archive.writestr(f'{folder}/index.html', html)
     archive.writestr(f'{folder}/palettes.js', registry)
     archive.writestr(f'{folder}/styles.js',(ROOT/'styles.js').read_text(encoding='utf-8'))
-    for filename in ['collection.css','collection.js','extras.css','extras.js','appearance.css','appearance.js','style-config.js','interaction-fixes.css','interaction-fixes.js','registry-reports.css','registry-reports.js','additions.css','additions-web.js','additions-tools.js']:
+    for filename in ['collection.css','collection.js','extras.css','extras.js','appearance.css','appearance.js','style-config.js','interaction-fixes.css','interaction-fixes.js','registry-reports.css','registry-reports.js','additions.css','additions-web.js','additions-tools.js','element-config.js','element-config.css']:
         archive.writestr(f'{folder}/{filename}',(ROOT/'previews'/filename).read_text(encoding='utf-8'))
     if asset_group:
         for suffix in ['css', 'js']:
@@ -68,7 +69,7 @@ for slug, kind in templates:
         html = re.sub(r'<script>.*?</script>','<script src="./bootstrap.js"></script>',html,flags=re.S)
         archive.writestr(f'{folder}/extension/index.html',html)
         archive.writestr(f'{folder}/extension/bootstrap.js',bootstrap)
-        assets=['palettes.js','styles.js','collection.js','collection.css','extras.css','extras.js','appearance.css','appearance.js','style-config.js','interaction-fixes.css','interaction-fixes.js','registry-reports.css','registry-reports.js','additions.css','additions-web.js','additions-tools.js']
+        assets=['palettes.js','styles.js','collection.js','collection.css','extras.css','extras.js','appearance.css','appearance.js','style-config.js','interaction-fixes.css','interaction-fixes.js','registry-reports.css','registry-reports.js','additions.css','additions-web.js','additions-tools.js','element-config.js','element-config.css']
         for filename in assets:
             data=registry if filename=='palettes.js' else (ROOT/'styles.js').read_text(encoding='utf-8') if filename=='styles.js' else (ROOT/'previews'/filename).read_text(encoding='utf-8')
             archive.writestr(f'{folder}/extension/{filename}',data)

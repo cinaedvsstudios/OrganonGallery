@@ -83,7 +83,8 @@ function smartFileUpload(){
 }
 
 function bottomSheetDrawer(){
-  let side='bottom',snap='medium',open=false,startY=0;
+  const config=window.OrganonElementConfig.read('bottomSheetDrawer');
+  let side=config.placement,snap=config.size,open=false,startY=0;
   ogxMount('Bottom sheet & drawer','Open a draggable mobile sheet or a sliding side drawer without leaving the page.',`<div class="ogx-sheet-example"><div class="ogx-sheet-controls"><h2>Overlay layout demo</h2><p>Choose a panel placement, then experiment with its size and dismissal behavior.</p><div class="ogx-toolrow"><button class="btn primary" id="ogx-sheet-open">Open panel</button><button class="btn" data-sheet-side="bottom">Bottom sheet</button><button class="btn" data-sheet-side="right">Side drawer</button></div></div><div class="ogx-sheet-device"><header><strong>Sample application</strong><span>☰</span></header><div class="ogx-sheet-fake"><div></div><div></div><div></div></div><div class="ogx-sheet-backdrop" id="ogx-sheet-backdrop"></div><aside id="ogx-sheet-panel" class="ogx-sheet-panel" role="dialog" aria-modal="true" aria-label="Sample panel" aria-hidden="true"><button class="ogx-sheet-handle" id="ogx-sheet-handle" aria-label="Drag panel"></button><div class="ogx-toolrow"><h3>Panel content</h3><button class="btn" id="ogx-sheet-close">×</button></div><p>A reusable overlay with configurable placement and snap points.</p><div class="ogx-toolrow"><button class="btn" data-sheet-snap="small">Small</button><button class="btn" data-sheet-snap="medium">Medium</button><button class="btn" data-sheet-snap="large">Large</button></div><label>Example control<select><option>Option one</option><option>Option two</option></select></label></aside></div></div>`,'sheet');
   const panel=document.querySelector('#ogx-sheet-panel'),backdrop=document.querySelector('#ogx-sheet-backdrop');
   function render(){
@@ -96,7 +97,7 @@ function bottomSheetDrawer(){
   }
   document.querySelector('#ogx-sheet-open').onclick=()=>{open=true;render()};
   document.querySelector('#ogx-sheet-close').onclick=()=>{open=false;render()};
-  backdrop.onclick=()=>{open=false;render()};
+  backdrop.onclick=()=>{if(config.dismissOnBackdrop){open=false;render()}};
   document.querySelectorAll('[data-sheet-side]').forEach(b=>b.onclick=()=>{side=b.dataset.sheetSide;open=true;render()});
   document.querySelectorAll('[data-sheet-snap]').forEach(b=>b.onclick=()=>{snap=b.dataset.sheetSnap;render()});
   document.querySelector('#ogx-sheet-handle').onpointerdown=e=>{startY=side==='right'?e.clientX:e.clientY;e.currentTarget.setPointerCapture(e.pointerId)};
@@ -126,7 +127,8 @@ function contextualFloatingToolbar(){
 }
 
 function comparisonSlider(){
-  let amount=50,direction='horizontal';
+  const config=window.OrganonElementConfig.read('comparisonSlider');
+  let amount=config.start,direction=config.orientation;
   const graphic=(variant)=>`<svg viewBox="0 0 760 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${variant?'After':'Before'} sample landscape"><rect width="760" height="470" fill="${variant?'#d8edff':'#e3b38e'}"/><circle cx="575" cy="125" r="76" fill="${variant?'#fff4ac':'#cc7251'}"/><path d="M0 350L130 165L260 310L390 130L535 325L660 185L760 290V470H0Z" fill="${variant?'#769ab1':'#8e6762'}"/><path d="M0 390L180 275L360 398L560 270L760 360V470H0Z" fill="${variant?'#3d756f':'#554f52'}"/><path d="M0 432Q210 350 400 423T760 405V470H0Z" fill="${variant?'#2c6261':'#373b46'}"/><rect x="190" y="251" width="105" height="91" rx="3" fill="${variant?'#e8e0ce':'#a9795e'}"/><path d="M173 258L240 206L310 258Z" fill="${variant?'#456c7d':'#69515b'}"/><rect x="231" y="287" width="28" height="55" fill="${variant?'#6d9aab':'#453a3e'}"/></svg>`;
   ogxMount('Before & after comparison','A reusable visual comparison element with a draggable reveal handle and orientation switch.',`<section class="ogx-compare"><div class="ogx-toolrow"><div class="ogx-segment"><button class="btn" data-compare-orient="horizontal">Horizontal reveal</button><button class="btn" data-compare-orient="vertical">Vertical reveal</button></div><button class="btn" id="ogx-compare-reset">Reset</button></div><div id="ogx-compare-stage" class="ogx-compare-stage"><div class="ogx-compare-base">${graphic(0)}</div><div class="ogx-compare-overlay" id="ogx-compare-overlay">${graphic(1)}</div><span class="ogx-compare-label before">Before</span><span class="ogx-compare-label after">After</span><div class="ogx-compare-divider" id="ogx-compare-divider"><span>↔</span></div><input id="ogx-compare-range" type="range" min="0" max="100" value="50" aria-label="Adjust comparison reveal"></div><div class="ogx-toolrow"><span>Move the handle or use the keyboard arrows.</span><strong id="ogx-compare-amount">50%</strong></div></section>`,'comparison');
   const overlay=document.querySelector('#ogx-compare-overlay'),divider=document.querySelector('#ogx-compare-divider'),stage=document.querySelector('#ogx-compare-stage'),input=document.querySelector('#ogx-compare-range');
@@ -148,7 +150,7 @@ function comparisonSlider(){
   stage.onpointermove=e=>{if(pointerActive)updateFromPointer(e)};
   stage.onpointerup=()=>{pointerActive=false};
   stage.onpointercancel=()=>{pointerActive=false};
-  document.querySelector('#ogx-compare-reset').onclick=()=>{amount=50;draw()};
+  document.querySelector('#ogx-compare-reset').onclick=()=>{amount=config.start;draw()};
   document.querySelectorAll('[data-compare-orient]').forEach(b=>b.onclick=()=>{direction=b.dataset.compareOrient;draw()});
   draw();
 }

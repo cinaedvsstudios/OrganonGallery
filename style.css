@@ -93,6 +93,22 @@ html[data-gallery-palette] .device-controls{background:var(--g-preview);border-c
 html[data-gallery-palette] .device-button{color:var(--g-muted)}
 html[data-gallery-palette] .device-button.active{background:var(--g-soft);color:var(--g-link)}
 html[data-gallery-palette] .preview-viewport{background:var(--g-preview)}
+/* Optional configuration strip inside the fullscreen preview, below the iframe. */
+.element-config[hidden]{display:none!important}
+.element-config{flex:none;padding:8px 14px;background:var(--g-surface,#fff);color:var(--g-text,#1d2735);border-top:1px solid var(--g-border,#aebbcf);max-height:40vh;overflow:auto}
+.element-config summary{cursor:pointer;font-size:13px;font-weight:650;padding:4px 0}
+.element-config-fields{display:flex;align-items:end;gap:8px 14px;flex-wrap:wrap;padding:6px 0}
+.element-config-fields label{display:flex;flex-direction:column;gap:4px;font-size:12px;min-width:80px}
+.element-config-fields select{min-width:100px;padding:5px 8px;background:var(--g-field,#fff);color:var(--g-text,#1d2735);border:1px solid var(--g-border,#aebbcf);border-radius:5px}
+.element-config-fields .element-config-check{flex-direction:row;align-items:center;min-width:0;padding:7px 0}
+.element-config-fields input{accent-color:var(--g-primary,#154c9a)}
+.element-config-fields input[type=url]{width:clamp(150px,22vw,280px);min-width:0;padding:5px 8px;background:var(--g-field,#fff);color:var(--g-text,#1d2735);border:1px solid var(--g-border,#aebbcf);border-radius:5px}.element-config-fields input[type=range]{width:120px;max-width:100%;margin:0}.element-config-fields output{font-variant-numeric:tabular-nums}.preview-panel:fullscreen:has(.element-config) .preview-toolbar,.preview-panel.element-fullscreen .preview-toolbar{flex-shrink:0}
+.preview-panel:fullscreen:has(.element-config),.preview-panel.element-fullscreen{display:flex;flex-direction:column;height:100dvh;border-radius:0}
+.preview-panel.element-fullscreen{position:fixed;inset:0;z-index:2000;width:100%;margin:0}
+.preview-panel:fullscreen:has(.element-config) .preview-viewport,.preview-panel.element-fullscreen .preview-viewport{flex:1;min-height:0;height:auto}
+.preview-panel:fullscreen:has(.element-config) iframe,.preview-panel.element-fullscreen iframe{height:100%;min-height:0}
+@media(max-width:600px){.element-config{padding:6px 10px}.element-config-fields{gap:7px 10px}.element-config-fields label{font-size:11px}}
+
 html[data-gallery-palette] footer,html[data-gallery-palette] footer strong{color:var(--g-muted);border-color:var(--g-border)}
 html[data-gallery-palette] .toast{background:var(--g-top);color:var(--g-top-ink)}
 html[data-gallery-palette] :is(button,a,input,select,summary):focus-visible{outline-color:var(--g-link)}

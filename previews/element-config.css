@@ -1,0 +1,18 @@
+/* Element-specific options; scoped so unrelated layouts are unchanged. */
+.og-carousel-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.og-carousel-images>.c-image{min-width:0;width:100%}
+.og-carousel-image-link{display:block;color:inherit;text-decoration:none;min-width:0;width:100%}.og-carousel-image-link>.c-image{width:100%}
+.og-carousel-sized .c-image{width:var(--og-carousel-width);max-width:100%;margin-inline:auto}.og-carousel-sized .og-carousel-images{width:var(--og-carousel-width);max-width:100%;margin-inline:auto}.og-carousel-sized .og-carousel-images .c-image{width:100%}
+.og-carousel-ratio .c-image{aspect-ratio:var(--og-carousel-ratio);height:auto;min-height:0;overflow:hidden}.og-carousel-ratio .c-image>svg{width:100%;height:100%;min-height:0;object-fit:contain}.og-carousel-swipe{touch-action:pan-y}
+.og-carousel-no-captions .c-image>span{display:none}
+.stage-position [hidden],.stage-arrow[hidden]{display:none!important}
+.stage-position .og-carousel-thumbnails{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+.stage-position .og-carousel-thumbnails button{width:42px;height:30px;display:grid;place-items:center;overflow:hidden;padding:0;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--text);opacity:.7}
+.stage-position .og-carousel-thumbnails button[aria-pressed="true"]{border:2px solid var(--accent);opacity:1}
+.stage-position .og-carousel-thumbnails button img{width:100%;height:100%;object-fit:cover}
+.photo-grid.og-configured-gallery{grid-template-columns:repeat(var(--og-gallery-columns),minmax(0,1fr));gap:var(--og-gallery-spacing)}
+@media(min-width:1001px){.ogx-map-layout.og-split-ratio:not(.og-split-stacked){grid-template-columns:minmax(150px,calc((100% - 220px) * var(--og-split-share))) minmax(0,1fr) 220px}}
+@media(min-width:681px) and (max-width:1000px){.ogx-map-layout.og-split-ratio:not(.og-split-stacked){grid-template-columns:minmax(150px,calc(100% * var(--og-split-share))) minmax(0,1fr)}}
+@media(min-width:681px){.ogx-map-layout.og-split-stacked{grid-template-columns:minmax(0,1fr) 220px;grid-template-areas:"results inspector" "map inspector";grid-template-rows:auto minmax(0,1fr)}.ogx-map-layout.og-split-stacked>.ogx-map-results{grid-area:results;border-right:0;border-bottom:1px solid var(--border);max-height:300px;overflow:auto}.ogx-map-layout.og-split-stacked>.ogx-main{grid-area:map}.ogx-map-layout.og-split-stacked>.ogx-inspector{grid-area:inspector}.ogx-map-layout.og-split-stacked.og-split-ratio>.ogx-map-results{max-height:clamp(150px,calc(600px * var(--og-split-share)),450px)}}
+
+@media(max-width:600px){.photo-grid.og-configured-gallery{grid-template-columns:repeat(var(--og-gallery-mobile-columns),minmax(0,1fr))}.stage-position .og-carousel-thumbnails button{width:32px;height:24px}}
