@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 16:14 Berlin.
+Updated 2026-12-10, 16:22 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -29,6 +29,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | N06 | Distinct bordered Workspace and Project prompt sidebar buttons, blue and teal gradient fills | Committed `c6d0c13`; visual review pending |
 | R38 | Framework wizard provider icons, account emphasis, differentiated environment and package gradients; Proven solutions and Getting started card grids | Committed `6638ae3`, `639839f`; source readback checked; browser visual acceptance pending |
 | R39 | Workflow gallery 3×2; faceted animated Double Diamond; site illustration motion; Project Prompt gradients and full-width output | Committed `f693de1`, `85f4838`, `2f6ebd8`, `66d38f4`, `1084f68`, `157f255`, `2e3aad0`; source checks passed; visual acceptance pending |
+| R40 | Clarify Project Prompt labels and add shared descriptive hover tooltips to Gallery and standalone Workspace | Committed `2d9f940`, `5b62ac7`, `0c1a84f`, `4275773`; source checked; browser acceptance pending |
 
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
@@ -58,3 +59,6 @@ R38 adds eight local provider-specific illustrative marks (not official logo ass
 
 
 R39 preserves the six Workflow Gallery use cases and all module links; sets three columns with compact mobile spacing. Double Diamond retains its four phase labels and two explanatory captions, with faceted blue/teal diamonds, downward arrows and moving signal dots. Canonical on-site illustrations now use their existing internal motion on informational pages, All templates, icon gallery and standalone Workspace placements. Provider illustrations pulse; reduced-motion preferences are respected. PNG/SVG and basket exports remain static. Project Prompt now has Desired result left, Selected assets right, and Your generated prompt across both columns beneath; narrower screens stack in that order. Distinct blue, teal and violet gradients and coloured actions are scoped to Project Prompt, leaving the ordinary basket unchanged. Five JavaScript files parse; CSS balance, layout anchors and static export paths checked. Actual rendered browser appearance and local reconciliation remain outstanding.
+
+
+R40 changes only the presentation of prompt choices; all existing stored values and prompt-generation logic are retained. The seven desired-result choices and the conditional design, element, illustration and framework choices have explicit explanatory title tooltips. Shared tooltips.js supplies native hover descriptions for sidebar categories/routes, collapsible sections, buttons, links, input controls, favourites, basket actions, template controls, icon customisation, courses and standalone Workspace, including dynamically rendered controls. Existing authored title attributes are retained. Source syntax and integration checks passed. Embedded example templates and the downloadable Google Workspace package were not modified; exhaustive rendered hover verification and desktop reconciliation remain outstanding.
