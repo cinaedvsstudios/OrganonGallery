@@ -3,17 +3,18 @@
 const main=document.getElementById("main"),title=document.getElementById("page-title"),bar=document.querySelector(".main-shell>.topbar"),actions=bar?.querySelector(".topbar-actions");
 if(!main||!title||!bar||!actions)return;
 const copy=document.createElement("div");copy.className="gallery-header-copy";const kicker=document.createElement("div");kicker.className="gallery-header-kicker";const desc=document.createElement("p");desc.className="gallery-header-description";kicker.hidden=true;desc.hidden=true;title.before(copy);copy.append(kicker,title,desc);
-let movedTheme=null;
+const themeButton=document.createElement("button");themeButton.type="button";themeButton.className="button";themeButton.id="ai-theme";actions.insertBefore(themeButton,actions.querySelector("#help-button"));
+function updateThemeButton(){const dark=window.OrganonAIResources.getDark();themeButton.textContent=dark?"☀ Light mode":"☾ Dark mode";themeButton.setAttribute("aria-pressed",String(dark));themeButton.title=dark?"Switch the Gallery to light mode":"Switch the Gallery to dark mode"}
+themeButton.onclick=()=>{window.OrganonAIResources.setDark(!window.OrganonAIResources.getDark());updateThemeButton()};updateThemeButton();
 const text=(el)=>el?.textContent?.trim()||"";
 function promote(){
  const page=main.querySelector(":scope > .ai-page"),icons=main.querySelector(":scope > .icon-library"),basket=main.querySelector(":scope > .ob-page");
- const toolbar=page?.querySelector(":scope > .ai-toolbar"),theme=toolbar?.querySelector("#ai-theme");
- if(movedTheme&&movedTheme!==theme){movedTheme.remove();movedTheme=null}
+ const toolbar=page?.querySelector(":scope > .ai-toolbar");
  const routeTitle=text(toolbar?.querySelector("h2"))||text(title);
  const hero=page?.querySelector(":scope > .ai-hero")||icons?.querySelector(":scope > .il-hero")||basket?.querySelector(":scope > .ob-hero");
  let head="",lead="",section="";
  if(hero){head=text(hero.querySelector("h1,h2"));lead=text(hero.querySelector("p"));section=text(hero.querySelector(".ai-kicker,small"));if(hero.matches(".ai-hero")&&hero.querySelector(":scope > .ai-row")){for(const child of hero.children)if(!child.matches(".ai-row"))child.classList.add("gallery-header-moved");hero.classList.add("gallery-hero-actions")}else hero.classList.add("gallery-header-moved")}
- if(toolbar){toolbar.classList.add("gallery-header-moved");if(theme){actions.insertBefore(theme,actions.querySelector("#help-button"));movedTheme=theme}}
+ if(toolbar)toolbar.classList.add("gallery-header-moved");
  title.textContent=head||routeTitle;
  kicker.textContent=[section,head&&routeTitle!==head?routeTitle:""].filter(Boolean).join(" · ");kicker.hidden=!kicker.textContent;
  desc.textContent=lead;desc.hidden=!lead;
