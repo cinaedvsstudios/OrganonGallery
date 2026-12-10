@@ -42,6 +42,9 @@ for slug, kind in templates:
     html = html.replace('<script src="./demo-images.js"></script>', '')
     html = html.replace('../palettes.js', './palettes.js')
     html = html.replace('../styles.js', './styles.js')
+    v2 = kind in {'commandPalette','floatingWindowManager','resizableSplitWorkspace','dataRulesBuilder','interactiveFeatureTour','notificationCentre','imageCarousel'}
+    if not v2:
+        html = html.replace('<link rel="stylesheet" href="./elements-v2.css">', '').replace('<script src="./elements-v2.js"></script>', '')
     asset_group = 'websites' if kind in ['editorial', 'panorama'] else 'elements' if kind in ['navigation', 'gallery', 'controls'] else None
     for group in ['websites', 'elements']:
         if group != asset_group:
@@ -53,6 +56,9 @@ for slug, kind in templates:
     archive.writestr(f'{folder}/styles.js',(ROOT/'styles.js').read_text(encoding='utf-8'))
     for filename in ['collection.css','collection.js','extras.css','extras.js','appearance.css','appearance.js','style-config.js','interaction-fixes.css','interaction-fixes.js','registry-reports.css','registry-reports.js','additions.css','additions-web.js','additions-tools.js','element-config.js','element-config.css']:
         archive.writestr(f'{folder}/{filename}',(ROOT/'previews'/filename).read_text(encoding='utf-8'))
+    if v2:
+        for filename in ['elements-v2.js','elements-v2.css']:
+            archive.writestr(f'{folder}/{filename}', (ROOT / 'previews' / filename).read_text(encoding='utf-8'))
     if asset_group:
         for suffix in ['css', 'js']:
             filename = f'{asset_group}.{suffix}'

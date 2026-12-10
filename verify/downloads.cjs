@@ -10,7 +10,7 @@ for (const file of ['catalog.js','palettes.js','styles.js','zip-download.js']) v
 const w=sandbox.window, catalog=w.ORGANON_CATALOG, palettes=w.ORGANON_PALETTES;
 const style=JSON.parse(read('styles.js').split('=').slice(1).join('=').trim().replace(/;$/,'')).default;
 const ids=fs.readdirSync(path.join(root,'package-data')).filter(x=>x.endsWith('.js')).sort();
-assert.equal(catalog.length,46);assert.equal(catalog.filter(x=>x.ready).length,46);assert.equal(palettes.length,21);
+assert.equal(catalog.length,53);assert.equal(catalog.filter(x=>x.ready).length,53);assert.equal(palettes.length,21);
 assert.deepEqual(ids,Array.from(catalog,t=>t.id+'.js').sort());
 function unpack(buffer){
   const files={};let offset=0;
@@ -60,5 +60,5 @@ function checkHtml(files, entry, kind, palette, native=false){
   }
  }
  for(const p of palettes){const files=unpack(Buffer.from(await (await w.createStyledDownload('overview',p.id,style)).arrayBuffer()));assert.equal(JSON.parse(files['overview/TEMPLATE-MANIFEST.json']).selected_palette.id,p.id);}
- console.log('Verified 46 dynamic ZIPs, all 21 palettes, package instructions, manifests, bootstrap syntax and assets.');
+ console.log('Verified 53 dynamic ZIPs, all 21 palettes, package instructions, manifests, bootstrap syntax and assets.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

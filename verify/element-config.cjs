@@ -30,8 +30,8 @@ function extract(buffer){
  return files;
 }
 (async()=>{
- assert.equal(ctx.ORGANON_CATALOG.length,46);
- assert.equal(ctx.ORGANON_CATALOG.filter(t=>t.ready).length,46);
+ assert.equal(ctx.ORGANON_CATALOG.length,53);
+ assert.equal(ctx.ORGANON_CATALOG.filter(t=>t.ready).length,53);
  assert.equal(config.nextIndex(3,1,4,false),3);
  assert.equal(config.nextIndex(3,1,4,true),0);
  assert.equal(config.nextIndex(0,-1,4,false),0);
@@ -63,5 +63,5 @@ function extract(buffer){
    assert.deepEqual(fixed.element_config,selected,t.id);
   }
  }
- console.log('Passed: 46 dynamic ZIPs, 7 configured ZIPs, defaults and bounds, carousel loop logic, preview-only asset exclusion.');
+ console.log('Passed: 53 dynamic ZIPs, 7 configured ZIPs, defaults and bounds, carousel loop logic, preview-only asset exclusion.');
 })().catch(error=>{console.error(error);process.exitCode=1});

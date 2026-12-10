@@ -949,5 +949,124 @@ window.ORGANON_CATALOG = [
     ],
     "ready": true,
     "newUi": true
+  },
+  {
+    "id": "command-palette",
+    "name": "Command Palette",
+    "category": "elements",
+    "label": "UI Element",
+    "kind": "commandPalette",
+    "art": "blue",
+    "description": "Searchable keyboard-driven command launcher.",
+    "features": [
+      "Search by command or category",
+      "Ctrl / ⌘ + K shortcut",
+      "Arrow-key and Enter navigation",
+      "Local command feedback"
+    ],
+    "ready": true,
+    "newUi": true
+  },
+  {
+    "id": "floating-window-manager",
+    "name": "Floating Window Manager",
+    "category": "elements",
+    "label": "UI Element",
+    "kind": "floatingWindowManager",
+    "art": "slate",
+    "description": "Independent draggable and resizable panels.",
+    "features": [
+      "Drag and resize windows",
+      "Focus and stacking order",
+      "Minimize, maximize and close",
+      "Reopen panels with retained state"
+    ],
+    "ready": true,
+    "newUi": true
+  },
+  {
+    "id": "resizable-split-workspace",
+    "name": "Resizable Split Workspace",
+    "category": "elements",
+    "label": "UI Element",
+    "kind": "resizableSplitWorkspace",
+    "art": "blue",
+    "description": "Two panes with a movable divider and live preview.",
+    "features": [
+      "Horizontal or vertical split",
+      "Pointer and keyboard resizing",
+      "Configurable starting proportions",
+      "Live source and preview panes"
+    ],
+    "ready": true,
+    "newUi": true
+  },
+  {
+    "id": "data-rules-builder",
+    "name": "Data Rules Builder",
+    "category": "elements",
+    "label": "UI Element",
+    "kind": "dataRulesBuilder",
+    "art": "mint",
+    "description": "Visual condition builder with local record matching.",
+    "features": [
+      "Add and remove conditions",
+      "AND / OR rule groups",
+      "Field and operator selection",
+      "Match preview and JSON export"
+    ],
+    "ready": true,
+    "newUi": true
+  },
+  {
+    "id": "interactive-feature-tour",
+    "name": "Interactive Feature Tour",
+    "category": "elements",
+    "label": "UI Element",
+    "kind": "interactiveFeatureTour",
+    "art": "peach",
+    "description": "Guided walkthrough with anchored tooltips.",
+    "features": [
+      "Highlight target elements",
+      "Step-by-step navigation",
+      "Back, skip and finish",
+      "Configurable tooltip placement"
+    ],
+    "ready": true,
+    "newUi": true
+  },
+  {
+    "id": "notification-centre",
+    "name": "Notification Centre & Feedback Kit",
+    "category": "elements",
+    "label": "UI Element",
+    "kind": "notificationCentre",
+    "art": "mint",
+    "description": "Toast feedback and notification history.",
+    "features": [
+      "Four feedback types",
+      "Read/unread notification history",
+      "Dismiss and clear",
+      "Configurable position, timing and animation"
+    ],
+    "ready": true,
+    "newUi": true
+  },
+  {
+    "id": "image-carousel",
+    "name": "Image Carousel",
+    "category": "elements",
+    "label": "UI Element",
+    "kind": "imageCarousel",
+    "art": "peach",
+    "description": "Standalone configurable image slideshow.",
+    "features": [
+      "Single and multiple images",
+      "Slide or crossfade transitions",
+      "Dots, thumbnails and arrows",
+      "Autoplay, swipe, captions and sizing"
+    ],
+    "ready": true,
+    "newUi": true
   }
 ];

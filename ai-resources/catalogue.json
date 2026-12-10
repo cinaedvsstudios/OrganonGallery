@@ -1,0 +1,278 @@
+{
+  "version": "0.1",
+  "site": "https://cinaedvsstudios.github.io/OrganonGallery/",
+  "modules": [
+    {
+      "id": "CORE-MANIFEST",
+      "title": "Package manifest",
+      "purpose": "List actual supplied files and authoritative destinations",
+      "kind": "core",
+      "file": "core/MANIFEST.md",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/core/MANIFEST.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/CORE-MANIFEST"
+    },
+    {
+      "id": "CORE-SETUP",
+      "title": "Setup selections",
+      "purpose": "Retain the user's actual environment and outcome selections",
+      "kind": "core",
+      "file": "core/WIZARD-ANSWERS.md",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/core/WIZARD-ANSWERS.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/CORE-SETUP"
+    },
+    {
+      "id": "CORE-AI",
+      "title": "AI operating instructions",
+      "purpose": "Guide the adaptive lifecycle and persistent documentation",
+      "kind": "core",
+      "file": "core/AI-INSTRUCTIONS.md",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/core/AI-INSTRUCTIONS.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/CORE-AI"
+    },
+    {
+      "id": "CORE-OVERVIEW",
+      "title": "Project overview",
+      "purpose": "Establish purpose, requirements, constraints and current choices",
+      "kind": "core",
+      "file": "core/PROJECT-OVERVIEW.md",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/core/PROJECT-OVERVIEW.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/CORE-OVERVIEW"
+    },
+    {
+      "id": "CORE-CAPABILITY",
+      "title": "Capability assessment",
+      "purpose": "Establish real working environment before planning",
+      "kind": "core",
+      "file": "core/CAPABILITY-ASSESSMENT.md",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/core/CAPABILITY-ASSESSMENT.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/CORE-CAPABILITY"
+    },
+    {
+      "id": "CORE-PROGRESS",
+      "title": "Progress and checkpoint",
+      "purpose": "Track actual plan, current status and next action",
+      "kind": "core",
+      "file": "core/PROJECT-PROGRESS.md",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/core/PROJECT-PROGRESS.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/CORE-PROGRESS"
+    },
+    {
+      "id": "CORE-CONTINUATION",
+      "title": "Continuation prompt",
+      "purpose": "Resume without the original chat",
+      "kind": "core",
+      "file": "core/CONTINUATION-PROMPT.md",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/core/CONTINUATION-PROMPT.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/CORE-CONTINUATION"
+    },
+    {
+      "id": "MOD-REQ",
+      "title": "Requirements and scope",
+      "purpose": "Define detailed requirements and deliverable-specific acceptance",
+      "kind": "optional",
+      "file": "modules/REQUIREMENTS-AND-SCOPE.md",
+      "useCases": [
+        "development",
+        "design",
+        "complex deliverable"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/REQUIREMENTS-AND-SCOPE.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-REQ"
+    },
+    {
+      "id": "MOD-RESEARCH",
+      "title": "Research and discovery",
+      "purpose": "Record unknowns, sources, findings and comparisons",
+      "kind": "optional",
+      "file": "modules/RESEARCH-AND-DISCOVERY.md",
+      "useCases": [
+        "research",
+        "planning",
+        "technology comparison"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/RESEARCH-AND-DISCOVERY.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-RESEARCH"
+    },
+    {
+      "id": "MOD-ANALYSIS",
+      "title": "Data collection and analysis",
+      "purpose": "Collect, process and verify datasets",
+      "kind": "optional",
+      "file": "modules/DATA-COLLECTION-AND-ANALYSIS.md",
+      "useCases": [
+        "research",
+        "data analysis",
+        "catalogue"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/DATA-COLLECTION-AND-ANALYSIS.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-ANALYSIS"
+    },
+    {
+      "id": "MOD-DATA",
+      "title": "Data model",
+      "purpose": "Define data format, identity, relationships and migration",
+      "kind": "optional",
+      "file": "modules/DATA-MODEL.md",
+      "useCases": [
+        "data analysis",
+        "automation",
+        "development",
+        "catalogue"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/DATA-MODEL.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-DATA"
+    },
+    {
+      "id": "MOD-PLAN",
+      "title": "Detailed project plan",
+      "purpose": "Plan tasks, dependencies, ownership and evidence",
+      "kind": "optional",
+      "file": "modules/PROJECT-PLAN.md",
+      "useCases": [
+        "complex projects",
+        "development",
+        "automation"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/PROJECT-PLAN.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-PLAN"
+    },
+    {
+      "id": "MOD-WORKFLOW",
+      "title": "Workflow and process",
+      "purpose": "Document a repeatable procedure and recovery",
+      "kind": "optional",
+      "file": "modules/WORKFLOW.md",
+      "useCases": [
+        "automation",
+        "creative production",
+        "repeatable process"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/WORKFLOW.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-WORKFLOW"
+    },
+    {
+      "id": "MOD-WORKERS",
+      "title": "Worker coordination",
+      "purpose": "Coordinate distinct parallel workstreams",
+      "kind": "optional",
+      "file": "modules/WORKER-COORDINATION.md",
+      "useCases": [
+        "multiple workers",
+        "parallel work"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/WORKER-COORDINATION.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-WORKERS"
+    },
+    {
+      "id": "MOD-DECISIONS",
+      "title": "Decision register",
+      "purpose": "Trace material choices and affected work",
+      "kind": "optional",
+      "file": "modules/DECISION-REGISTER.md",
+      "useCases": [
+        "complex projects",
+        "changing requirements"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/DECISION-REGISTER.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-DECISIONS"
+    },
+    {
+      "id": "MOD-VALIDATION",
+      "title": "Validation and feedback",
+      "purpose": "Test actual outputs and iterate on feedback",
+      "kind": "optional",
+      "file": "modules/VALIDATION-AND-FEEDBACK.md",
+      "useCases": [
+        "development",
+        "design",
+        "data analysis",
+        "deliverables"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/VALIDATION-AND-FEEDBACK.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-VALIDATION"
+    },
+    {
+      "id": "MOD-HANDOVER",
+      "title": "Completion and handover",
+      "purpose": "Record delivery, limitations and applicable operating guidance",
+      "kind": "optional",
+      "file": "modules/COMPLETION-AND-HANDOVER.md",
+      "useCases": [
+        "deliverables",
+        "training",
+        "handover"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/modules/COMPLETION-AND-HANDOVER.md",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-template/MOD-HANDOVER"
+    }
+  ],
+  "references": [
+    {
+      "id": "REF-CONTRACTS",
+      "file": "RECORD-CONTRACTS.md",
+      "title": "Reusable record conventions",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/RECORD-CONTRACTS.md"
+    },
+    {
+      "id": "REF-SOLUTIONS",
+      "file": "SOLUTIONS-LIBRARY.md",
+      "title": "Solution patterns",
+      "entries": [
+        "SOL-001",
+        "SOL-002",
+        "SOL-003",
+        "SOL-004",
+        "SOL-005",
+        "SOL-006",
+        "SOL-007",
+        "SOL-008",
+        "SOL-009",
+        "SOL-010",
+        "SOL-011",
+        "SOL-012",
+        "SOL-013",
+        "SOL-014"
+      ],
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/SOLUTIONS-LIBRARY.md"
+    },
+    {
+      "id": "REF-WORKSPACE",
+      "file": "WORKSPACE-STATE-CONTRACT.md",
+      "title": "Workspace state and answer exchange",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/WORKSPACE-STATE-CONTRACT.md"
+    },
+    {
+      "id": "REF-PROMPT",
+      "file": "PROJECT-PROMPT.txt",
+      "title": "Copyable project initiation prompt",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/PROJECT-PROMPT.txt"
+    },
+    {
+      "id": "REF-QUESTIONS",
+      "file": "PROGRESSIVE-QUESTION-BANK.md",
+      "title": "Progressive question guidance",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/PROGRESSIVE-QUESTION-BANK.md"
+    },
+    {
+      "id": "REF-PREPLANNING",
+      "file": "PHASE-0-SETUP.md",
+      "title": "Provider-specific pre-planning guidance",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/PHASE-0-SETUP.md"
+    },
+    {
+      "id": "STATE",
+      "file": "project-state.json",
+      "title": "Starter Workspace state",
+      "url": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/templates/project-state.json"
+    }
+  ],
+  "workspace": {
+    "url": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-workspace"
+  },
+  "projectPrompt": {
+    "url": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-prompt"
+  },
+  "solutions": {
+    "url": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-solutions"
+  }
+}

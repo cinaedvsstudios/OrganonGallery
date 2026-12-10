@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html style.css app.js palettes.js catalog.js styles.js zip-download.js favicon.svg _site/
-          cp -r previews thumbnails package-data _site/
+          cp -r previews thumbnails package-data ai-resources _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

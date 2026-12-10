@@ -20,7 +20,7 @@ print("9 preview SVG assets parsed successfully.", flush=True)
 
 runpy.run_path(str(ROOT / "build_downloads.py"), run_name="__main__")
 catalog = json.loads((ROOT / "catalog.js").read_text(encoding="utf-8").split("=", 1)[1].strip().removesuffix(";"))
-assert len(catalog) == 46 and all(t["ready"] for t in catalog)
+assert len(catalog) == 53 and all(t["ready"] for t in catalog)
 for template in catalog:
     bundle = (ROOT / "package-data" / (template["id"] + ".js")).read_text(encoding="utf-8")
     args = json.loads("[" + bundle.strip()[len("window.ORGANON_PACKAGE_DATA("):-2] + "]")
@@ -35,7 +35,7 @@ for template in catalog:
             assert 'src="./demo-images.js"' not in contents
             assert 'src="./element-config.js"' in contents
             assert 'href="./element-config.css"' in contents
-print("46 source bundles passed asset-exclusion and runtime-reference checks.", flush=True)
+print("53 source bundles passed asset-exclusion and runtime-reference checks.", flush=True)
 node = shutil.which("node")
 if not node:
     print("Node.js is not installed or available in this local execution environment; JavaScript and browser runtime tests were not run.", flush=True)

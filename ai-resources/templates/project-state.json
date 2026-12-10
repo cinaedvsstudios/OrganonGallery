@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "revision": 0,
+  "updatedAt": null,
+  "project": {
+    "name": "",
+    "summary": "",
+    "detailLevel": "",
+    "currentPhase": "phase-0"
+  },
+  "progress": {
+    "summary": "Setup not yet established."
+  },
+  "previous": {
+    "summary": "",
+    "completed": [],
+    "reviewed": [],
+    "changed": [],
+    "next": ""
+  },
+  "current": {
+    "batchId": null,
+    "summary": "Establish the working environment.",
+    "questions": []
+  },
+  "next": {
+    "summary": "Discovery of the project idea and desired outcome.",
+    "dependsOn": "Confirmed working environment"
+  },
+  "plan": [
+    {
+      "id": "phase-0",
+      "title": "Pre-planning",
+      "status": "not-started",
+      "tasks": []
+    },
+    {
+      "id": "phase-1",
+      "title": "Discovery",
+      "status": "not-started",
+      "tasks": []
+    },
+    {
+      "id": "phase-2",
+      "title": "Research",
+      "status": "not-started",
+      "tasks": []
+    },
+    {
+      "id": "phase-3",
+      "title": "Planning",
+      "status": "not-started",
+      "tasks": []
+    },
+    {
+      "id": "phase-4",
+      "title": "Implementation",
+      "status": "not-started",
+      "tasks": []
+    },
+    {
+      "id": "phase-5",
+      "title": "Review and refinement",
+      "status": "not-started",
+      "tasks": []
+    },
+    {
+      "id": "phase-6",
+      "title": "Completion",
+      "status": "not-started",
+      "tasks": []
+    }
+  ],
+  "research": [],
+  "decisions": []
+}
