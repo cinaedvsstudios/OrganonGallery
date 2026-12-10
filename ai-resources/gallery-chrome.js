@@ -21,3 +21,30 @@ function promote(){
 new MutationObserver(promote).observe(main,{childList:true});
 if(main.firstElementChild)promote();
 })();
+
+/* Mobile navigation uses the existing sidebar and route handlers. */
+(()=>{
+"use strict";
+const sidebar=document.querySelector("body>.sidebar"),shell=document.querySelector(".main-shell");
+if(!sidebar||!shell||!window.matchMedia)return;
+const html=document.documentElement,mobile=matchMedia("(max-width:760px)");
+sidebar.id=sidebar.id||"gallery-sidebar";
+const handle=document.createElement("button");handle.type="button";handle.className="gallery-drawer-handle";handle.setAttribute("aria-controls",sidebar.id);
+const backdrop=document.createElement("div");backdrop.className="gallery-drawer-backdrop";backdrop.setAttribute("aria-hidden","true");
+document.body.append(backdrop,handle);
+let open=false;
+function setOpen(value,returnFocus=false){
+ open=mobile.matches&&value;
+ html.classList.toggle("gallery-drawer-open",open);
+ handle.setAttribute("aria-expanded",String(open));handle.setAttribute("aria-label",open?"Close navigation":"Open navigation");handle.title=open?"Close navigation":"Open navigation";
+ sidebar.inert=mobile.matches&&!open;
+ if(returnFocus&&mobile.matches)handle.focus({preventScroll:true});
+}
+handle.addEventListener("click",()=>setOpen(!open));
+backdrop.addEventListener("click",()=>setOpen(false,true));
+sidebar.addEventListener("click",e=>{if(e.target.closest(".nav-item,.brand"))setOpen(false,true)});
+window.addEventListener("hashchange",()=>{if(open)setOpen(false,true)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)setOpen(false,true)});
+mobile.addEventListener("change",()=>setOpen(false));
+setOpen(false);html.classList.add("gallery-drawer-ready");
+})();
