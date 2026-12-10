@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 13:20 Berlin.
+Updated 2026-12-10, 13:23 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -21,6 +21,11 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | I01 | Compact icon colour controls plus shared Gallery palette dropdown | Committed `f2551a6`, `603a3ea`, `0344123`; 21 shared palettes and 70 icons; visual review pending |
 | B11 | Basket visual redesign: package summary, prompt and downloads left; grouped selected assets right | Committed `25e98ae`, `28a0f70`; syntax and integration anchors checked; visual review pending |
 | F01 | AI template favourites and shared Saved templates directly below Getting started; menu dividers | Committed `e2ddb9e`, `71204fe`, `96469b4`; syntax and source checks passed; browser review pending |
+| N01 | One Templates group: All templates includes 53 designs/elements, 17 AI documents and 70 icons; remaining tools in Project Resources | Committed `5c18793`, `5d95938`; source checked |
+| N02 | AI-readable JSON catalogue downloads directly | Committed `596e0f6`; download attribute verified |
+| N03 | Updated top-right help content | Committed `30ef983` |
+| N04 | Same-height top-bar controls, including basket, theme and help | Committed `5463cab`; visual review pending |
+| N05 | Colour, gradients and hierarchy for What is Organon?, Recommended courses, Project prompt and Workspace; separate Workspace launch | Committed `596e0f6`, `5463cab`, `6a94fd6`, `5e7976e`, `9601dc9`, `82ad9f8`, `3b31243`; source checks passed; visual review pending |
 
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
@@ -40,3 +45,5 @@ I01 uses palettes.js directly in both icon gallery entry points. Icon primary/ac
 B11 is a presentation-only change. Existing basket storage, removal, prompt generation, exact file list and ZIP download handlers are preserved. Distinct soft gradient panels, summary tiles and a clearer primary download button replace the flat layout. On narrow screens the two columns stack. Desktop merge and browser acceptance remain outstanding.
 
 F01 preserves the existing organon-saved localStorage key and existing design favourites. AI module IDs use the ai-template/ namespace to avoid collisions. Both kinds appear in the Saved templates collection and contribute to its count. Saved AI cards retain Read, Markdown download and basket actions. The dedicated #saved-templates route can be opened directly. Horizontal dividers separate Saved templates and the groups on both sides of AI Templates. Review actual save/unsave, reload, combined count and mobile drawer before acceptance.
+
+N01 interprets All templates literally as all 140 individual downloadable assets. AI template cards retain favourite, read, download and basket actions. Icon cards open the specific illustration in the existing customisation gallery. N05 preserves the existing methodology data and project prompt logic; Workspace opens in a separate tab and its standalone and Google-edition styles match. Header controls share a 40px height; button widths follow their labels. Source readback confirms all counts, JSON link, direct icon route, help copy, scoped styling and generated Google package parity. Actual browser acceptance and desktop merge remain outstanding. This refinement does not complete the entire private R01–R34 visual/course plan.
