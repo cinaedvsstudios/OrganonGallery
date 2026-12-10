@@ -309,6 +309,7 @@
         "Sections, feature cards & contact form",
         "All color schemes included"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#basic-site",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/basic-site.js"
@@ -326,6 +327,7 @@
         "Previous/next arrows and slide dots",
         "Keyboard controls and responsive stacking"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#editorial-site",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/editorial-site.js"
@@ -343,6 +345,7 @@
         "Centered hero and section links",
         "Project dialog and contact form"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#panorama-site",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/panorama-site.js"
@@ -360,6 +363,7 @@
         "Responsive menu toggle",
         "Reusable HTML, CSS and JavaScript"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#navigation-panel",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/navigation-panel.js"
@@ -377,6 +381,7 @@
         "Keyboard and Escape controls",
         "Local image placeholders"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#photo-gallery",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/photo-gallery.js"
@@ -394,6 +399,7 @@
         "Settings toggle",
         "Reusable HTML, CSS and JavaScript"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#tabs-accordion",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/tabs-accordion.js"
@@ -411,6 +417,7 @@
         "Summary cards & sample activity",
         "Responsive dashboard layout"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#overview",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/overview.js"
@@ -428,6 +435,7 @@
         "File, Edit, View menus",
         "Responsive workspace layout"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#workspace",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/workspace.js"
@@ -445,6 +453,7 @@
         "Table and schema views",
         "Local demo data; no database connection"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#data-room",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/data-room.js"
@@ -462,6 +471,7 @@
         "Sample note & save action",
         "Preview of UI; no extension permissions"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#pocket-panel",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/pocket-panel.js"
@@ -479,6 +489,7 @@
         "Inline editing, add and remove records",
         "CSV export and compact/full table switch"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#record-admin",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/record-admin.js"
@@ -496,6 +507,7 @@
         "Live output panel",
         "Copy and reset controls"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#dome-studio",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/dome-studio.js"
@@ -513,6 +525,7 @@
         "Tool row closes smoothly, then category row",
         "Idle timers, pinning and keyboard reveal"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#sliding-tool-hub",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/sliding-tool-hub.js"
@@ -530,6 +543,7 @@
         "Add, complete and remove sample tasks",
         "Tasks, links and notes views"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#task-planner",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/task-planner.js"
@@ -547,6 +561,7 @@
         "Start, pause, stop and clear controls",
         "Copy output and download CSV"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#workflow-popup",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/workflow-popup.js"
@@ -564,6 +579,7 @@
         "Editable sample queue and selection",
         "CSV export; local simulation only"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#automation-queue",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/automation-queue.js"
@@ -581,6 +597,7 @@
         "Calculated summary metrics",
         "Download the displayed sample data"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#usage-analytics",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/usage-analytics.js"
@@ -598,6 +615,7 @@
         "Bar, line and table views",
         "Sample report CSV download"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#social-reports",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/social-reports.js"
@@ -615,6 +633,7 @@
         "Caption, tags and scheduling controls",
         "Save draft and simulated publishing"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#social-composer",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/social-composer.js"
@@ -632,6 +651,7 @@
         "Saved items and detail dialogs",
         "Sidebar section navigation"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#events-directory",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/events-directory.js"
@@ -649,6 +669,7 @@
         "Project details and back/next navigation",
         "Index, process and contact views"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#portfolio-frame",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/portfolio-frame.js"
@@ -666,6 +687,7 @@
         "Keyboard and side-arrow controls",
         "Decorative frame rendered with CSS"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#studio-carousel",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/studio-carousel.js"
@@ -683,6 +705,7 @@
         "Left navigation and internal scrolling content",
         "Responsive loop width"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#moving-showcase",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/moving-showcase.js"
@@ -700,6 +723,7 @@
         "Chapter list, character cards and media panel",
         "Generic CSS corners and background"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#story-frame",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/story-frame.js"
@@ -717,6 +741,7 @@
         "Document actions and editable sample text",
         "Expandable metadata, summary and headings"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#writing-room",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/writing-room.js"
@@ -734,6 +759,7 @@
         "Color, radius and typography controls",
         "Live preview and JSON export"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#settings-designer",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/settings-designer.js"
@@ -751,6 +777,7 @@
         "Multiple preview tabs and locking",
         "Jump to matching document paragraph"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#context-search",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/context-search.js"
@@ -768,6 +795,7 @@
         "Scope filters recalculate metrics",
         "CSV and JSON report downloads"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#admin-reports",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/admin-reports.js"
@@ -785,6 +813,7 @@
         "Export/import sample JSON",
         "Reset controls and close/reopen behavior"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#system-settings",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/system-settings.js"
@@ -802,6 +831,7 @@
         "Coordinate/status preview",
         "Apply, clear and close/reopen controls"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#location-panel",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/location-panel.js"
@@ -819,6 +849,7 @@
         "Custom date period recalculation",
         "Missing-entry scan and editable sample rows"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#history-dashboard",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/history-dashboard.js"
@@ -836,6 +867,7 @@
         "Edit/copy sample records",
         "Operation history and undo"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#calendar-records",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/calendar-records.js"
@@ -853,6 +885,7 @@
         "Add, edit, duplicate and delete trips",
         "Reorder days and export itinerary"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#trip-itinerary",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/trip-itinerary.js"
@@ -870,6 +903,7 @@
         "Complete tasks and reminders",
         "New task dialog and app panels"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#month-dashboard",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/month-dashboard.js"
@@ -887,6 +921,7 @@
         "Registry JSON import/export and reset",
         "Filtered CSV export"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#registry-reports",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/registry-reports.js"
@@ -904,6 +939,7 @@
         "Edit shot type, duration and notes",
         "Duplicate, delete and add scenes"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#storyboard-planner",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/storyboard-planner.js"
@@ -921,6 +957,7 @@
         "Zoomable canvas and node inspector",
         "Add, edit, delete and reset nodes"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#visual-workflow",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/visual-workflow.js"
@@ -938,6 +975,7 @@
         "In-page section links and sample code",
         "Previous/next page navigation"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#knowledge-portal",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/knowledge-portal.js"
@@ -955,6 +993,7 @@
         "Conditional options and editable notes",
         "Review and local confirmation screens"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#multi-step-wizard",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/multi-step-wizard.js"
@@ -972,6 +1011,7 @@
         "Map/list toggle and zoom controls",
         "Local schematic map; no paid API"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#map-results-explorer",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/map-results-explorer.js"
@@ -989,6 +1029,7 @@
         "Mapping validation and record preview",
         "Export mapped JSON locally"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#data-field-mapper",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/data-field-mapper.js"
@@ -1006,6 +1047,7 @@
         "Search and metadata inspector",
         "Local approve/reject actions"
       ],
+      "packageRole": "base-template",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#asset-library-review",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/asset-library-review.js"
@@ -1023,6 +1065,7 @@
         "Image thumbnails and removable queue",
         "Local validation states, no server required"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#smart-file-upload",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/smart-file-upload.js"
@@ -1040,6 +1083,7 @@
         "Dismiss with backdrop, Escape or drag",
         "Working sample controls in a device frame"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#bottom-sheet-drawer",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/bottom-sheet-drawer.js"
@@ -1057,6 +1101,7 @@
         "Bold, italic and highlight actions",
         "Copy selected text with fallback notice"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#contextual-floating-toolbar",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/contextual-floating-toolbar.js"
@@ -1074,6 +1119,7 @@
         "Keyboard-accessible slider",
         "Reset and percentage readout"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#comparison-slider",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/comparison-slider.js"
@@ -1091,6 +1137,7 @@
         "Arrow-key and Enter navigation",
         "Local command feedback"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#command-palette",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/command-palette.js"
@@ -1108,6 +1155,7 @@
         "Minimize, maximize and close",
         "Reopen panels with retained state"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#floating-window-manager",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/floating-window-manager.js"
@@ -1125,6 +1173,7 @@
         "Configurable starting proportions",
         "Live source and preview panes"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#resizable-split-workspace",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/resizable-split-workspace.js"
@@ -1142,6 +1191,7 @@
         "Field and operator selection",
         "Match preview and JSON export"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#data-rules-builder",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/data-rules-builder.js"
@@ -1159,6 +1209,7 @@
         "Back, skip and finish",
         "Configurable tooltip placement"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#interactive-feature-tour",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/interactive-feature-tour.js"
@@ -1176,6 +1227,7 @@
         "Dismiss and clear",
         "Configurable position, timing and animation"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#notification-centre",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/notification-centre.js"
@@ -1193,6 +1245,7 @@
         "Dots, thumbnails and arrows",
         "Autoplay, swipe, captions and sizing"
       ],
+      "packageRole": "additional-element",
       "downloadable": true,
       "page": "https://cinaedvsstudios.github.io/OrganonGallery/#image-carousel",
       "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/image-carousel.js"
@@ -2584,5 +2637,6 @@
       "Illustration artworkSource contains the canonical vector library; use the relevant ID with the renderer or the customisation page to obtain actual artwork. Do not substitute invented resources."
     ],
     "startPrompt": "Review my existing project outline and this Organon catalogue. Recommend the relevant project management modules, solution patterns, designs, UI elements and illustrations by ID and link. Reuse the information I already supplied, ask only material unanswered questions, and use the smallest appropriate framework. If I already have project records, integrate useful resources without restarting. Verify actual capabilities and output files before claiming implementation."
-  }
+  },
+  "catalogueUrl": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/catalogue.json"
 }
