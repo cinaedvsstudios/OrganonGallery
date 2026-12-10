@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 12:40 Berlin.
+Updated 2026-12-10, 12:52 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -12,11 +12,12 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | B06 | Add icon basket controls, preserving all 70 designs, customisation and PNG copy | Committed `a4715b5`, `5d8408d`; all 70 icons and PNG copy preserved |
 | B07 | Add AI document and selected framework basket controls | Committed `a000ee2`; individual documents and configured frameworks connected |
 | B08 | Update existing help text and navigation links; preserve separate Workspace menu | Committed `f2cb3fb`; help updated, online menu and gradient retained |
-| B09 | Verify source integration, Pages deployment and owner functional review | Source checks passed; Pages and owner review pending |
+| B09 | Verify source integration, Pages deployment and owner functional review | Source checks and Pages deployment passed (run 48538766596); owner review pending |
 | B10 | Reconcile local v1.3.2 and online changes after desktop reconnects; recover any additional desktop-only edits | Blocked: local access |
 | R01–R34 | Remaining visual redesign and course work from private project revision plan | Outstanding; not part of basket transfer |
 | R35–R36 | Icon library and gallery | 70 designs online; owner review ongoing |
 | R37 | Reuse illustrations with internal animation in training | Outstanding |
+| M01 | Mobile-only off-screen sidebar, left-edge handle, close on navigation/outside tap | Committed `05f3f2a`, `986a95a`; syntax checked; mobile review pending |
 
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
