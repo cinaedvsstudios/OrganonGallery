@@ -279,3 +279,21 @@ html[data-ai-dark=true] #main .card-description a{color:var(--g-link)}
 /* L08: avoid the sticky topbar covering the live preview after focus scrolling. */
 html{scroll-padding-top:calc(var(--gallery-header-height,76px) + 12px)}
 @media(min-width:761px){#main #preview-panel:not(.element-fullscreen):not(:fullscreen){top:calc(var(--gallery-header-height,76px) + 12px)}}
+
+
+/* R08/R09/R11 — document families and next actionable environment stage. */
+#main .ai-page :is(.ai-module-family,.ai-module-detail){--module-accent:var(--ai-blue);border-top:3px solid var(--module-accent)}
+#main .ai-page [data-family=discovery]{--module-accent:var(--ai-cyan)}
+#main .ai-page [data-family=delivery]{--module-accent:var(--ai-green)}
+#main .ai-page [data-family=review]{--module-accent:#825ba8}
+#main .ai-page[data-dark=true] [data-family=review]{--module-accent:#c2a0ef}
+#main .ai-module-family>h3,#main .ai-module-detail>h3{color:var(--module-accent)}
+#main .ai-module-family>h3 small{font-size:12px;color:var(--ai-muted);font-weight:500;margin-left:6px}
+#main .ai-module-family .ai-card{border-left:3px solid var(--module-accent);background:linear-gradient(145deg,color-mix(in srgb,var(--ai-panel) 92%,var(--module-accent)),var(--ai-panel) 80%);box-shadow:0 2px 6px #18364f15}
+#main .ai-module-family .ai-card .ai-row{margin-top:auto}
+#main .ai-module-family .ai-template-heading .ai-kicker,#main .ai-module-detail .ai-kicker{color:var(--module-accent)}
+#main .ai-page[data-resource-page=ai-wizard] .ai-environment[data-stage=current]{border-color:var(--env-accent);animation:org-env-next 2.8s ease-in-out infinite}
+#main .ai-page[data-resource-page=ai-wizard] .ai-environment[data-stage=complete] legend::after{content:" ✓";color:var(--ai-green)}
+#main .ai-page[data-resource-page=ai-wizard] .ai-environment[data-stage=pending]{box-shadow:none}
+@keyframes org-env-next{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--env-accent) 30%,transparent)}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--env-accent) 30%,transparent),0 0 14px color-mix(in srgb,var(--env-accent) 24%,transparent)}}
+@media(prefers-reduced-motion:reduce){#main .ai-page[data-resource-page=ai-wizard] .ai-environment[data-stage=current]{animation:none}}
