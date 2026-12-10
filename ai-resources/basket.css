@@ -50,3 +50,23 @@ html[data-basket-section=true] #main{padding-top:16px}html[data-basket-section=t
 .ob-download-panel:has(#ob-prompt)>h3{color:var(--g-link,#245a96)}
 .ob-download-panel #ob-prompt{border-left:3px solid #438e94;background:color-mix(in srgb,var(--ob-panel) 96%,#438e94);padding:12px}
 .ob-download-panel #ob-copy{background:linear-gradient(110deg,#245a96,#3d648f);min-height:40px}
+
+
+/* R39 — Project Prompt only: two top cards and full-width generated prompt. */
+#main .ob-prompt-layout{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px}
+#main .ob-prompt-layout>.ob-download-panel{grid-column:1/-1}
+#main .ob-prompt-layout>.ob-summary-panel{border-top:4px solid #477fc8;background:linear-gradient(145deg,color-mix(in srgb,var(--ob-panel) 75%,#7ba9e8),var(--ob-panel) 88%)}
+#main .ob-prompt-layout>.ob-assets-panel{border-top:4px solid #279b91;background:linear-gradient(145deg,color-mix(in srgb,var(--ob-panel) 74%,#79c8bb),var(--ob-panel) 88%)}
+#main .ob-prompt-layout>.ob-download-panel{border-top:4px solid #8266b7;background:linear-gradient(125deg,color-mix(in srgb,var(--ob-panel) 78%,#a192d5),color-mix(in srgb,var(--ob-panel) 90%,#5fb8b4))}
+#main .ob-prompt-layout .ob-panel{box-shadow:0 5px 16px #18364f20}
+#main .ob-prompt-layout .ob-summary-panel>h3{color:var(--g-link,#245a96)}
+#main .ob-prompt-layout .ob-assets-panel .ob-panel-heading h3{color:var(--ob-text)}
+#main .ob-prompt-layout .ob-choice{background:color-mix(in srgb,var(--ob-panel) 90%,#91b5e5);border-color:color-mix(in srgb,var(--ob-line) 70%,#7ba9e8)}
+#main .ob-prompt-layout .ob-choice:has(input:checked){background:linear-gradient(135deg,color-mix(in srgb,var(--ob-panel) 63%,#87b8ef),color-mix(in srgb,var(--ob-panel) 84%,#8bc2e3));border-color:#477fc8;box-shadow:inset 3px 0 #477fc8,0 2px 6px #16364f18}
+#main .ob-prompt-layout .ob-browse .ob-button{color:#fff;background:linear-gradient(120deg,#2363a0,#4385b7);border-color:#28689f}
+#main .ob-prompt-layout .ob-browse .ob-button:nth-child(2){background:linear-gradient(120deg,#24796e,#3b9c8c);border-color:#24796e}
+#main .ob-prompt-layout .ob-browse .ob-button:nth-child(3){background:linear-gradient(120deg,#69529b,#8a70bd);border-color:#69529b}
+#main .ob-prompt-layout #ob-copy{background:linear-gradient(115deg,#6551a2,#8267ba);border-color:#6551a2;justify-content:center;min-width:190px}
+#main .ob-prompt-layout #ob-download{background:linear-gradient(115deg,#236d91,#238578);border-color:#236d91}
+#main .ob-prompt-layout #ob-prompt{width:100%;min-height:320px;background:var(--ob-panel);border-left:4px solid #8266b7}
+@media(max-width:850px){#main .ob-prompt-layout{grid-template-columns:minmax(0,1fr);gap:12px}}
