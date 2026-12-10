@@ -70,3 +70,8 @@ html[data-basket-section=true] #main{padding-top:16px}html[data-basket-section=t
 #main .ob-prompt-layout #ob-download{background:linear-gradient(115deg,#236d91,#238578);border-color:#236d91}
 #main .ob-prompt-layout #ob-prompt{width:100%;min-height:320px;background:var(--ob-panel);border-left:4px solid #8266b7}
 @media(max-width:850px){#main .ob-prompt-layout{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* R45: post-download instructions inherit basket theme. */
+#main .ob-page .org-after-download{border-color:var(--ob-line);border-left-color:#279b91;background:var(--ob-panel);color:var(--ob-text)}
+#main .ob-page .org-after-download h3{margin-top:0}
+#main .ob-page .org-after-download ol{padding-left:22px;margin-bottom:0}
