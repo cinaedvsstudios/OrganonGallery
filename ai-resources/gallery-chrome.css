@@ -221,3 +221,41 @@ body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="
 #main .ai-page[data-resource-page=ai-method] .org-method-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;padding:0;list-style:none;margin:12px 0 5px}
 #main .ai-page[data-resource-page=ai-method] .org-method-principles li{padding:9px 12px;border-left:3px solid var(--ai-green);border-radius:6px;background:color-mix(in srgb,var(--ai-panel) 84%,var(--ai-soft));font-weight:600}
 @media(max-width:600px){#main .ai-page[data-resource-page=ai-method] :is(.org-method-phases,.org-method-principles){grid-template-columns:minmax(0,1fr)}}
+
+
+/* R42–R45 — landing choices, lifecycle and non-blocking wizard progress. */
+#main .ai-page[data-resource-page=ai-start] .ai-start-entry{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#main .ai-start-entry .ai-card{--entry-accent:var(--ai-blue);border-top:4px solid var(--entry-accent);background:linear-gradient(145deg,color-mix(in srgb,var(--ai-panel) 80%,var(--entry-accent)),var(--ai-panel) 85%);box-shadow:0 4px 14px #18364f20}
+#main .ai-start-entry .ai-card:nth-child(2){--entry-accent:var(--ai-green)}
+#main .ai-start-entry .ai-card:nth-child(3){--entry-accent:#825ba8}
+#main .ai-page[data-dark=true] .ai-start-entry .ai-card:nth-child(3){--entry-accent:#c2a0ef}
+#main .ai-start-entry .ai-card h3{color:var(--entry-accent)}
+#main .ai-start-entry .ai-card .ai-row{margin-top:auto}
+#main .ai-start-entry .ai-button{width:100%;background:var(--entry-accent);color:#fff;border-color:var(--entry-accent);text-align:center}
+#main .ai-page[data-dark=true] .ai-start-entry .ai-button{color:#122334}
+#main .org-lifecycle .ai-lifecycle{gap:7px;position:relative}
+#main .org-lifecycle .ai-phase{position:relative;background:linear-gradient(145deg,var(--ai-panel),var(--ai-soft));border-top:3px solid var(--ai-blue);font-weight:650;min-width:0;overflow-wrap:anywhere;box-shadow:0 3px 8px #18364f18}
+#main .org-lifecycle .ai-phase:nth-child(n+5){border-top-color:var(--ai-green)}
+#main .org-lifecycle .ai-phase::after{content:"";position:absolute;bottom:0;left:8%;width:84%;height:2px;background:linear-gradient(90deg,transparent,var(--ai-cyan),transparent);animation:org-life-signal 5.6s ease-in-out infinite;animation-delay:calc(var(--life-i,0)*.6s)}
+#main .org-lifecycle .ai-phase:nth-child(2){--life-i:1}
+#main .org-lifecycle .ai-phase:nth-child(3){--life-i:2}
+#main .org-lifecycle .ai-phase:nth-child(4){--life-i:3}
+#main .org-lifecycle .ai-phase:nth-child(5){--life-i:4}
+#main .org-lifecycle .ai-phase:nth-child(6){--life-i:5}
+#main .org-lifecycle .ai-phase:nth-child(7){--life-i:6}
+#main .org-lifecycle-loop{display:flex;justify-content:center;align-items:center;gap:12px;padding:8px 12px;border:1px dashed var(--ai-cyan);border-radius:8px;background:var(--ai-soft);color:var(--ai-text);text-align:center;font-size:13px;font-weight:650}
+#main .org-lifecycle-loop>span{display:inline-block;font-size:25px;line-height:1;color:var(--ai-blue);animation:org-life-loop 3s ease-in-out infinite}
+@keyframes org-life-signal{0%,100%{opacity:.15}35%,65%{opacity:1}}
+@keyframes org-life-loop{0%,100%{transform:translateX(-2px);opacity:.65}50%{transform:translateX(3px);opacity:1}}
+#main .org-wizard-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 15px}
+#main .org-wizard-step{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:2px 8px;padding:10px;border:1px solid var(--ai-line);border-radius:9px;background:var(--ai-panel);color:var(--ai-muted)}
+#main .org-wizard-step b{grid-row:1/3;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--ai-soft);color:var(--ai-blue)}
+#main .org-wizard-step>span{font-size:13px;font-weight:700}
+#main .org-wizard-step>small{font-size:11px}
+#main .org-wizard-step.current{border-color:var(--ai-blue);background:linear-gradient(135deg,var(--ai-panel),var(--ai-soft));color:var(--ai-blue)}
+#main .org-wizard-step.done{border-color:var(--ai-green);color:var(--ai-green)}
+#main .org-wizard-step.done b{background:#297b65;color:#fff}
+#main .org-after-download{margin-top:16px;padding:14px;border:1px solid var(--ai-line);border-left:4px solid var(--ai-green);border-radius:9px;background:var(--ai-panel)}
+#main .org-after-download li{padding:3px 0}
+@media(max-width:600px){#main .ai-page[data-resource-page=ai-start] .ai-start-entry{grid-template-columns:1fr}#main .org-wizard-progress{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#main .org-lifecycle .ai-phase::after,#main .org-lifecycle-loop>span{animation:none!important}}
