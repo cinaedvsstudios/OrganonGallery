@@ -87,5 +87,33 @@
 .personality-wizard .pw-actions:has([data-pw-custom]) [data-pw-next]{margin-left:0}
 .personality-wizard .pw-result:focus,.personality-wizard .pw-custom-text:focus{outline:2px solid #4b84bf;outline-offset:1px}
 @media(max-width:540px){.personality-wizard .pw-actions:has([data-pw-custom]) .button{font-size:11px;padding:5px 7px}.personality-wizard .pw-actions:has([data-pw-custom]) .pw-art{width:17px;height:17px}}
+/* Compact optional persona identity fields. */
+.personality-wizard .pw-identity-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px}
+.personality-wizard .pw-identity-row label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;min-width:0}
+.personality-wizard .pw-identity-row label[hidden]{display:none}
+.personality-wizard .pw-identity-row input,.personality-wizard .pw-identity-row select{box-sizing:border-box;min-width:0;max-width:100%;padding:7px 9px;border:1px solid var(--g-border,#ddd);border-radius:7px;color:var(--g-text,#242837);background:var(--g-surface,#fff);font:inherit}
+.personality-wizard [data-pw-age]{width:100px}
+.personality-wizard [data-pw-gender]{min-width:130px}
+.personality-wizard [data-pw-custom-gender]{width:155px}
+@media(max-width:540px){.personality-wizard .pw-identity-row{gap:7px 12px}.personality-wizard .pw-identity-row label{font-size:12px}}
+/* Searchable nationality and regional background; no external lookup. */
+.personality-wizard .pw-location-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0}
+.personality-wizard .pw-search-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.personality-wizard .pw-search-field label,.personality-wizard .pw-nationality-custom,.personality-wizard .pw-cultural-label{font-size:12px;font-weight:600}
+.personality-wizard .pw-search-box{position:relative;display:flex;min-width:0}
+.personality-wizard .pw-search-box input,.personality-wizard .pw-nationality-custom input,.personality-wizard .pw-cultural-label textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--g-border,#ddd);border-radius:7px;background:var(--g-surface,#fff);color:var(--g-text,#242837);padding:7px 9px;font:13px/1.35 system-ui,sans-serif}
+.personality-wizard .pw-search-box input{padding-right:30px}
+.personality-wizard .pw-search-toggle{position:absolute;right:1px;top:1px;bottom:1px;width:28px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+.personality-wizard .pw-search-options{position:absolute;z-index:20;top:calc(100% + 3px);left:0;right:0;max-height:200px;overflow:auto;background:var(--g-surface,#fff);color:var(--g-text,#242837);border:1px solid var(--g-border,#ddd);border-radius:8px;box-shadow:0 6px 20px #0005;padding:3px}
+.personality-wizard .pw-search-options[hidden],.personality-wizard .pw-nationality-custom[hidden]{display:none}
+.personality-wizard .pw-search-options button{display:block;width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:7px 8px;cursor:pointer;border-radius:4px;font:12px/1.3 system-ui,sans-serif}
+.personality-wizard .pw-search-options button:hover,.personality-wizard .pw-search-options button[aria-selected=true]{background:var(--g-soft,#dceafb)}
+.personality-wizard .pw-search-empty{padding:7px;font-size:12px;color:var(--g-muted,#666)}
+.personality-wizard .pw-nationality-custom,.personality-wizard .pw-cultural-label{display:flex;flex-direction:column;gap:4px;margin:7px 0}
+.personality-wizard .pw-cultural-label textarea{resize:vertical;min-height:60px;height:68px}
+.personality-wizard .pw-result{height:clamp(125px,30vh,300px)}
+@media(max-width:540px){.personality-wizard .pw-location-row{grid-template-columns:1fr;gap:6px}}
+
+
 
 

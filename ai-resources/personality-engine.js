@@ -38,7 +38,24 @@ function band(v){return v<=20?"Occasional":v<=40?"Secondary":v<=60?"Moderate":v<
 function count(v){return v===0?0:v<40?1:v<80?2:3}
 function choose(items,n,rng){const pool=items.slice();for(let i=pool.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}return pool.slice(0,n)}
 const baseline="Apply these as context-dependent conversational tendencies, not rigid catchphrases. Follow the user's actual request; adapt to the situation. Maintain factual accuracy, distinguish uncertainty from fact, respect boundaries, and do not invent personal experiences, capabilities or credentials. If traits pull in different directions, balance them according to context and relative intensity; never force every trait into each reply.";
-function generate({tier,settings,seed:variationSeed,auto_seed,display_name="Custom personality",custom_text={}}){
+function normalizeIdentity(identity={}){
+ const out={},age=identity.age;
+ if(age!==undefined&&age!==null&&String(age).trim()!==''&&Number.isSafeInteger(Number(age))&&Number(age)>=0)out.age=Number(age);
+ if(typeof identity.gender==="string"&&identity.gender.trim())out.gender=identity.gender.trim().replace(/\s+/g," ");
+ for(const key of ["nationality","nationality_code","regional_background","cultural_expression"]){if(typeof identity[key]==="string"&&identity[key].trim())out[key]=identity[key].trim()}
+ return out;
+}
+function identityBlock(identity){
+ const i=normalizeIdentity(identity),parts=[];
+ if(i.age!==undefined)parts.push("Age: "+i.age);
+ if(i.gender)parts.push("Gender: "+i.gender);
+ if(i.nationality)parts.push("Nationality: "+i.nationality);
+ if(i.regional_background)parts.push("Regional background: "+i.regional_background);
+ const context=parts.length?"Persona identity: "+parts.join("; ")+". Use this as character context, not a basis for stereotyped behaviour or claims of real lived experience.\n":"";
+ const cultural=i.cultural_expression?"Language and cultural expression: "+i.cultural_expression+"\n":"";
+ return context||cultural?context+cultural+"\n":"";
+}
+function generate({tier,settings,seed:variationSeed,auto_seed,display_name="Custom personality",custom_text={},identity={}}){
  const validation=validate();if(!validation.ok)throw Error(validation.errors.concat(validation.missingIcons).join("; "));
  const chosen=new Set(manualIds(tier)),rng=random(variationSeed),seen=new Set(),result=[];
  for(const m of modules()){
@@ -57,8 +74,9 @@ function generate({tier,settings,seed:variationSeed,auto_seed,display_name="Cust
  result.push({id:m.module_id,group:groups(m.module_id),status:"defined",definition,evidence:"Organon personality bank 0.1.0; "+m.source_ids.join(", "),gap:"",settings:Object.fromEntries(m.traits.map((t,i)=>[t.id,clamp(vals[i])])),configuration:chosen.has(m.module_id)?"manual":"automatic",selected_instructions:selected,custom_text:custom});
  }
  const name=String(display_name||"Custom personality").trim().slice(0,100)||"Custom personality";
- const prompt="AI personality: "+name+"\n\n"+baseline+"\n\n"+result.map(m=>modules().find(x=>x.module_id===m.id).title+"\n"+m.definition).join("\n\n");
- return {schema_version:"draft-1",revision:1,visibility:"private",release_eligible:false,status:"generated_for_review",source:{type:"organon_personality_wizard",bank_version:"0.1.0",generator_version:"0.1.1",note:"Original conversational instructions informed by psychological constructs; not a psychological assessment."},questionnaire:{tiers:[3,5,8,10],selected_tier:Number(tier),choices_per_module:5,custom_allowed:true,manual_modules:[...chosen],custom_text:Object.fromEntries(result.filter(m=>m.custom_text).map(m=>[m.id,m.custom_text])),settings:JSON.parse(JSON.stringify(settings)),seed:Number(variationSeed)>>>0,auto_seed:Number(auto_seed)>>>0},character_id:"generated-"+(Number(variationSeed)>>>0).toString(16).padStart(8,"0"),display_name:name,identity:{},modules:result,example_dialogue:{},context:{scope:"standalone conversational personality",group_reference:null,runtime_prompt:prompt,prompt_edited:false,note:"The runtime_prompt is the final authoritative text, including any manual edits. Module definitions and selected instructions record the generated basis. User-provided custom text is retained."}};
+ const normalizedIdentity=normalizeIdentity(identity);
+ const prompt="AI personality: "+name+"\n\n"+identityBlock(normalizedIdentity)+baseline+"\n\n"+result.map(m=>modules().find(x=>x.module_id===m.id).title+"\n"+m.definition).join("\n\n");
+ return {schema_version:"draft-1",revision:1,visibility:"private",release_eligible:false,status:"generated_for_review",source:{type:"organon_personality_wizard",bank_version:"0.1.0",generator_version:"0.1.3",note:"Original conversational instructions informed by psychological constructs; not a psychological assessment."},questionnaire:{tiers:[3,5,8,10],selected_tier:Number(tier),choices_per_module:5,custom_allowed:true,manual_modules:[...chosen],custom_text:Object.fromEntries(result.filter(m=>m.custom_text).map(m=>[m.id,m.custom_text])),settings:JSON.parse(JSON.stringify(settings)),seed:Number(variationSeed)>>>0,auto_seed:Number(auto_seed)>>>0},character_id:"generated-"+(Number(variationSeed)>>>0).toString(16).padStart(8,"0"),display_name:name,identity:normalizedIdentity,modules:result,example_dialogue:{},context:{scope:"standalone conversational personality",group_reference:null,runtime_prompt:prompt,prompt_edited:false,note:"The runtime_prompt is the final authoritative text, including any manual edits. Module definitions and selected instructions record the generated basis. User-provided custom text is retained."}};
 }
-g.OrganonPersonalityEngine={order,priority,titles,colors,iconAliases,modules,validate,random,seed,manualIds,fillSettings,generate,clamp};
+g.OrganonPersonalityEngine={order,priority,titles,colors,iconAliases,modules,validate,random,seed,manualIds,fillSettings,generate,clamp,normalizeIdentity,identityBlock};
 })(window);
