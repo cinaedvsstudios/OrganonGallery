@@ -35,3 +35,22 @@ html[data-icon-section=true] .topbar-actions>.site-theme-lock,html[data-icon-sec
 .il-item svg{max-width:100%;height:auto;aspect-ratio:1}
 .il-item span{overflow-wrap:anywhere}
 @container (max-width:440px){.il-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Manual colours and the shared Gallery palette menu side by side. */
+.il-controls .il-colour-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;align-items:start;grid-column:1/-1}
+.il-colour-manual{display:grid;gap:4px;min-width:0}
+.il-controls .il-colour-manual label{font-size:11px;gap:3px;min-height:25px}
+.il-controls .il-colour-manual input[type=color]{height:24px;width:32px;flex-shrink:0}
+.il-preset-label{display:block;font-size:11px;font-weight:650;margin-bottom:4px}
+.il-palette-menu{position:relative;min-width:0}
+.il-palette-menu summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;gap:5px;border:1px solid var(--il-border);border-radius:7px;background:var(--il-panel);padding:7px;font-size:11px;font-weight:650}
+.il-palette-menu summary::-webkit-details-marker{display:none}
+.il-palette-menu summary::after{content:"▾";position:absolute;right:6px;top:7px;color:var(--il-muted)}
+.il-palette-current{padding-right:10px;overflow-wrap:anywhere}
+.il-palette-swatches{display:flex;min-width:0;height:12px;border-radius:3px;overflow:hidden;border:1px solid var(--il-border)}
+.il-palette-swatches i{flex:1;min-width:0}
+.il-palette-options{position:absolute;z-index:5;right:0;top:calc(100% + 5px);width:230px;max-width:calc(100vw - 56px);max-height:300px;overflow:auto;background:var(--il-panel);border:1px solid var(--il-border);border-radius:8px;box-shadow:0 6px 20px #163c5938;padding:5px}
+.il-palette-option{display:grid;grid-template-columns:52px minmax(0,1fr) 12px;align-items:center;gap:6px;width:100%;padding:7px 5px;font:inherit;font-size:11px;text-align:left;background:var(--il-panel);color:var(--il-text);border:1px solid transparent;border-radius:5px;cursor:pointer}
+.il-palette-option:hover,.il-palette-option[aria-pressed=true]{background:var(--il-well);border-color:var(--il-accent)}
+.il-palette-option .il-palette-swatches{height:15px}
+@media(max-width:650px){.il-controls .il-colour-layout{gap:14px}.il-palette-options{max-height:240px}}
