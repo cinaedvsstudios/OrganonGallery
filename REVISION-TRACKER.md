@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 13:23 Berlin.
+Updated 2026-12-10, 13:30 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -26,6 +26,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | N03 | Updated top-right help content | Committed `30ef983` |
 | N04 | Same-height top-bar controls, including basket, theme and help | Committed `5463cab`; visual review pending |
 | N05 | Colour, gradients and hierarchy for What is Organon?, Recommended courses, Project prompt and Workspace; separate Workspace launch | Committed `596e0f6`, `5463cab`, `6a94fd6`, `5e7976e`, `9601dc9`, `82ad9f8`, `3b31243`; source checks passed; visual review pending |
+| N06 | Distinct bordered Workspace and Project prompt sidebar buttons, blue and teal gradient fills | Committed `c6d0c13`; visual review pending |
 
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
