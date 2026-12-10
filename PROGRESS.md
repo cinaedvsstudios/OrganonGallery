@@ -1,5 +1,8 @@
 # Part 2 — element configuration and shared preview assets (2026-12-10)
 
+### Website version — v1.1.0 (04:16)
+- User requested a visible version after GALLERY. Set v1.1.0 in the sidebar branding, footer and browser title in index.html. Increment the visible version consistently whenever subsequent website changes are saved; keep all three labels synchronized.
+
 ### 04:08 — implementation handoff for user testing
 - User explicitly directs file edits only and will perform functional/visual tests himself. Do not start Chrome, install Node.js, run automated runtime tests, use Work mode or edit GitHub. All 46 regenerated packages are already published on F: with verified hashes.
 - Final gallery-side edits saved: style.css sizes the new URL/range controls and keeps the fullscreen toolbar from shrinking; zip-download.js writes the chosen element configuration into START-HERE.txt as well as the existing manifest, build instructions and runtime config, and escapes less-than characters in inline JSON. These gallery-side changes apply at download time; the 46 source packages do not need another rebuild for them.
