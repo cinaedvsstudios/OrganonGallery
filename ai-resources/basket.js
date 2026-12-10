@@ -18,6 +18,7 @@ function icon(id,title,svg,settings){return add({type:"icon",id,title,svg,settin
 function template(m,content){return add({type:"ai-template",id:m.id.toLowerCase(),title:m.title,file:m.file,content:String(content)})}
 function framework(p){return add({type:"framework",id:"project-framework",title:"AI project management framework",files:clone(p.files),configuration:clone(p.configuration),selectedModuleIds:clone(p.selectedModuleIds)})}
 function remove(key){items=items.filter(i=>i.key!==key);if(answers.base===key)answers.base="";changed()}
+function clear(){items=[];answers={kind:"",goal:"",base:"",elementUse:"adapt",iconUse:"relevant",frameworkUse:"manage"};changed()}
 function setAnswer(key,value){if(Object.hasOwn(answers,key)&&typeof value==="string"){answers[key]=value;persist()}}
 const safePath=s=>typeof s==="string"&&s.length>0&&!s.startsWith("/")&&!s.includes("\\")&&!s.split("/").some(v=>!v||v==="."||v==="..");
 function put(files,path,value){if(!safePath(path)||Object.prototype.hasOwnProperty.call(files,path))throw Error("Package path conflict: "+path);if(typeof value!=="string")throw Error("Unsupported file content at "+path);files[path]=value}
@@ -53,5 +54,5 @@ function promptFor(p){
 }
 function finalFiles(p){if(p.revision!==revision)throw Error("Basket changed. Reopen it to prepare the current selection.");const files={...p.files};files["PROJECT-PROMPT.txt"]=promptFor(p);files["START-HERE.txt"]="ORGANON — SELECTED PROJECT PACKAGE\n\nRead MANIFEST.json for the selected items and exact file paths. Upload this ZIP or its extracted contents to your AI. Copy PROJECT-PROMPT.txt into the chat. The design packages and AI framework subfolders retain their own instructions.\n";files["MANIFEST.json"]=JSON.stringify({schemaVersion:1,package:"Organon selected project package",items:p.records,project:{...answers},files:[...Object.keys(p.files),"MANIFEST.json","PROJECT-PROMPT.txt","START-HERE.txt"]},null,2)+"\n";return files}
 function download(p){if(!items.length)throw Error("Add an asset first.");const files=finalFiles(p),blob=window.createOrganonZip(files),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="organon-project-package.zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);return Object.keys(files).length}
-window.OrganonBasket={count,addDesign:design,addIcon:icon,addTemplate:template,addFramework:framework,remove,setAnswer,updateCount,prepare,promptFor,finalFiles,download,labels,kinds,snapshot:()=>({items:clone(items),answers:{...answers},revision,persistError})};
+window.OrganonBasket={count,addDesign:design,addIcon:icon,addTemplate:template,addFramework:framework,remove,clear,setAnswer,updateCount,prepare,promptFor,finalFiles,download,labels,kinds,snapshot:()=>({items:clone(items),answers:{...answers},revision,persistError})};
 })();
