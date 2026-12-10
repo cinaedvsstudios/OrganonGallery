@@ -21,13 +21,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Rebuild and validate the AI catalogue and canonical icon exports
+        run: |
+          python build_ai_catalogue.py
+          python build_ai_catalogue.py --check
+          python build_icon_variants.py --check
       - run: python build_downloads.py
       - name: Verify dynamic downloads
         run: |
           node --check app.js
           node --check zip-download.js
           node verify/downloads.cjs
-      - name: Verify the four restored templates in Chromium
+          node verify/element-config.cjs
+      - name: Verify Gallery, restored templates and course controls in Chromium
         run: |
           npm install --no-save --no-package-lock playwright
           npx playwright install chromium
@@ -37,9 +43,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-data
+          git add package-data ai-resources/catalogue.json ai-resources/data.js
           if ! git diff --cached --quiet; then
-            git commit -m "Sync generated browser download sources [skip ci]"
+            git commit -m "Sync generated browser downloads and AI catalogue [skip ci]"
             git push origin HEAD:main
           fi
       - name: Assemble public files only
