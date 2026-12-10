@@ -60,7 +60,7 @@ function nav(){
  const resources=window.OrganonAIResources?.links||[];
  const group=(key,label,contents)=>`<details class="gallery-nav-group" data-nav-group="${key}" ${galleryNavOpen[key]?'open':''}><summary>${label}</summary><div>${contents}</div></details>`;
  const resourceGroup=ids=>ids.map(key=>resources.find(r=>r[0]===key)).filter(Boolean).map(r=>routeButton(...r)).join('');
- const design=categories.filter(r=>r[0]!=="saved").map(categoryButton).join("")+routeButton("template-icons","grid","Template Icons",iconPage,"50")+'<div class="nav-divider"></div>'+categories.filter(r=>r[0]==="saved").map(categoryButton).join("");
+ const design=categories.filter(r=>r[0]!=="saved").map(categoryButton).join("")+routeButton("template-icons","grid","Template Icons",iconPage,String(window.OrganonIcons?.all?.length||70))+'<div class="nav-divider"></div>'+categories.filter(r=>r[0]==="saved").map(categoryButton).join("");
  document.querySelector('#navigation').innerHTML=routeButton("ai-start","spark","Getting started")+group("design","DESIGN TEMPLATES",design)+group("ai","AI TEMPLATES",resourceGroup(aiIds))+group("learning","LEARNING RESOURCES",resourceGroup(learningIds))+routeButton("ai-workspace","desktop","Organon Workspace")+routeButton("project-prompt","app","Project prompt",prompt);
  document.querySelectorAll('[data-nav-group]').forEach(d=>d.addEventListener('toggle',()=>galleryNavOpen[d.dataset.navGroup]=d.open));
  document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;search='';location.hash='design-templates';delete document.documentElement.dataset.aiSection;delete document.documentElement.dataset.iconSection;renderGallery()});
