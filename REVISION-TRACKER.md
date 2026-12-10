@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 13:18 Berlin.
+Updated 2026-12-10, 13:20 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -20,6 +20,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | M01 | Mobile-only off-screen sidebar, left-edge handle, close on navigation/outside tap | Committed `05f3f2a`, `986a95a`; syntax checked; mobile review pending |
 | I01 | Compact icon colour controls plus shared Gallery palette dropdown | Committed `f2551a6`, `603a3ea`, `0344123`; 21 shared palettes and 70 icons; visual review pending |
 | B11 | Basket visual redesign: package summary, prompt and downloads left; grouped selected assets right | Committed `25e98ae`, `28a0f70`; syntax and integration anchors checked; visual review pending |
+| F01 | AI template favourites and shared Saved templates directly below Getting started; menu dividers | Committed `e2ddb9e`, `71204fe`, `96469b4`; syntax and source checks passed; browser review pending |
 
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
@@ -37,3 +38,5 @@ Source readback confirms all seven inspected JS files parse, the asset loading o
 I01 uses palettes.js directly in both icon gallery entry points. Icon primary/accent/neutral map to the shared primary/secondary/tertiary roles respectively. Manual edits mark the palette Custom. Light/dark switches retain selected preset or custom role colours, while Organon default follows the theme. Reset restores the theme default. Existing icon SVG generation, copying and basket snapshot paths are retained. Verified 2940 SVG generation combinations in source evaluation, not browser rendering. Local merge remains outstanding.
 
 B11 is a presentation-only change. Existing basket storage, removal, prompt generation, exact file list and ZIP download handlers are preserved. Distinct soft gradient panels, summary tiles and a clearer primary download button replace the flat layout. On narrow screens the two columns stack. Desktop merge and browser acceptance remain outstanding.
+
+F01 preserves the existing organon-saved localStorage key and existing design favourites. AI module IDs use the ai-template/ namespace to avoid collisions. Both kinds appear in the Saved templates collection and contribute to its count. Saved AI cards retain Read, Markdown download and basket actions. The dedicated #saved-templates route can be opened directly. Horizontal dividers separate Saved templates and the groups on both sides of AI Templates. Review actual save/unsave, reload, combined count and mobile drawer before acceptance.
