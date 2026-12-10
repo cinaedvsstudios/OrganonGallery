@@ -74,3 +74,15 @@ body>.sidebar #navigation>.nav-item{margin:4px 0 10px;font-weight:650}body>.side
  html.gallery-drawer-ready.gallery-drawer-open body{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){html.gallery-drawer-ready :is(body>.sidebar,.gallery-drawer-handle,.gallery-drawer-backdrop){transition:none!important}}
+
+/* F01 — consistent favourite controls and visible section separators. */
+body>.sidebar #navigation>.nav-divider{display:block;margin:10px 6px;border-top:1px solid #ffffff36}
+.ai-template-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+#main .ai-page .ai-favorite{color:var(--ai-muted);font-size:23px;flex-shrink:0;cursor:pointer;box-shadow:none;background:transparent;border:0;padding:4px;line-height:1}
+#main .ai-page .ai-favorite.saved{color:var(--ai-cyan)}
+#main .ai-page .ai-favorite:hover{color:var(--ai-cyan);box-shadow:none}
+.saved-ai-card .card-content{height:100%;display:flex;flex-direction:column;gap:8px}
+.saved-ai-card .card-description{flex:1}
+.saved-ai-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.saved-ai-actions .button{font-size:12px;padding:7px 9px;text-decoration:none}
+@media(max-width:760px){html.gallery-drawer-ready body>.sidebar #navigation>.nav-divider{margin:8px 4px}}
