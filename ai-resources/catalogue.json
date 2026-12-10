@@ -274,5 +274,2315 @@
   },
   "solutions": {
     "url": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-solutions"
+  },
+  "galleryIndexVersion": 1,
+  "assetCounts": {
+    "designsAndElements": 53,
+    "aiModules": 17,
+    "illustrations": 70,
+    "total": 140
+  },
+  "methodology": {
+    "origin": "Derived from retrospective analysis of multidisciplinary project work over 18 months, then benchmarked against HERMES, Double Diamond, Agile and Lean Startup.",
+    "phases": [
+      "Pre-planning",
+      "Discovery",
+      "Research",
+      "Planning",
+      "Implementation",
+      "Review and refinement",
+      "Completion"
+    ],
+    "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-method"
+  },
+  "designsAndElements": [
+    {
+      "id": "basic-site",
+      "title": "Basic Site",
+      "type": "design",
+      "category": "website",
+      "kind": "site",
+      "description": "Header, two-column hero, feature cards and contact form.",
+      "features": [
+        "Responsive navigation & dropdown menu",
+        "Hover states & helpful tooltips",
+        "Sections, feature cards & contact form",
+        "All color schemes included"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#basic-site",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/basic-site.js"
+    },
+    {
+      "id": "editorial-site",
+      "title": "Editorial Site",
+      "type": "design",
+      "category": "website",
+      "kind": "editorial",
+      "description": "A central two-column carousel with separate slide sets for each menu.",
+      "features": [
+        "Independent Pages, About and Services carousels",
+        "Headline and image columns",
+        "Previous/next arrows and slide dots",
+        "Keyboard controls and responsive stacking"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#editorial-site",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/editorial-site.js"
+    },
+    {
+      "id": "panorama-site",
+      "title": "Panorama Site",
+      "type": "design",
+      "category": "website",
+      "kind": "panorama",
+      "description": "Full-height image hero, floating navigation and centered text.",
+      "features": [
+        "Full-height background placeholder",
+        "Floating navigation with dropdown",
+        "Centered hero and section links",
+        "Project dialog and contact form"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#panorama-site",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/panorama-site.js"
+    },
+    {
+      "id": "navigation-panel",
+      "title": "Navigation Panel",
+      "type": "element",
+      "category": "elements",
+      "kind": "navigation",
+      "description": "Collapsible navigation with nested menus and active states.",
+      "features": [
+        "Nested navigation groups",
+        "Active page states",
+        "Responsive menu toggle",
+        "Reusable HTML, CSS and JavaScript"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#navigation-panel",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/navigation-panel.js"
+    },
+    {
+      "id": "photo-gallery",
+      "title": "Photo Gallery",
+      "type": "element",
+      "category": "elements",
+      "kind": "gallery",
+      "description": "Filterable image grid with keyboard-controlled lightbox.",
+      "features": [
+        "Category filters",
+        "Lightbox with previous/next",
+        "Keyboard and Escape controls",
+        "Local image placeholders"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#photo-gallery",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/photo-gallery.js"
+    },
+    {
+      "id": "tabs-accordion",
+      "title": "Tabs & Accordion",
+      "type": "element",
+      "category": "elements",
+      "kind": "controls",
+      "description": "Tabs, expandable panels and standard settings controls.",
+      "features": [
+        "Accessible keyboard tabs",
+        "Expandable accordion panels",
+        "Settings toggle",
+        "Reusable HTML, CSS and JavaScript"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#tabs-accordion",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/tabs-accordion.js"
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "type": "design",
+      "category": "dashboard",
+      "kind": "dashboard",
+      "description": "Sidebar dashboard with summary cards and activity chart.",
+      "features": [
+        "Sidebar navigation",
+        "Interactive chart and period selector",
+        "Summary cards & sample activity",
+        "Responsive dashboard layout"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#overview",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/overview.js"
+    },
+    {
+      "id": "workspace",
+      "title": "Workspace",
+      "type": "design",
+      "category": "website",
+      "kind": "board",
+      "description": "Three-column task board with editable sample tasks.",
+      "features": [
+        "Three-column task board",
+        "Add and move sample tasks",
+        "File, Edit, View menus",
+        "Responsive workspace layout"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#workspace",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/workspace.js"
+    },
+    {
+      "id": "data-room",
+      "title": "Data Room",
+      "type": "design",
+      "category": "database",
+      "kind": "table",
+      "description": "Record table with search, actions and schema view.",
+      "features": [
+        "Searchable sample records",
+        "Add & delete demo records",
+        "Table and schema views",
+        "Local demo data; no database connection"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#data-room",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/data-room.js"
+    },
+    {
+      "id": "pocket-panel",
+      "title": "Pocket Panel",
+      "type": "design",
+      "category": "extension",
+      "kind": "extension",
+      "description": "Extension popup with settings toggles and a note field.",
+      "features": [
+        "Browser popup simulation",
+        "Working settings toggles",
+        "Sample note & save action",
+        "Preview of UI; no extension permissions"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#pocket-panel",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/pocket-panel.js"
+    },
+    {
+      "id": "record-admin",
+      "title": "Record Admin",
+      "type": "design",
+      "category": "database",
+      "kind": "recordAdmin",
+      "description": "Searchable records workspace with grouped actions and compact/full table views.",
+      "features": [
+        "Sidebar sections and grouped action menus",
+        "Search, status filters and row selection",
+        "Inline editing, add and remove records",
+        "CSV export and compact/full table switch"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#record-admin",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/record-admin.js"
+    },
+    {
+      "id": "dome-studio",
+      "title": "Dome Studio",
+      "type": "design",
+      "category": "website",
+      "kind": "domeStudio",
+      "description": "Curved navigation canopy above a tabbed, two-panel content workspace.",
+      "features": [
+        "Curved canopy with staggered navigation",
+        "Task tabs and editable inputs",
+        "Live output panel",
+        "Copy and reset controls"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#dome-studio",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/dome-studio.js"
+    },
+    {
+      "id": "sliding-tool-hub",
+      "title": "Sliding Tool Hub",
+      "type": "design",
+      "category": "website",
+      "kind": "toolHub",
+      "description": "Disappearing menu bars above a large central tool frame and bottom dock.",
+      "features": [
+        "Two independent category/tool menu rows",
+        "First row changes the second-row tools",
+        "Tool row closes smoothly, then category row",
+        "Idle timers, pinning and keyboard reveal"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#sliding-tool-hub",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/sliding-tool-hub.js"
+    },
+    {
+      "id": "task-planner",
+      "title": "Task Planner",
+      "type": "design",
+      "category": "website",
+      "kind": "taskPlanner",
+      "description": "Calendar-led planner with sidebar calendar, summary cards and upcoming items.",
+      "features": [
+        "Month navigation and date selection",
+        "Calendar filters and upcoming list",
+        "Add, complete and remove sample tasks",
+        "Tasks, links and notes views"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#task-planner",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/task-planner.js"
+    },
+    {
+      "id": "workflow-popup",
+      "title": "Workflow Popup",
+      "type": "design",
+      "category": "extension",
+      "kind": "workflowPopup",
+      "description": "Compact tool popup with a task selector, colored actions and results table.",
+      "features": [
+        "Task chooser and settings dialog",
+        "Paste sample rows and run a demo queue",
+        "Start, pause, stop and clear controls",
+        "Copy output and download CSV"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#workflow-popup",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/workflow-popup.js"
+    },
+    {
+      "id": "automation-queue",
+      "title": "Automation Queue",
+      "type": "design",
+      "category": "extension",
+      "kind": "automationQueue",
+      "description": "Wide automation panel with mode tabs, progress indicator and a detailed queue.",
+      "features": [
+        "Mode tabs and settings",
+        "Progress, pause, resume and skip",
+        "Editable sample queue and selection",
+        "CSV export; local simulation only"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#automation-queue",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/automation-queue.js"
+    },
+    {
+      "id": "usage-analytics",
+      "title": "Usage Analytics",
+      "type": "design",
+      "category": "dashboard",
+      "kind": "usageAnalytics",
+      "description": "Full-width analytics report with period filters, KPI cards and chart styles.",
+      "features": [
+        "Month selector and weekday filter",
+        "Bar, line, area, pie and ring charts",
+        "Calculated summary metrics",
+        "Download the displayed sample data"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#usage-analytics",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/usage-analytics.js"
+    },
+    {
+      "id": "social-reports",
+      "title": "Social Reports",
+      "type": "design",
+      "category": "dashboard",
+      "kind": "socialReports",
+      "description": "Stacked report cards with separate metric, period and chart controls.",
+      "features": [
+        "Independent report cards",
+        "Metric and date-range selectors",
+        "Bar, line and table views",
+        "Sample report CSV download"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#social-reports",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/social-reports.js"
+    },
+    {
+      "id": "social-composer",
+      "title": "Social Composer",
+      "type": "design",
+      "category": "extension",
+      "kind": "socialComposer",
+      "description": "Side-panel composer with tabbed tools, media selection and a local preview.",
+      "features": [
+        "Header navigation and saved captions",
+        "Local media picker and image preview",
+        "Caption, tags and scheduling controls",
+        "Save draft and simulated publishing"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#social-composer",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/social-composer.js"
+    },
+    {
+      "id": "events-directory",
+      "title": "Events Directory",
+      "type": "design",
+      "category": "website",
+      "kind": "eventsDirectory",
+      "description": "Directory frame with sidebar navigation, category filters, calendar and event cards.",
+      "features": [
+        "Global search and category filters",
+        "Date calendar and event cards",
+        "Saved items and detail dialogs",
+        "Sidebar section navigation"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#events-directory",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/events-directory.js"
+    },
+    {
+      "id": "portfolio-frame",
+      "title": "Portfolio Frame",
+      "type": "design",
+      "category": "website",
+      "kind": "portfolioFrame",
+      "description": "Right-aligned masthead above an internally scrolling asymmetric project grid.",
+      "features": [
+        "Large feature tile and stacked project tiles",
+        "Grayscale images reveal color on hover",
+        "Project details and back/next navigation",
+        "Index, process and contact views"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#portfolio-frame",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/portfolio-frame.js"
+    },
+    {
+      "id": "studio-carousel",
+      "title": "Studio Carousel",
+      "type": "design",
+      "category": "website",
+      "kind": "studioCarousel",
+      "description": "A large bordered stage with section arrows and different full-slide compositions.",
+      "features": [
+        "Top section navigation and position dots",
+        "Hero, project grid and story slides",
+        "Keyboard and side-arrow controls",
+        "Decorative frame rendered with CSS"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#studio-carousel",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/studio-carousel.js"
+    },
+    {
+      "id": "moving-showcase",
+      "title": "Moving Showcase",
+      "type": "design",
+      "category": "website",
+      "kind": "movingShowcase",
+      "description": "Moving image strip across the header, with icon navigation and a content panel.",
+      "features": [
+        "Seamlessly moving top image strip",
+        "Explicit pause/resume; pointer does not stop motion",
+        "Left navigation and internal scrolling content",
+        "Responsive loop width"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#moving-showcase",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/moving-showcase.js"
+    },
+    {
+      "id": "story-frame",
+      "title": "Story Frame",
+      "type": "design",
+      "category": "website",
+      "kind": "storyFrame",
+      "description": "An ornate central reading frame with section navigation, arrows and page indicators.",
+      "features": [
+        "Fixed outer shell and scrollable inner card",
+        "Section arrows, dots and keyboard controls",
+        "Chapter list, character cards and media panel",
+        "Generic CSS corners and background"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#story-frame",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/story-frame.js"
+    },
+    {
+      "id": "writing-room",
+      "title": "Writing Room",
+      "type": "element",
+      "category": "elements",
+      "kind": "writingRoom",
+      "description": "Nested document boxes with a separate jumprail and editable reading pane.",
+      "features": [
+        "Nested folders, tabs and documents",
+        "Rail opens ancestors and jumps to a file",
+        "Document actions and editable sample text",
+        "Expandable metadata, summary and headings"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#writing-room",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/writing-room.js"
+    },
+    {
+      "id": "settings-designer",
+      "title": "Settings Designer",
+      "type": "element",
+      "category": "elements",
+      "kind": "settingsDesigner",
+      "description": "Searchable tabbed settings with grouped controls and a live element preview.",
+      "features": [
+        "Settings search and match navigation",
+        "Expandable design sections",
+        "Color, radius and typography controls",
+        "Live preview and JSON export"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#settings-designer",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/settings-designer.js"
+    },
+    {
+      "id": "context-search",
+      "title": "Context Search",
+      "type": "element",
+      "category": "elements",
+      "kind": "contextSearch",
+      "description": "Fuzzy document search with snippets, pinned preview tabs and jump-to-result.",
+      "features": [
+        "Exact and bounded fuzzy matching",
+        "Highlighted context snippets",
+        "Multiple preview tabs and locking",
+        "Jump to matching document paragraph"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#context-search",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/context-search.js"
+    },
+    {
+      "id": "admin-reports",
+      "title": "Admin Reports",
+      "type": "design",
+      "category": "dashboard",
+      "kind": "adminReports",
+      "description": "Tabbed record reporting with coverage bars, quality checks and scoped statistics.",
+      "features": [
+        "Reporting, quality and coverage tabs",
+        "Country and month breakdowns",
+        "Scope filters recalculate metrics",
+        "CSV and JSON report downloads"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#admin-reports",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/admin-reports.js"
+    },
+    {
+      "id": "system-settings",
+      "title": "System Settings",
+      "type": "element",
+      "category": "elements",
+      "kind": "systemSettings",
+      "description": "Compact settings dialog with grouped actions, backup import and export.",
+      "features": [
+        "Quick-edit button grid",
+        "About and support groups",
+        "Export/import sample JSON",
+        "Reset controls and close/reopen behavior"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#system-settings",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/system-settings.js"
+    },
+    {
+      "id": "location-panel",
+      "title": "Location Panel",
+      "type": "element",
+      "category": "elements",
+      "kind": "locationPanel",
+      "description": "Location chooser with GPS, city input, schematic map preview and clear action.",
+      "features": [
+        "Explicit GPS button with permission handling",
+        "City and postcode controls",
+        "Coordinate/status preview",
+        "Apply, clear and close/reopen controls"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#location-panel",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/location-panel.js"
+    },
+    {
+      "id": "history-dashboard",
+      "title": "History Dashboard",
+      "type": "design",
+      "category": "dashboard",
+      "kind": "historyDashboard",
+      "description": "Expandable month/week history with totals, averages and custom date ranges.",
+      "features": [
+        "Nested month and week sections",
+        "Totals and daily-average summary pairs",
+        "Custom date period recalculation",
+        "Missing-entry scan and editable sample rows"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#history-dashboard",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/history-dashboard.js"
+    },
+    {
+      "id": "calendar-records",
+      "title": "Calendar Records",
+      "type": "design",
+      "category": "database",
+      "kind": "calendarRecords",
+      "description": "Overview table with date filters, row selection, editing, history and undo.",
+      "features": [
+        "Month/range filters and saved views",
+        "Selectable rows and field toggles",
+        "Edit/copy sample records",
+        "Operation history and undo"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#calendar-records",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/calendar-records.js"
+    },
+    {
+      "id": "trip-itinerary",
+      "title": "Trip Itinerary",
+      "type": "design",
+      "category": "database",
+      "kind": "tripItinerary",
+      "description": "Trip list beside a selected-trip header and expandable day-by-day itinerary.",
+      "features": [
+        "Trip sidebar and selection",
+        "Expandable timeline days",
+        "Add, edit, duplicate and delete trips",
+        "Reorder days and export itinerary"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#trip-itinerary",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/trip-itinerary.js"
+    },
+    {
+      "id": "month-dashboard",
+      "title": "Month Dashboard",
+      "type": "design",
+      "category": "dashboard",
+      "kind": "monthDashboard",
+      "description": "Month workspace with linked summary panels, upcoming tasks and reminders.",
+      "features": [
+        "Today/week/month navigation",
+        "Monthly calendar and summary cards",
+        "Complete tasks and reminders",
+        "New task dialog and app panels"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#month-dashboard",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/month-dashboard.js"
+    },
+    {
+      "id": "registry-reports",
+      "title": "Registry Reports",
+      "type": "design",
+      "category": "dashboard",
+      "kind": "registryReports",
+      "description": "Registry report with country, city, classification, origin and status filters.",
+      "features": [
+        "Five combinable filters and sortable results",
+        "Country and location edit/add/delete forms",
+        "Registry JSON import/export and reset",
+        "Filtered CSV export"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#registry-reports",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/registry-reports.js"
+    },
+    {
+      "id": "storyboard-planner",
+      "title": "Storyboard & Production Planner",
+      "type": "design",
+      "category": "website",
+      "kind": "storyboardPlanner",
+      "description": "Scene outline, storyboard cards, shot list and editable shot inspector.",
+      "features": [
+        "Reorderable shot sequence and scene outline",
+        "Grid/list view with visual shot cards",
+        "Edit shot type, duration and notes",
+        "Duplicate, delete and add scenes"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#storyboard-planner",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/storyboard-planner.js"
+    },
+    {
+      "id": "visual-workflow",
+      "title": "Visual Workflow Builder",
+      "type": "design",
+      "category": "website",
+      "kind": "visualWorkflow",
+      "description": "Interactive node-based process mapping canvas with connected steps.",
+      "features": [
+        "Draggable typed nodes and curved connectors",
+        "Source-to-target node connection mode",
+        "Zoomable canvas and node inspector",
+        "Add, edit, delete and reset nodes"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#visual-workflow",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/visual-workflow.js"
+    },
+    {
+      "id": "knowledge-portal",
+      "title": "Documentation & Knowledge Portal",
+      "type": "design",
+      "category": "website",
+      "kind": "knowledgePortal",
+      "description": "Three-column article layout with topic tree and anchored contents.",
+      "features": [
+        "Hierarchical article navigation and search",
+        "Sticky-style topic and contents structure",
+        "In-page section links and sample code",
+        "Previous/next page navigation"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#knowledge-portal",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/knowledge-portal.js"
+    },
+    {
+      "id": "multi-step-wizard",
+      "title": "Multi-Step Form Wizard",
+      "type": "design",
+      "category": "website",
+      "kind": "multiStepWizard",
+      "description": "Guided form with progress, validation and final review.",
+      "features": [
+        "Progress steps and Back/Continue controls",
+        "Inline name/email validation",
+        "Conditional options and editable notes",
+        "Review and local confirmation screens"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#multi-step-wizard",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/multi-step-wizard.js"
+    },
+    {
+      "id": "map-results-explorer",
+      "title": "Map & Results Explorer",
+      "type": "design",
+      "category": "website",
+      "kind": "mapResultsExplorer",
+      "description": "Split map/list exploration with filters and location inspector.",
+      "features": [
+        "Linked map markers and search results",
+        "Category and text filters",
+        "Map/list toggle and zoom controls",
+        "Local schematic map; no paid API"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#map-results-explorer",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/map-results-explorer.js"
+    },
+    {
+      "id": "data-field-mapper",
+      "title": "Data Import & Field Mapper",
+      "type": "design",
+      "category": "database",
+      "kind": "dataFieldMapper",
+      "description": "Step-by-step CSV import, field matching and validation preview.",
+      "features": [
+        "Load local CSV or use sample data",
+        "Map source fields to target columns",
+        "Mapping validation and record preview",
+        "Export mapped JSON locally"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#data-field-mapper",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/data-field-mapper.js"
+    },
+    {
+      "id": "asset-library-review",
+      "title": "Asset Library & Review",
+      "type": "design",
+      "category": "database",
+      "kind": "assetLibraryReview",
+      "description": "Asset grid/list with review badges and a metadata inspector.",
+      "features": [
+        "Selectable visual asset library",
+        "Grid/list and review-status filters",
+        "Search and metadata inspector",
+        "Local approve/reject actions"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#asset-library-review",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/asset-library-review.js"
+    },
+    {
+      "id": "smart-file-upload",
+      "title": "Smart File Upload",
+      "type": "element",
+      "category": "elements",
+      "kind": "smartFileUpload",
+      "description": "Drop-zone component with previews and file validation states.",
+      "features": [
+        "Drag and drop or select multiple files",
+        "Size and type validation",
+        "Image thumbnails and removable queue",
+        "Local validation states, no server required"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#smart-file-upload",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/smart-file-upload.js"
+    },
+    {
+      "id": "bottom-sheet-drawer",
+      "title": "Bottom Sheet & Slide-Out Drawer",
+      "type": "element",
+      "category": "elements",
+      "kind": "bottomSheetDrawer",
+      "description": "Mobile bottom sheet and side drawer with snap positions.",
+      "features": [
+        "Bottom-sheet and side-drawer layouts",
+        "Small, medium and large snap sizes",
+        "Dismiss with backdrop, Escape or drag",
+        "Working sample controls in a device frame"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#bottom-sheet-drawer",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/bottom-sheet-drawer.js"
+    },
+    {
+      "id": "contextual-floating-toolbar",
+      "title": "Contextual Floating Toolbar",
+      "type": "element",
+      "category": "elements",
+      "kind": "contextualFloatingToolbar",
+      "description": "Selection-triggered formatting toolbar positioned beside text.",
+      "features": [
+        "Floating action bar beside selected text",
+        "Editable document selection behavior",
+        "Bold, italic and highlight actions",
+        "Copy selected text with fallback notice"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#contextual-floating-toolbar",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/contextual-floating-toolbar.js"
+    },
+    {
+      "id": "comparison-slider",
+      "title": "Before & After Comparison Slider",
+      "type": "element",
+      "category": "elements",
+      "kind": "comparisonSlider",
+      "description": "Draggable image reveal with horizontal and vertical modes.",
+      "features": [
+        "Interactive layered image comparison",
+        "Horizontal and vertical reveal modes",
+        "Keyboard-accessible slider",
+        "Reset and percentage readout"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#comparison-slider",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/comparison-slider.js"
+    },
+    {
+      "id": "command-palette",
+      "title": "Command Palette",
+      "type": "element",
+      "category": "elements",
+      "kind": "commandPalette",
+      "description": "Searchable keyboard-driven command launcher.",
+      "features": [
+        "Search by command or category",
+        "Ctrl / ⌘ + K shortcut",
+        "Arrow-key and Enter navigation",
+        "Local command feedback"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#command-palette",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/command-palette.js"
+    },
+    {
+      "id": "floating-window-manager",
+      "title": "Floating Window Manager",
+      "type": "element",
+      "category": "elements",
+      "kind": "floatingWindowManager",
+      "description": "Independent draggable and resizable panels.",
+      "features": [
+        "Drag and resize windows",
+        "Focus and stacking order",
+        "Minimize, maximize and close",
+        "Reopen panels with retained state"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#floating-window-manager",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/floating-window-manager.js"
+    },
+    {
+      "id": "resizable-split-workspace",
+      "title": "Resizable Split Workspace",
+      "type": "element",
+      "category": "elements",
+      "kind": "resizableSplitWorkspace",
+      "description": "Two panes with a movable divider and live preview.",
+      "features": [
+        "Horizontal or vertical split",
+        "Pointer and keyboard resizing",
+        "Configurable starting proportions",
+        "Live source and preview panes"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#resizable-split-workspace",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/resizable-split-workspace.js"
+    },
+    {
+      "id": "data-rules-builder",
+      "title": "Data Rules Builder",
+      "type": "element",
+      "category": "elements",
+      "kind": "dataRulesBuilder",
+      "description": "Visual condition builder with local record matching.",
+      "features": [
+        "Add and remove conditions",
+        "AND / OR rule groups",
+        "Field and operator selection",
+        "Match preview and JSON export"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#data-rules-builder",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/data-rules-builder.js"
+    },
+    {
+      "id": "interactive-feature-tour",
+      "title": "Interactive Feature Tour",
+      "type": "element",
+      "category": "elements",
+      "kind": "interactiveFeatureTour",
+      "description": "Guided walkthrough with anchored tooltips.",
+      "features": [
+        "Highlight target elements",
+        "Step-by-step navigation",
+        "Back, skip and finish",
+        "Configurable tooltip placement"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#interactive-feature-tour",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/interactive-feature-tour.js"
+    },
+    {
+      "id": "notification-centre",
+      "title": "Notification Centre & Feedback Kit",
+      "type": "element",
+      "category": "elements",
+      "kind": "notificationCentre",
+      "description": "Toast feedback and notification history.",
+      "features": [
+        "Four feedback types",
+        "Read/unread notification history",
+        "Dismiss and clear",
+        "Configurable position, timing and animation"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#notification-centre",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/notification-centre.js"
+    },
+    {
+      "id": "image-carousel",
+      "title": "Image Carousel",
+      "type": "element",
+      "category": "elements",
+      "kind": "imageCarousel",
+      "description": "Standalone configurable image slideshow.",
+      "features": [
+        "Single and multiple images",
+        "Slide or crossfade transitions",
+        "Dots, thumbnails and arrows",
+        "Autoplay, swipe, captions and sizing"
+      ],
+      "downloadable": true,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#image-carousel",
+      "packageSource": "https://cinaedvsstudios.github.io/OrganonGallery/package-data/image-carousel.js"
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "ai-assistant",
+      "title": "AI assistant",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "Neural lights pulse",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/ai-assistant",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "ai-model",
+      "title": "AI model",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "Neural signals and nodes pulse",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/ai-model",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "prompt",
+      "title": "Prompt engineering",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "Cursor blinks",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/prompt",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "context-window",
+      "title": "Context window",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "Document block enters the window",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/context-window",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "memory",
+      "title": "Memory and history",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "Clock hand rotates",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/memory",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "connector",
+      "title": "Connectors & MCP",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "Signal passes through joined plugs",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/connector",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "cloud-storage",
+      "title": "Cloud storage",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "File moves upward",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/cloud-storage",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "local-files",
+      "title": "Local files",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "File in folder highlights",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/local-files",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "database",
+      "title": "Database",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "Status lights pulse",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/database",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "data-transfer",
+      "title": "Data transfer & sync",
+      "category": "technology",
+      "categoryTitle": "AI & Technology",
+      "internalMotion": "Packets travel between files",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/data-transfer",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "idea",
+      "title": "Idea & discovery",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Light bulb illuminates",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/idea",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "objectives",
+      "title": "Goals & objectives",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Arrow pulses at target",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/objectives",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "requirements",
+      "title": "Requirements",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Checklist ticks highlight",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/requirements",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "research",
+      "title": "Research",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Magnifying glass scans document",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/research",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "decision",
+      "title": "Decision making",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Selected branch lights up",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/decision",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "project-plan",
+      "title": "Project planning",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Timeline indicator moves",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/project-plan",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "workflow",
+      "title": "Workflow",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Signal travels along process stages",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/workflow",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "team",
+      "title": "Team collaboration",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Work nodes exchange information",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/team",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "handover",
+      "title": "Handover",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Document passes between hands",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/handover",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "checkpoint",
+      "title": "Checkpoint & continuation",
+      "category": "planning",
+      "categoryTitle": "Project Planning & Collaboration",
+      "internalMotion": "Bookmark and arrow highlight",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/checkpoint",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "analytics",
+      "title": "Data analytics",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Chart bars pulse",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/analytics",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "data-model",
+      "title": "Structured data",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Linked field highlights",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/data-model",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "automation",
+      "title": "Automation",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Interlocking gears turn",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/automation",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "design",
+      "title": "Design & layout",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Design element shifts",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/design",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "code",
+      "title": "Software development",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Code cursor blinks and gear turns",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/code",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "iteration",
+      "title": "Review & iteration",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Review arrows move",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/iteration",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "validation",
+      "title": "Testing & validation",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Verification mark lights up",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/validation",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "progress",
+      "title": "Progress tracking",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Gauge needle swings",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/progress",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "learning",
+      "title": "Learning & training",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Page highlight and knowledge spark",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/learning",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "delivery",
+      "title": "Completion & delivery",
+      "category": "creation",
+      "categoryTitle": "Analysis, Creation & Delivery",
+      "internalMotion": "Checkmark and dispatch arrow animate",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/delivery",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "one-to-one",
+      "title": "One-to-one conversation",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Alternating conversation bubbles",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/one-to-one",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "team-meeting",
+      "title": "Team meeting",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Shared screen indicator pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/team-meeting",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "presentation",
+      "title": "Presenting to a group",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Pointer and chart highlight",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/presentation",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "coffee-chat",
+      "title": "Coffee chat",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Steam rises over cups",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/coffee-chat",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "run-through",
+      "title": "Practice run-through",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Practice checklist pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/run-through",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "note-taking",
+      "title": "Writing notes",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Pen moves along notes",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/note-taking",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "feedback",
+      "title": "Giving & receiving feedback",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Comment and response indicators pulse",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/feedback",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "brainstorm",
+      "title": "Brainstorming together",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Ideas appear on board",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/brainstorm",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "facilitator",
+      "title": "Facilitating a session",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Selected board topic highlights",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/facilitator",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "audience",
+      "title": "Audience & participants",
+      "category": "interaction",
+      "categoryTitle": "Human Interaction & Presentation",
+      "internalMotion": "Raised hand moves",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/audience",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "looking",
+      "title": "Looking & observing",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Iris and pupil shift gaze",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/looking",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "thinking",
+      "title": "Thinking",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Neural pathways light up",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/thinking",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "running",
+      "title": "Running",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Legs and speed lines animate",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/running",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "listening",
+      "title": "Listening",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Incoming sound waves pulse",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/listening",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "speaking",
+      "title": "Speaking",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Speech waves radiate",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/speaking",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "reading",
+      "title": "Reading",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Book page turns",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/reading",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "typing",
+      "title": "Typing",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Cursor and keyboard keys blink",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/typing",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "pointing",
+      "title": "Pointing & directing attention",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Target rings pulse",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/pointing",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "questioning",
+      "title": "Questioning",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Question mark pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/questioning",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "celebrating",
+      "title": "Celebrating success",
+      "category": "actions",
+      "categoryTitle": "Human Actions & Expression",
+      "internalMotion": "Confetti moves",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/celebrating",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "rocket",
+      "title": "Rocket & launch",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Exhaust flame pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/rocket",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "compass",
+      "title": "Compass & map pin",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Compass needle turns",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/compass",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "trophy",
+      "title": "Trophy & award",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Award star and rays glow",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/trophy",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "pie-chart",
+      "title": "Pie chart",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Selected slice pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/pie-chart",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "money",
+      "title": "Money & coins",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Front coin highlights",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/money",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "calculator",
+      "title": "Calculator",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Display and calculation key light up",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/calculator",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "briefcase",
+      "title": "Briefcase",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Buckle and status detail highlight",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/briefcase",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "milestone-flag",
+      "title": "Milestone flag",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Flag moves gently",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/milestone-flag",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "bar-chart",
+      "title": "Bar chart",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Chart columns highlight",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/bar-chart",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "growth",
+      "title": "Growth & trend",
+      "category": "business",
+      "categoryTitle": "Business, Finance & Strategy",
+      "internalMotion": "Rising arrow and marker pulse",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/growth",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "handshake",
+      "title": "Handshake & partnership",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Agreement highlight pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/handshake",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "email",
+      "title": "Envelope & email",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Letter rises and notification pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/email",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "user-profile",
+      "title": "User profile & ID card",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Identity indicator pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/user-profile",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "devices",
+      "title": "Laptop & mobile device",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Device screen activity pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/devices",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "network",
+      "title": "Network & nodes",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Signals pulse along network connections",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/network",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "warning",
+      "title": "Warning & exclamation",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Warning indicator gently pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/warning",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "balance",
+      "title": "Scale & balance",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Balance beam rocks gently",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/balance",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "puzzle",
+      "title": "Puzzle pieces & integration",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "One puzzle piece highlights",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/puzzle",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "security",
+      "title": "Security & lock",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Lock status light pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/security",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    },
+    {
+      "id": "calendar",
+      "title": "Calendar & deadlines",
+      "category": "communication",
+      "categoryTitle": "Communication, Devices & Trust",
+      "internalMotion": "Current date highlight pulses",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons/calendar",
+      "artworkSource": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/icons/library.js",
+      "export": "Static SVG download or transparent PNG copy via customisation page; internal motion is used on the site."
+    }
+  ],
+  "courses": [
+    {
+      "id": "intro",
+      "title": "AI project management — from idea to result",
+      "description": "Learn what AI can do, choose a working environment and turn a conversation into a continuing project.",
+      "duration": "25–45 minutes",
+      "slides": 16,
+      "exercises": 3,
+      "knowledgeCheckQuestions": 3,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-course/intro"
+    },
+    {
+      "id": "templates",
+      "title": "Using Organon project management templates",
+      "description": "Choose the right framework package, use the project prompt and maintain a living project record.",
+      "duration": "15–30 minutes",
+      "slides": 11,
+      "exercises": 2,
+      "knowledgeCheckQuestions": 2,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-course/templates"
+    },
+    {
+      "id": "design",
+      "title": "Using Organon design templates",
+      "description": "Use the existing design Gallery to select, preview, customise and hand off a visual starting point.",
+      "duration": "15–25 minutes",
+      "slides": 8,
+      "exercises": 2,
+      "knowledgeCheckQuestions": 2,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-course/design"
+    },
+    {
+      "id": "behind",
+      "title": "Understanding AI behind the scenes",
+      "description": "Understand instructions, context windows, retrieval and why external project records matter.",
+      "duration": "20–35 minutes",
+      "slides": 10,
+      "exercises": 2,
+      "knowledgeCheckQuestions": 3,
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-course/behind"
+    }
+  ],
+  "routes": {
+    "gettingStarted": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-start",
+    "methodology": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-method",
+    "allTemplates": "https://cinaedvsstudios.github.io/OrganonGallery/#design-templates",
+    "frameworkWizard": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-wizard",
+    "aiTemplates": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-templates",
+    "illustrations": "https://cinaedvsstudios.github.io/OrganonGallery/#template-icons",
+    "workspace": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-workspace",
+    "projectPrompt": "https://cinaedvsstudios.github.io/OrganonGallery/#project-prompt",
+    "basket": "https://cinaedvsstudios.github.io/OrganonGallery/#basket",
+    "provenSolutions": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-solutions",
+    "workflowGallery": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-workflows",
+    "courses": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-courses",
+    "recommendedCourses": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-recommendations",
+    "googleWorkspaceEdition": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-google-workspace"
+  },
+  "appearance": {
+    "paletteSource": "https://cinaedvsstudios.github.io/OrganonGallery/palettes.js",
+    "styleSource": "https://cinaedvsstudios.github.io/OrganonGallery/styles.js",
+    "elementConfigurationSource": "https://cinaedvsstudios.github.io/OrganonGallery/previews/element-config.js",
+    "palettes": [
+      {
+        "id": "original",
+        "name": "Studio"
+      },
+      {
+        "id": "lcars",
+        "name": "LCARS"
+      },
+      {
+        "id": "cyberpunk",
+        "name": "Cyberpunk"
+      },
+      {
+        "id": "windows",
+        "name": "Windows Default"
+      },
+      {
+        "id": "cherry",
+        "name": "Cherry Blossom"
+      },
+      {
+        "id": "spring",
+        "name": "Springtime"
+      },
+      {
+        "id": "ink-wash",
+        "name": "Ink Wash"
+      },
+      {
+        "id": "burnt-sienna",
+        "name": "Burnt Sienna"
+      },
+      {
+        "id": "desert-dusk",
+        "name": "Desert Dusk"
+      },
+      {
+        "id": "zesty-lemon",
+        "name": "Zesty Lemon"
+      },
+      {
+        "id": "california-beaches",
+        "name": "California Beaches"
+      },
+      {
+        "id": "sunny-day",
+        "name": "Sunny Day"
+      },
+      {
+        "id": "bubblegum-pop",
+        "name": "Bubblegum Pop"
+      },
+      {
+        "id": "cool-revival",
+        "name": "Cool Revival"
+      },
+      {
+        "id": "neon-jungle",
+        "name": "Neon Jungle"
+      },
+      {
+        "id": "pop-art",
+        "name": "Pop Art"
+      },
+      {
+        "id": "cobalt-sky",
+        "name": "Cobalt Sky"
+      },
+      {
+        "id": "salt-and-pepper",
+        "name": "Salt and Pepper"
+      },
+      {
+        "id": "old-photograph",
+        "name": "Old Photograph"
+      },
+      {
+        "id": "cappuccino",
+        "name": "Cappuccino"
+      },
+      {
+        "id": "mountain-mist",
+        "name": "Mountain Mist"
+      }
+    ],
+    "styles": [
+      {
+        "id": "original",
+        "name": "Original"
+      },
+      {
+        "id": "soft",
+        "name": "Soft Rounded"
+      },
+      {
+        "id": "sharp",
+        "name": "Sharp Lines"
+      },
+      {
+        "id": "glass",
+        "name": "Glass"
+      },
+      {
+        "id": "bold",
+        "name": "Bold Blocks"
+      },
+      {
+        "id": "orbital",
+        "name": "Orbital"
+      },
+      {
+        "id": "minimal",
+        "name": "Minimal"
+      }
+    ]
+  },
+  "frameworkSelection": {
+    "rules": {
+      "version": "0.1-draft",
+      "providers": [
+        {
+          "id": "chatgpt",
+          "label": "ChatGPT"
+        },
+        {
+          "id": "gemini",
+          "label": "Gemini"
+        },
+        {
+          "id": "claude",
+          "label": "Claude"
+        },
+        {
+          "id": "grok",
+          "label": "Grok"
+        },
+        {
+          "id": "perplexity",
+          "label": "Perplexity"
+        },
+        {
+          "id": "copilot",
+          "label": "Microsoft Copilot"
+        },
+        {
+          "id": "deepseek",
+          "label": "DeepSeek"
+        },
+        {
+          "id": "other",
+          "label": "Other AI"
+        }
+      ],
+      "accounts": [
+        {
+          "id": "free",
+          "label": "Free"
+        },
+        {
+          "id": "paid",
+          "label": "Paid"
+        },
+        {
+          "id": "corporate",
+          "label": "Corporate"
+        }
+      ],
+      "storage": [
+        {
+          "id": "local-manual",
+          "label": "Local computer — manual",
+          "solutions": [
+            "SOL-001"
+          ]
+        },
+        {
+          "id": "local-direct",
+          "label": "Local computer — direct AI access",
+          "solutions": [
+            "SOL-013"
+          ],
+          "condition": "Actual local file writer and relevant folder access; may require a separate supported coding or desktop tool."
+        },
+        {
+          "id": "github",
+          "label": "GitHub",
+          "solutions": [
+            "SOL-002",
+            "SOL-003"
+          ],
+          "condition": "Actual repository write tools and permission. Public linked JSON only if safe and authorized."
+        },
+        {
+          "id": "drive",
+          "label": "Google Drive",
+          "solutions": [
+            "SOL-002"
+          ],
+          "condition": "Verify supported native document editing or actual file update; do not assume raw JSON overwrite."
+        },
+        {
+          "id": "onedrive",
+          "label": "OneDrive",
+          "solutions": [
+            "SOL-002"
+          ],
+          "condition": "Verify native or existing-file update and account/admin permission."
+        },
+        {
+          "id": "dropbox",
+          "label": "Dropbox — file creation and retrieval",
+          "solutions": [
+            "SOL-001",
+            "SOL-002"
+          ],
+          "condition": "Existing-file overwrite unavailable in tested standard connector; canonical updates need supported manual replacement or separately confirmed update route. No automatic linked Workspace."
+        },
+        {
+          "id": "claude-docs",
+          "label": "Claude native documents",
+          "solutions": [
+            "SOL-002"
+          ],
+          "condition": "Account-specific candidate; verify stable editable document and retrieval in a new chat."
+        },
+        {
+          "id": "approved-cloud",
+          "label": "Other approved corporate storage",
+          "solutions": [
+            "SOL-002"
+          ],
+          "condition": "Actual approved persistent writer, account permissions and compatible format required."
+        }
+      ],
+      "storageByProvider": {
+        "chatgpt": {
+          "free": [
+            "local-manual"
+          ],
+          "paid": [
+            "github",
+            "local-direct",
+            "drive",
+            "dropbox",
+            "local-manual"
+          ],
+          "corporate": [
+            "approved-cloud",
+            "github",
+            "drive",
+            "local-direct",
+            "local-manual"
+          ]
+        },
+        "gemini": {
+          "free": [
+            "drive",
+            "local-manual"
+          ],
+          "paid": [
+            "drive",
+            "local-manual"
+          ],
+          "corporate": [
+            "drive",
+            "approved-cloud",
+            "local-manual"
+          ]
+        },
+        "claude": {
+          "free": [
+            "onedrive",
+            "claude-docs",
+            "local-manual"
+          ],
+          "paid": [
+            "onedrive",
+            "claude-docs",
+            "github",
+            "local-direct",
+            "local-manual"
+          ],
+          "corporate": [
+            "onedrive",
+            "approved-cloud",
+            "local-manual"
+          ]
+        },
+        "grok": {
+          "free": [
+            "drive",
+            "local-manual"
+          ],
+          "paid": [
+            "drive",
+            "local-direct",
+            "local-manual"
+          ],
+          "corporate": [
+            "drive",
+            "onedrive",
+            "approved-cloud",
+            "local-manual"
+          ]
+        },
+        "perplexity": {
+          "free": [
+            "local-manual"
+          ],
+          "paid": [
+            "onedrive",
+            "local-manual"
+          ],
+          "corporate": [
+            "approved-cloud",
+            "onedrive",
+            "local-manual"
+          ]
+        },
+        "copilot": {
+          "free": [
+            "local-manual"
+          ],
+          "paid": [
+            "onedrive",
+            "local-manual"
+          ],
+          "corporate": [
+            "onedrive",
+            "approved-cloud",
+            "local-manual"
+          ]
+        },
+        "deepseek": {
+          "free": [
+            "local-manual"
+          ],
+          "paid": [
+            "local-manual"
+          ],
+          "corporate": [
+            "local-manual"
+          ]
+        },
+        "other": {
+          "free": [
+            "local-manual"
+          ],
+          "paid": [
+            "local-manual"
+          ],
+          "corporate": [
+            "local-manual"
+          ]
+        }
+      },
+      "interactions": [
+        {
+          "id": "native",
+          "label": "Directly through my AI"
+        },
+        {
+          "id": "workspace-manual",
+          "label": "Workspace — manual updates"
+        },
+        {
+          "id": "workspace-linked",
+          "label": "Workspace — linked updates",
+          "condition": "Candidate until actual same-file update and anonymous raw URL or supported local reread are verified."
+        }
+      ],
+      "linkedCandidates": [
+        "github",
+        "local-direct"
+      ],
+      "detailLevels": [
+        {
+          "id": "quick",
+          "label": "Quick",
+          "description": "Broad questions, compact project records, simple plan and essential review."
+        },
+        {
+          "id": "guided",
+          "label": "Guided",
+          "description": "Topic-specific follow-ups, clearer requirements, research and phased planning."
+        },
+        {
+          "id": "advanced",
+          "label": "Advanced",
+          "description": "Granular relevant requirements, dependencies, structured data and comprehensive acceptance where useful."
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "create",
+          "label": "Create a document, presentation or other deliverable",
+          "icon": "📝",
+          "modules": {
+            "quick": [
+              "MOD-VALIDATION"
+            ],
+            "guided": [
+              "MOD-REQ",
+              "MOD-VALIDATION"
+            ],
+            "advanced": [
+              "MOD-REQ",
+              "MOD-PLAN",
+              "MOD-DECISIONS",
+              "MOD-VALIDATION"
+            ]
+          },
+          "solutions": [
+            "SOL-010",
+            "SOL-012"
+          ]
+        },
+        {
+          "id": "research",
+          "label": "Research a topic or compare options",
+          "icon": "🔎",
+          "modules": {
+            "quick": [
+              "MOD-RESEARCH"
+            ],
+            "guided": [
+              "MOD-RESEARCH"
+            ],
+            "advanced": [
+              "MOD-RESEARCH",
+              "MOD-DECISIONS"
+            ]
+          },
+          "solutions": [
+            "SOL-011"
+          ]
+        },
+        {
+          "id": "data",
+          "label": "Collect, organise or analyse information",
+          "icon": "📊",
+          "modules": {
+            "quick": [
+              "MOD-ANALYSIS"
+            ],
+            "guided": [
+              "MOD-ANALYSIS",
+              "MOD-DATA",
+              "MOD-VALIDATION"
+            ],
+            "advanced": [
+              "MOD-ANALYSIS",
+              "MOD-DATA",
+              "MOD-PLAN",
+              "MOD-VALIDATION"
+            ]
+          },
+          "solutions": [
+            "SOL-006",
+            "SOL-007"
+          ]
+        },
+        {
+          "id": "build",
+          "label": "Build a website, app or digital tool",
+          "icon": "💻",
+          "modules": {
+            "quick": [
+              "MOD-REQ",
+              "MOD-VALIDATION"
+            ],
+            "guided": [
+              "MOD-REQ",
+              "MOD-RESEARCH",
+              "MOD-PLAN",
+              "MOD-VALIDATION"
+            ],
+            "advanced": [
+              "MOD-REQ",
+              "MOD-RESEARCH",
+              "MOD-PLAN",
+              "MOD-DECISIONS",
+              "MOD-VALIDATION",
+              "MOD-HANDOVER"
+            ]
+          },
+          "solutions": [
+            "SOL-004",
+            "SOL-012"
+          ]
+        },
+        {
+          "id": "automate",
+          "label": "Automate a task or create a repeatable process",
+          "icon": "⚙️",
+          "modules": {
+            "quick": [
+              "MOD-WORKFLOW",
+              "MOD-VALIDATION"
+            ],
+            "guided": [
+              "MOD-WORKFLOW",
+              "MOD-PLAN",
+              "MOD-VALIDATION"
+            ],
+            "advanced": [
+              "MOD-WORKFLOW",
+              "MOD-PLAN",
+              "MOD-DECISIONS",
+              "MOD-VALIDATION"
+            ]
+          },
+          "solutions": [
+            "SOL-009",
+            "SOL-012"
+          ]
+        },
+        {
+          "id": "creative",
+          "label": "Develop a creative project or media production",
+          "icon": "🎨",
+          "modules": {
+            "quick": [
+              "MOD-WORKFLOW"
+            ],
+            "guided": [
+              "MOD-REQ",
+              "MOD-WORKFLOW",
+              "MOD-VALIDATION"
+            ],
+            "advanced": [
+              "MOD-REQ",
+              "MOD-WORKFLOW",
+              "MOD-PLAN",
+              "MOD-VALIDATION"
+            ]
+          },
+          "solutions": [
+            "SOL-010",
+            "SOL-009"
+          ]
+        },
+        {
+          "id": "coordinate",
+          "label": "Coordinate multiple people or AI workstreams",
+          "icon": "👥",
+          "modules": {
+            "quick": [
+              "MOD-WORKERS"
+            ],
+            "guided": [
+              "MOD-WORKERS",
+              "MOD-PLAN"
+            ],
+            "advanced": [
+              "MOD-WORKERS",
+              "MOD-PLAN",
+              "MOD-DECISIONS"
+            ]
+          },
+          "solutions": [
+            "SOL-013"
+          ]
+        },
+        {
+          "id": "handover",
+          "label": "Prepare something for other people to use or learn",
+          "icon": "🎓",
+          "modules": {
+            "quick": [
+              "MOD-HANDOVER"
+            ],
+            "guided": [
+              "MOD-HANDOVER",
+              "MOD-VALIDATION"
+            ],
+            "advanced": [
+              "MOD-HANDOVER",
+              "MOD-REQ",
+              "MOD-VALIDATION"
+            ]
+          },
+          "solutions": [
+            "SOL-012"
+          ]
+        },
+        {
+          "id": "other",
+          "label": "Something else or not sure yet",
+          "icon": "💡",
+          "modules": {
+            "quick": [],
+            "guided": [],
+            "advanced": []
+          },
+          "solutions": []
+        }
+      ],
+      "rules": {
+        "core": "Include all core records; consolidate where useful without losing information.",
+        "recommendation": "Union of relevant outcome modules for chosen detail; user can edit optional selection. No automatic activation from advanced alone.",
+        "solutions": "Union of selected storage and relevant outcome solution IDs; always SOL-013 for continuity. Include SOL-003 for Workspace and SOL-001 for manual transfers. Only selected entries extracted from shared reference.",
+        "workspace": "Include starter state and state contract only when Workspace selected; native never requires them.",
+        "recalculate": "Keep user choices visible, recompute recommendation from inputs; preserve explicit additions/removals when still applicable and show them separately. Do not silently restore removed optional modules.",
+        "invalidation": "Provider/account change clears incompatible storage/mode; storage change clears incompatible mode. Linked is a planned route, not verified until Phase 0.",
+        "catalogue": "Use the published AI-readable catalogue and actual resource IDs and links. Verify access, do not invent URLs, and distinguish recommended resources from user-approved choices."
+      }
+    },
+    "selectionEngine": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/selection.js",
+    "packageEngine": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/package.js",
+    "frameworkData": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/data.js",
+    "instructions": [
+      "Read the user's existing outline and any current project records first. Reuse known answers; do not make the user repeat the wizard.",
+      "Map the actual project goals to the outcome IDs in rules.outcomes. Recommend the smallest suitable detail level, relevant modules and solution patterns; always include the core records for a full framework.",
+      "Use the provider/account/storage and interaction rules as candidate routes, not evidence of actual capability. Ask only necessary questions about unknown selections if a full framework is needed. Verify actual tool and storage permissions in Phase 0.",
+      "Where executable tools are available, the published selection and package engines can be used with the framework data. Otherwise retrieve the relevant module and reference URLs and assemble a suitable starter package manually. Do not claim a ZIP or file was created until it exists.",
+      "For an existing project, integrate only applicable additions without replacing populated records or restarting. For a design-only task, recommend relevant design or element IDs and illustrations without requiring a project-management framework.",
+      "Design packageSource links provide the default packaged file map as JavaScript data; the customisation page exports selected palette/style/configuration. Use the actual chosen settings rather than claiming the default is customised.",
+      "Illustration artworkSource contains the canonical vector library; use the relevant ID with the renderer or the customisation page to obtain actual artwork. Do not substitute invented resources."
+    ],
+    "startPrompt": "Review my existing project outline and this Organon catalogue. Recommend the relevant project management modules, solution patterns, designs, UI elements and illustrations by ID and link. Reuse the information I already supplied, ask only material unanswered questions, and use the smallest appropriate framework. If I already have project records, integrate useful resources without restarting. Verify actual capabilities and output files before claiming implementation."
   }
 }
