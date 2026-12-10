@@ -4,7 +4,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 
 | ID | Change | Status |
 |---|---|---|
-| B01 | Expose existing styled template file map for combined ZIP; preserve individual downloads | Pending |
+| B01 | Expose existing styled template file map for combined ZIP; preserve individual downloads | Committed `f3e97d0`; syntax checked |
 | B02 | Add shared free basket state, removal, customised asset snapshots and exact file manifest | Pending |
 | B03 | Add adaptive project prompt and combined ZIP interface, including full path list | Pending |
 | B04 | Publish basket assets and connect top-bar basket and project prompt routes | Pending |
