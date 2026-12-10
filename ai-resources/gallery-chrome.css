@@ -297,3 +297,23 @@ html{scroll-padding-top:calc(var(--gallery-header-height,76px) + 12px)}
 #main .ai-page[data-resource-page=ai-wizard] .ai-environment[data-stage=pending]{box-shadow:none}
 @keyframes org-env-next{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--env-accent) 30%,transparent)}50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--env-accent) 30%,transparent),0 0 14px color-mix(in srgb,var(--env-accent) 24%,transparent)}}
 @media(prefers-reduced-motion:reduce){#main .ai-page[data-resource-page=ai-wizard] .ai-environment[data-stage=current]{animation:none}}
+
+
+/* R07/R12/R22/R23 — compact section navigation, preparation and workflow diagrams. */
+#main .org-method-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 15px}
+#main .org-method-tabs .ai-button{border-radius:999px;flex:1 1 auto;min-height:36px}
+#main .org-method-tabs .ai-button[aria-pressed=true]{background:var(--ai-blue);color:var(--ai-panel);border-color:var(--ai-blue)}
+#main .org-method-section[hidden]{display:none!important}
+#main .org-preparation-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+#main .org-preparation-steps>div{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--ai-line);border-radius:8px;background:var(--ai-panel);font-size:12px;font-weight:650}
+#main .org-preparation-steps b{display:grid;place-items:center;flex:0 0 23px;height:23px;border-radius:50%;background:var(--ai-soft);color:var(--ai-blue)}
+#main .ai-solution-family .ai-solutions-grid{gap:9px}
+#main .ai-solution-family .ai-solution-card summary small{display:block;color:var(--ai-muted);font-size:12px;font-weight:400;margin:6px 0 0;line-height:1.45}
+#main .ai-solution-family .ai-solution-card{scroll-margin-top:calc(var(--gallery-header-height,76px) + 10px)}
+#main .org-workflow-flow{display:flex;align-items:center;gap:3px;margin:5px 0 9px;padding:7px 5px;border:1px solid var(--ai-line);border-radius:8px;background:var(--ai-panel)}
+#main .org-flow-node{flex:1;min-width:0;text-align:center;padding:6px 2px;border-radius:6px;background:var(--ai-soft);color:var(--ai-blue);font-size:11px;font-weight:650;overflow-wrap:anywhere}
+#main .org-flow-node:last-child{color:var(--ai-green);background:color-mix(in srgb,var(--ai-panel) 85%,var(--ai-green))}
+#main .org-flow-link{color:var(--ai-cyan);animation:org-life-loop 2.8s ease-in-out infinite}
+#main .org-flow-link:nth-child(4){animation-delay:.7s}
+@media(max-width:600px){#main .org-preparation-steps{grid-template-columns:1fr}#main .org-workflow-flow{flex-direction:column;align-items:stretch}#main .org-flow-link{align-self:center;transform:rotate(90deg);animation:none}}
+@media(prefers-reduced-motion:reduce){#main .org-flow-link{animation:none}}
