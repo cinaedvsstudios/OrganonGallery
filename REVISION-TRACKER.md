@@ -72,15 +72,28 @@ R41 integrates the owner-supplied methodology description at the top of What is 
 
 | ID | Owner-approved task | Status |
 |---|---|---|
-| R42 | Default to Getting started; add three prominent entry points: start a project, create something, learn about AI; explain free/no Organon account | Approved |
-| R43 | Align methodology descriptions across site and downloadable materials: practice-derived origins; retain HERMES, Double Diamond, Agile and Lean Startup comparisons as subsequent benchmarking. Add animated original seven-phase Organon lifecycle diagram, including iteration | Approved |
-| R44 | Improve Quick/Guided/Advanced audience descriptions; restore non-restrictive wizard progress indicator | Approved |
-| R45 | Add clear post-download guidance: ZIP, chosen AI, upload/extract, copy prompt, start project | Approved |
-| R46 | Use Organon Gallery itself as the real example of Organon in practice, not an invented additional project; document only supported facts | Approved |
-| R47 | Remember wizard selections and unsent Workspace answers; clear basket; explain recommended package contents; improve template sorting/filtering, related assets, download size estimate and shareable template links | Approved |
-| R48 | Expand the AI-readable index to the whole Gallery, with asset identifiers, links, capabilities and framework-selection instructions so an AI with an existing outline can recommend resources without manually running the wizard | Approved |
+| R42 | Default to Getting started; add three prominent entry points: start a project, create something, learn about AI; explain free/no Organon account | Implemented; source checks passed, browser acceptance pending |
+| R43 | Align methodology descriptions across site and downloadable materials: practice-derived origins; retain HERMES, Double Diamond, Agile and Lean Startup comparisons as subsequent benchmarking. Add animated original seven-phase Organon lifecycle diagram, including iteration | Implemented; source checks passed, browser acceptance pending |
+| R44 | Improve Quick/Guided/Advanced audience descriptions; restore non-restrictive wizard progress indicator | Implemented; source checks passed, browser acceptance pending |
+| R45 | Add clear post-download guidance: ZIP, chosen AI, upload/extract, copy prompt, start project | Implemented; source checks passed, browser acceptance pending |
+| R46 | Use Organon Gallery itself as the real example of Organon in practice, not an invented additional project; document only supported facts | Implemented; source checks passed, browser acceptance pending |
+| R47 | Remember wizard selections and unsent Workspace answers; clear basket; explain recommended package contents; improve template sorting/filtering, related assets, download size estimate and shareable template links | Implemented; source checks passed, browser acceptance pending |
+| R48 | Expand the AI-readable index to the whole Gallery, with asset identifiers, links, capabilities and framework-selection instructions so an AI with an existing outline can recommend resources without manually running the wizard | Implemented; source checks passed, browser acceptance pending |
 | R49 | Review learning resources with owner before substantive course redesign | Deferred pending owner review |
 | R50 | Public identity, licensing, versioning and release presentation | Proposed, not approved for implementation yet |
 | B10 | Remote main supersedes abandoned local changes; inspect local state on reconnection and reset to verified remote main, not merge | Pending local reconnection |
 
 Do not invent a project count, alter the established methodology comparisons, add mandatory workflow gates, or represent unverified course or connector functionality as accepted. Continue only the approved items above; source checks do not substitute for browser acceptance.
+
+
+### R42–R48 implementation checkpoint
+
+- R42: `2d9bde7`, `7be0d5f`, `5f29e34`, `729ca74`: Getting started is the default route, retaining explicit deep links. Three entry cards and free/no-account guidance precede the existing six cards.
+- R43: `7be0d5f`, `5f29e34`, `42ef2c1`: original seven-phase animated lifecycle and iteration strip, practice-derived origin language in Getting started and the existing relevant course explanation. Existing comparisons, Double Diamond diagram, references and research retained. No broader course rewrite.
+- R44: `7be0d5f`, `5f29e34`: four-step non-restrictive progress display and audience-oriented guidance descriptions.
+- R45: `7be0d5f`, `2fc6d68`, `2a4b4b5`: next-step instructions for framework, basket and Project Prompt; copyable framework prompt.
+- R46: `7be0d5f`: real Gallery example in methodology page, explicitly an evolving project rather than a completed fictional case study.
+- R47: `7be0d5f`, `f613170`, `2fc6d68`, `9e15dff`, `c894e78`, `392e88d`, `77a87f1`, `9eef6d2`, `a3aba92`: wizard state, scoped browser-local Workspace drafts, clear basket with confirmation and prompt reset, core/recommended module reasons, ZIP size estimate calculated without rebuilding archive, asset filters and sorting, design detail related templates and share-link copy action. Google Workspace embedded code and downloadable package updated together. Workspace recovery requires reopening the same source and question group; storage availability varies. No server persistence.
+- R48: `d9b39ac`, `bf006c3`, `ed0e217`, `ac945a0`, `127ab06`: expanded existing catalogue with 53 designs/elements, 17 modules, 70 illustrations, four courses, routes, appearance sources and framework rules; AI-led outline-to-resource instructions and copyable starter prompt. Embedded data, catalogue and authoritative source instructions synchronised. Links for design package sources are derived from the existing package loader; this is not an exhaustive live link test.
+
+Readback checks: 11 JavaScript files parse; CSS braces balanced; 3,570 framework configurations (single outcomes plus all-outcomes combinations) successfully generated 11–24 files with zero failures. Catalogue, rule, AI-instructions/prompt, embedded Workspace and Google package parity verified. Browser rendering, localStorage behaviour in real browsers, external tool availability, live Pages deployment and all-link acceptance remain unverified. R49 remains deferred pending owner review; R50 remains proposed. Local B10 remains pending reconnection. Remote main is authoritative; do not merge or push abandoned local edits.
