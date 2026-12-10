@@ -25,6 +25,19 @@
 .choice{padding:10px;background:var(--panel)}.choice:has(input:checked){box-shadow:inset 3px 0 var(--blue)}
 .composer textarea{border-color:var(--cyan)}
 
+/* R17–R20: compact source chooser, actual phase metrics and revision feedback. */
+.workspace .source-options,.workspace-overview,.project-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.workspace .source-option{display:grid;grid-template-columns:24px minmax(0,1fr);align-content:start;text-align:left;gap:3px 8px;min-height:84px;padding:10px;background:var(--panel);border-top:3px solid var(--blue)}
+.workspace .source-option:nth-child(2){border-top-color:var(--green)}.workspace .source-option:nth-child(3){border-top-color:var(--amber)}.workspace .source-option:nth-child(4){border-top-color:var(--cyan)}
+.source-option>span{grid-row:1/3;font-size:21px;color:var(--blue)}.source-option>strong{font-size:13px;overflow-wrap:anywhere}.source-option>small{font-size:11px;color:var(--muted);font-weight:400}
+.source-option[aria-expanded=true]{background:var(--soft);border-color:var(--blue)}.source-input{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--panel)}.source-input>div:last-child{margin-top:7px}.source-hint{margin:0}
+.workspace-overview>div{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--cyan);padding:10px;text-align:left;border-radius:8px;min-width:0}.workspace-overview strong{display:block;color:var(--blue);font-size:13px}.workspace-overview small{display:block;font-size:12px;color:var(--muted)}
+.workspace-overview>div:nth-child(2){border-top-color:var(--blue)}.workspace-overview>div:nth-child(3){border-top-color:var(--green)}.workspace-overview>div:nth-child(4){border-top-color:var(--amber)}
+.project-metrics{margin:10px 0 12px}.project-metrics>div{padding:9px 10px;background:#ffffff13;border:1px solid #ffffff36;border-radius:8px;min-width:0}.project-metrics b{display:block;font-size:17px;overflow-wrap:anywhere;line-height:1.3}.project-metrics small{font-size:11px;color:#d9ecff}
+.status.ok,.status.error{padding:7px 10px;border-left:3px solid currentColor;background:var(--panel);border-radius:4px}.refreshing{animation:pulse 1.2s ease-in-out infinite}.revision-updated{animation:workspace-revision 1.1s ease-out}@keyframes workspace-revision{0%{box-shadow:0 0 0 3px #68d4bf}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:700px){.workspace .source-options,.workspace-overview,.project-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.refreshing,.revision-updated{animation:none!important}}
+
 /* Canonical Organon illustration placements. */
 .org-content-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex-shrink:0;width:30px;height:30px;margin-right:8px;line-height:0}
 .org-content-icon svg{display:block;width:100%;height:100%;overflow:visible}
@@ -52,11 +65,11 @@
 </style></head>
 <body><main class="workspace">
 <header class="head"><div><div class="eyebrow">Organon · Project management</div><h1>Workspace</h1><p class="muted">Your AI maintains the project records. This interface displays the current state and collects your answers.</p></div><div class="row"><button id="theme" class="button" type="button">☾ Dark</button><button id="refresh" class="button primary" type="button">↻ Refresh</button></div></header>
-<details class="panel source-box" id="source"><summary>Project state source</summary><div class="source-controls" id="public-source"><div class="url-row"><label>Raw JSON URL<input id="source-url" type="url" placeholder="https://raw.githubusercontent.com/…/project-state.json"></label><button class="button" id="source-load-url">Load URL</button></div><p class="muted">Use only a URL you are authorised to access. Public URLs must contain only appropriate public presentation data. For private projects, use a local file or paste the JSON.</p><div class="row"><button class="button" id="source-local">Choose local file</button><input id="source-file" type="file" accept=".json,application/json" hidden><button class="button" id="try-example">Try a fictional example</button></div><p class="muted">A supported local file handle can be refreshed. Otherwise import the updated file again.</p><label for="source-json">Or paste updated JSON</label><textarea id="source-json" placeholder="Paste project-state.json here"></textarea><div><button id="source-paste" class="button">Load pasted JSON</button></div></div><div id="gs-controls" class="source-controls" hidden><p>Connected to the project state configured in your Google Workspace deployment.</p><button class="button" id="gs-load">Read Google Workspace state</button></div></details>
+<details class="panel source-box" id="source"><summary>Project state source</summary><div class="source-controls" id="public-source"><div class="source-options"><button class="button source-option" type="button" data-source-option="url" aria-expanded="false" aria-controls="source-url-panel"><span aria-hidden="true">↗</span><strong>Use a JSON URL</strong><small>Open a permitted raw state URL.</small></button><button class="button source-option" id="source-local" type="button"><span aria-hidden="true">▤</span><strong>Choose local file</strong><small>Import project-state.json.</small></button><button class="button source-option" type="button" data-source-option="paste" aria-expanded="false" aria-controls="source-paste-panel"><span aria-hidden="true">▣</span><strong>Paste JSON</strong><small>Use state supplied by your AI.</small></button><button class="button source-option" id="try-example" type="button"><span aria-hidden="true">◈</span><strong>Try a fictional example</strong><small>Explore without project data.</small></button></div><input id="source-file" type="file" accept=".json,application/json" hidden><div id="source-url-panel" class="source-input" hidden><div class="url-row"><label>Raw JSON URL<input id="source-url" type="url" placeholder="https://raw.githubusercontent.com/…/project-state.json"></label><button class="button" id="source-load-url">Load URL</button></div><p class="muted">Use only a URL you are authorised to access. For private projects, use a local file or paste the JSON.</p></div><div id="source-paste-panel" class="source-input" hidden><label for="source-json">Paste updated JSON</label><textarea id="source-json" placeholder="Paste project-state.json here"></textarea><div><button id="source-paste" class="button">Load pasted JSON</button></div></div><p class="muted source-hint">Local file handles can be refreshed where supported. Otherwise reimport the updated state.</p></div><div id="gs-controls" class="source-controls" hidden><p>Connected to the project state configured in your Google Workspace deployment.</p><button class="button" id="gs-load">Read Google Workspace state</button></div></details>
 <p id="status" role="status" aria-live="polite" class="status">Choose a source to get started.</p>
 <section class="panel" id="old-draft" hidden><h3>Earlier answer group</h3><p class="muted">The active batch changed. Your earlier draft is still available; copy it only if you have not already supplied those answers.</p><div class="row"><button class="button" id="copy-old">Copy earlier draft</button><button class="button" id="clear-old">Dismiss</button></div><textarea id="old-json" readonly hidden></textarea></section>
-<section class="panel empty" id="empty"><h2>Ready to begin</h2><p>Choose your project-state.json source above, or try the fictional example.</p></section>
-<section id="project" hidden><div class="panel summary-card"><div class="eyebrow" id="phase-label"></div><h2 id="project-name"></h2><p id="project-summary"></p><progress id="plan-progress" value="0" max="7"></progress><p class="muted" id="phase-count"></p></div><div class="tabs" role="tablist" aria-label="Project views"><button class="tab" data-view="previous" role="tab" aria-controls="view"><span class="ico">↶</span>Previous</button><button class="tab" data-view="current" role="tab" aria-controls="view"><span class="ico">◉</span>Current</button><button class="tab" data-view="next" role="tab" aria-controls="view"><span class="ico">→</span>Next</button><button class="tab" data-view="plan" role="tab" aria-controls="view"><span class="ico">☷</span>Plan</button></div><section class="panel view" role="tabpanel" id="view"></section></section>
+<section class="panel empty" id="empty"><h2>Ready to begin</h2><p>Open your project state using the options above. Your AI maintains the records; Workspace helps you review progress and answer questions.</p><div class="workspace-overview"><div><strong>↶ Previous</strong><small>What has already been completed or reviewed.</small></div><div><strong>◉ Current</strong><small>Current work and unanswered questions.</small></div><div><strong>→ Next</strong><small>The next recorded action and dependencies.</small></div><div><strong>☷ Plan</strong><small>Phases, tasks and recorded progress.</small></div></div></section>
+<section id="project" hidden><div class="panel summary-card"><div class="eyebrow" id="phase-label"></div><h2 id="project-name"></h2><p id="project-summary"></p><div class="project-metrics" id="project-metrics"></div><progress id="plan-progress" value="0" max="7"></progress><p class="muted" id="phase-count"></p></div><div class="tabs" role="tablist" aria-label="Project views"><button class="tab" data-view="previous" role="tab" aria-controls="view"><span class="ico">↶</span>Previous</button><button class="tab" data-view="current" role="tab" aria-controls="view"><span class="ico">◉</span>Current</button><button class="tab" data-view="next" role="tab" aria-controls="view"><span class="ico">→</span>Next</button><button class="tab" data-view="plan" role="tab" aria-controls="view"><span class="ico">☷</span>Plan</button></div><section class="panel view" role="tabpanel" id="view"></section></section>
 <section class="panel"><div class="row"><a href="https://cinaedvsstudios.github.io/OrganonGallery/#ai-templates" target="_blank" rel="noopener">Shared templates</a><a href="https://cinaedvsstudios.github.io/OrganonGallery/#ai-courses" target="_blank" rel="noopener">Courses</a><a href="https://cinaedvsstudios.github.io/OrganonGallery/#ai-solutions" target="_blank" rel="noopener">Solutions</a><button class="button" id="gs-catalogue" hidden>Read public catalogue</button></div><div class="muted" id="shared-catalogue"></div></section>
 <footer class="footer">Organon Workspace · Display and answer collection only. Answers are copied to your AI; this page does not publish or edit project records. Unsent answers are stored in this browser when available and restored when the same project and question group are reopened. On shared computers, be mindful of locally stored answers.</footer></main><script>
 /* Shared Workspace renderer. No server, sign-in or write operations in the public page. */
@@ -72,6 +85,8 @@ try{dark=JSON.parse(localStorage.getItem("organon-ai-workspace-dark")||"false")}
 try{if(new URLSearchParams(location.search).get("dark")==="1")dark=true}catch{}
 function theme(v){dark=!!v;document.documentElement.dataset.dark=String(dark);$("theme").textContent=dark?"☀ Light":"☾ Dark";try{localStorage.setItem("organon-ai-workspace-dark",JSON.stringify(dark))}catch{}}
 function status(s,kind=""){$("status").textContent=s;$("status").className="status "+kind}
+function chooseSource(kind){for(const k of ["url","paste"]){const selected=k===kind;$("source-"+k+"-panel").hidden=!selected;document.querySelector('[data-source-option="'+k+'"]').setAttribute("aria-expanded",String(selected))}if(kind==="url")$("source-url").focus();if(kind==="paste")$("source-json").focus()}
+document.querySelectorAll("[data-source-option]").forEach(b=>b.onclick=()=>chooseSource(b.getAttribute("aria-expanded")==="true"?"":b.dataset.sourceOption));
 function micStop(){if(recognition){const r=recognition;recognition=null;try{r.stop()}catch{}}document.querySelectorAll(".mic.listening").forEach(b=>{b.classList.remove("listening");b.setAttribute("aria-label","Dictate answer")})}
 function validate(v){if(!isObj(v)||v.schemaVersion!==1||!Number.isInteger(v.revision)||v.revision<0||!isObj(v.project)||!isObj(v.progress)||!isObj(v.previous)||!isObj(v.current)||!isObj(v.next)||!Array.isArray(v.plan))throw Error("Not a supported Organon Workspace state (schema version 1).");
 if(!v.plan.length||!v.plan.every(p=>isObj(p)&&isText(p.id)&&p.id&&isText(p.title)&&states.includes(p.status)&&Array.isArray(p.tasks)&&p.tasks.every(t=>isObj(t)&&isText(t.id)&&isText(t.title)&&states.includes(t.status)))||new Set(v.plan.map(p=>p.id)).size!==v.plan.length||!v.plan.some(p=>p.id===v.project.currentPhase))throw Error("Invalid phase plan or current phase reference.");
@@ -87,19 +102,19 @@ function putAnswer(q,a){const m=answerMap();m.set(q.id,a);const k=draftKey();if(
 function answered(q){const a=getAnswer(q);return !!(a.text.trim()||a.ids.length)}
 function payload(){if(!state||!state.current.batchId)return null;return {schemaVersion:1,batchId:state.current.batchId,answers:state.current.questions.filter(answered).map(q=>{const a=getAnswer(q);return {questionId:q.id,questionText:q.text,selectedOptionIds:a.ids,selectedLabels:q.options.filter(o=>a.ids.includes(o.id)).map(o=>o.label),text:a.text}})}}
 function applyState(raw,newSource){const next=validate(raw);if(state&&source&&newSource&&source.key===newSource.key&&next.revision<state.revision&&next.project.name===state.project.name)throw Error("This revision is older than the displayed state. Keep the latest version or explicitly import it as a different source.");
-const before=payload(),previousKey=draftKey(),previousSource=source?.key;micStop();state=next;source=newSource||source;const afterKey=draftKey();if(before?.answers.length&&(previousKey!==afterKey||previousSource!==source?.key)){oldDraft=before;$("old-draft").hidden=false}if(previousKey!==afterKey||previousSource!==source?.key)index=0;else index=Math.min(index,Math.max(0,state.current.questions.length-1));
+const previousRevision=state?.revision,before=payload(),previousKey=draftKey(),previousSource=source?.key;micStop();state=next;source=newSource||source;const afterKey=draftKey();if(before?.answers.length&&(previousKey!==afterKey||previousSource!==source?.key)){oldDraft=before;$("old-draft").hidden=false}if(previousKey!==afterKey||previousSource!==source?.key)index=0;else index=Math.min(index,Math.max(0,state.current.questions.length-1));
 if(afterKey&&drafts.has(afterKey)){const m=drafts.get(afterKey);for(const q of next.current.questions){const a=m.get(q.id);if(a)a.ids=a.ids.filter(id=>q.options.some(o=>o.id===id))}}
-$("empty").hidden=true;$("project").hidden=false;render();status("Loaded "+(source?.label||"state")+" · revision "+state.revision+(state.updatedAt?" · "+state.updatedAt:""),"ok")}
+$("empty").hidden=true;$("project").hidden=false;$("source").open=false;render();status("Loaded "+(source?.label||"state")+" · revision "+state.revision+(state.updatedAt?" · "+state.updatedAt:""),"ok");if(previousRevision!==undefined&&previousRevision!==state.revision){const card=document.querySelector(".summary-card");card.classList.remove("revision-updated");void card.offsetWidth;card.classList.add("revision-updated")}}
 function parseText(s,newSource){let v;try{v=JSON.parse(s)}catch{throw Error("The source did not return valid JSON. Check the file or URL.")}applyState(v,newSource)}
 function failure(e){status(e?.message||String(e),"error")}
 async function readFile(file,nextSource){parseText(await file.text(),nextSource)}
 async function loadUrl(urlOverride){const raw=(typeof urlOverride==="string"?urlOverride:$("source-url").value).trim();let u;try{u=new URL(raw);if(u.protocol!=="https:"||u.username||u.password)throw Error("Use a permitted HTTPS raw JSON URL without credentials.")}catch(e){failure(e);return}try{status("Reading the JSON URL…");const response=await fetch(u.href,{cache:"no-store",credentials:"omit"});if(!response.ok)throw Error("URL returned HTTP "+response.status);parseText(await response.text(),{type:"url",key:u.href,label:"raw URL",url:u.href})}catch(e){failure(Error("URL retrieval failed: "+e.message+". Direct browser navigation is not proof of cross-origin access. Your previous state is retained."))}}
 async function localOpen(){try{if(typeof window.showOpenFilePicker!=="function"){$("source-file").click();return}const [handle]=await window.showOpenFilePicker({multiple:false,types:[{description:"Organon JSON",accept:{"application/json":[".json"]}}]});const f=await handle.getFile();await readFile(f,{type:"handle",key:"local:"+f.name,label:f.name,handle})}catch(e){if(e.name!=="AbortError"){status("Local handle unavailable. Choose a file for manual import.");$("source-file").click()}}}
-function gsLoad(){if(!gs){failure(Error("This page is not running inside the configured Apps Script web app."));return}status("Reading the permitted Google Drive state…");google.script.run.withSuccessHandler(value=>{try{typeof value==="string"?parseText(value,{type:"gs",key:"google-workspace",label:"Google Workspace"}):applyState(value,{type:"gs",key:"google-workspace",label:"Google Workspace"})}catch(e){failure(e)}finally{refreshing=false;$("refresh").disabled=false}}).withFailureHandler(e=>{failure(e);refreshing=false;$("refresh").disabled=false}).readOrganonState()}
-async function refresh(){if(refreshing)return;if(!source){if(gs){gsLoad();return}$("source").open=true;status("Choose a JSON source first.");return}refreshing=true;$("refresh").disabled=true;try{if(source.type==="gs"){gsLoad();return}if(source.type==="url")await loadUrl(source.url);else if(source.type==="handle"){const f=await source.handle.getFile();await readFile(f,source)}else if(source.type==="example"){applyState(example(),source)}else{$("source").open=true;status("Import or paste the updated JSON from your AI. This source is not automatically linked.")}}catch(e){failure(e)}finally{if(source?.type!=="gs"){refreshing=false;$("refresh").disabled=false}}}
+function gsLoad(){if(!gs){failure(Error("This page is not running inside the configured Apps Script web app."));return}status("Reading the permitted Google Drive state…");google.script.run.withSuccessHandler(value=>{try{typeof value==="string"?parseText(value,{type:"gs",key:"google-workspace",label:"Google Workspace"}):applyState(value,{type:"gs",key:"google-workspace",label:"Google Workspace"})}catch(e){failure(e)}finally{refreshing=false;$("refresh").disabled=false;$("refresh").classList.remove("refreshing")}}).withFailureHandler(e=>{failure(e);refreshing=false;$("refresh").disabled=false;$("refresh").classList.remove("refreshing")}).readOrganonState()}
+async function refresh(){if(refreshing)return;if(!source){if(gs){gsLoad();return}$("source").open=true;status("Choose a JSON source first.");return}refreshing=true;$("refresh").disabled=true;$("refresh").classList.add("refreshing");try{if(source.type==="gs"){gsLoad();return}if(source.type==="url")await loadUrl(source.url);else if(source.type==="handle"){const f=await source.handle.getFile();await readFile(f,source)}else if(source.type==="example"){applyState(example(),source)}else{$("source").open=true;if(source.type==="paste")chooseSource("paste");status("Import or paste the updated JSON from your AI. This source is not automatically linked.")}}catch(e){failure(e)}finally{if(source?.type!=="gs"){refreshing=false;$("refresh").disabled=false;$("refresh").classList.remove("refreshing")}}}
 function renderCount(){if(!state)return;const n=state.current.questions.filter(answered).length;const el=$("answer-count");if(el)el.textContent=n+" / "+state.current.questions.length+" questions answered"+(draftStorageError?" · Browser draft storage unavailable; copy answers before closing.":" · Drafts saved in this browser when entered.");const b=$("copy-answers");if(b)b.disabled=n===0}
 const list=(title,arr)=>Array.isArray(arr)&&arr.length?'<div class="section-list"><h3>'+esc(title)+'</h3><ul>'+arr.map(x=>'<li>'+esc(typeof x==="string"?x:x?.summary||x?.title||"")+'</li>').join("")+'</ul></div>':"";
-function render(){const p=state.project,plan=state.plan;const current=plan.find(x=>x.id===p.currentPhase),done=plan.filter(x=>x.status==="complete").length,applicable=plan.filter(x=>x.status!=="not-applicable").length;$("project-name").textContent=p.name||"Untitled project";$("project-summary").textContent=p.summary||state.progress.summary||"Project setup";$("phase-label").textContent=current?.title||"Current phase";$("plan-progress").max=applicable||1;$("plan-progress").value=done;$("phase-count").textContent=done+" of "+applicable+" applicable phases complete · "+(state.progress.summary||"");document.querySelectorAll(".tab").forEach(b=>{b.setAttribute("aria-selected",String(b.dataset.view===view));b.setAttribute("tabindex",b.dataset.view===view?"0":"-1")});const el=$("view");
+function render(){const p=state.project,plan=state.plan;const current=plan.find(x=>x.id===p.currentPhase),done=plan.filter(x=>x.status==="complete").length,applicable=plan.filter(x=>x.status!=="not-applicable").length;$("project-name").textContent=p.name||"Untitled project";$("project-summary").textContent=p.summary||state.progress.summary||"Project setup";$("phase-label").textContent=current?.title||"Current phase";$("plan-progress").max=applicable||1;$("plan-progress").value=done;$("phase-count").textContent=done+" of "+applicable+" applicable phases complete · "+(state.progress.summary||"");$("project-metrics").innerHTML='<div><b>'+done+'</b><small>Completed phases</small></div><div><b>'+esc(current?.title||"Current")+'</b><small>Current phase</small></div><div><b>'+Math.max(0,applicable-done)+'</b><small>Uncompleted phases</small></div><div><b>'+esc(state.revision)+'</b><small>Revision</small></div>';document.querySelectorAll(".tab").forEach(b=>{b.setAttribute("aria-selected",String(b.dataset.view===view));b.setAttribute("tabindex",b.dataset.view===view?"0":"-1")});const el=$("view");
 if(view==="previous"){const p=state.previous;el.innerHTML='<h2>Previous step</h2><p>'+esc(p.summary||"No previous step recorded.")+'</p>'+list("Completed",p.completed)+list("Reviewed",p.reviewed)+list("Changed",p.changed)+(p.next?'<p><strong>Next recorded action:</strong> '+esc(p.next)+'</p>':"")}
 else if(view==="next"){el.innerHTML='<h2>Next step</h2><p>'+esc(state.next.summary||"No next action recorded.")+'</p>'+(state.next.dependsOn?'<p class="notice">Depends on: '+esc(state.next.dependsOn)+'</p>':"")+'<p class="muted">This is the expected next step from the AI, not a promise that it is already complete.</p>'}
 else if(view==="plan"){const symbols={"not-started":"○","in-progress":"◉","blocked":"!","complete":"✓","not-applicable":"—"};el.innerHTML='<h2>Project plan</h2><div class="phase-grid">'+plan.map(p=>'<div class="phase '+(p.id===state.project.currentPhase?'current':'')+'"><div class="phase-top"><span class="'+(p.status==="complete"?"done":p.status==="blocked"?"blocked":"")+'">'+symbols[p.status]+'</span><strong>'+esc(p.title)+'</strong><small>'+esc(p.status.replace(/-/g," "))+'</small></div>'+(p.tasks.length?'<ul>'+p.tasks.map(t=>'<li>'+esc(symbols[t.status]+' '+t.title)+(t.summary?' — '+esc(t.summary):"")+'</li>').join("")+'</ul>':"")+'</div>').join("")+'</div>'+list("Research",state.research)+list("Decisions",state.decisions)}
@@ -210,6 +225,156 @@ function decorateWorkspace(){const ws=document.querySelector(".workspace");if(!w
 let queued=false;const refresh=()=>{queued=false;decorateMain();decorateHelp();decorateWorkspace()};const schedule=()=>{if(!queued){queued=true;queueMicrotask(refresh)}};
 const main=document.getElementById("main")||document.querySelector(".workspace"),dialog=document.getElementById("about-dialog");
 const observer=new MutationObserver(schedule);if(main)observer.observe(main,{childList:true,subtree:true,attributes:true,attributeFilter:["data-dark"]});if(dialog)observer.observe(dialog,{childList:true,subtree:true});observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-dark","data-ai-dark"]});window.addEventListener("hashchange",schedule);refresh();
+})();
+
+</script><script>
+/* Shared action descriptions for the Gallery and standalone Workspace.
+   Native title tooltips cover dynamic controls without changing their actions. */
+(()=>{
+"use strict";
+const routes={
+ "ai-start":"Learn how Organon works and choose where to begin.",
+ "saved-templates":"Open your saved design and AI project management templates.",
+ "design-templates":"Browse the downloadable design templates and UI elements.",
+ "template-icons":"Browse, customise, copy and download the 70 Organon illustrations.",
+ "ai-templates":"Read or download individual AI project management documents.",
+ "ai-wizard":"Select your AI, account, storage and interaction method, then assemble a tailored project framework.",
+ "ai-solutions":"Explore reusable solutions to common AI project challenges.",
+ "ai-workflows":"Browse six example workflows and the relevant project templates.",
+ "ai-method":"Understand the project management methods behind Organon.",
+ "ai-courses":"Open the interactive self-paced courses and optional practical exercises.",
+ "ai-recommendations":"Explore recommended external learning resources.",
+ "ai-workspace":"Open the Workspace launch page for reviewing project progress and answering questions.",
+ "ai-google-workspace":"View the Google Workspace edition, installation instructions and downloads.",
+ "project-prompt":"Choose the intended result, tell your AI how to use the selected assets and generate the project prompt.",
+ "ai-prompt":"Choose how to use your selected assets and generate a project prompt.",
+ basket:"Review selected assets, remove items and download the combined project package."
+};
+const categories={all:"Browse all design templates, AI documents and illustrations.",website:"Browse website and web application design templates.",database:"Browse database interface templates.",extension:"Browse Chrome extension interface templates.",dashboard:"Browse dashboard design templates.",elements:"Browse individual reusable interface elements.",saved:routes["saved-templates"]};
+const ids={
+ "basket-link":routes.basket,"help-button":"Open the Gallery help and usage instructions.","top-download":"Download the current customised template and its instructions as a ZIP.",
+ "lock-site-theme":"Keep the Gallery colours unchanged while customising a template palette.",
+ search:"Filter the collection by template or illustration name.","sort":"Change the order of the displayed templates.",
+ "reset-filter":"Clear the current filter and show all templates.","back":"Return to the template collection.",
+ "add-detail-basket":"Add the current customised template and its configuration to the basket.",
+ fullscreen:"Expand the interactive preview to fullscreen.","style-preset":"Apply a predefined visual style to the template.",
+ "style-shape":"Change the shape and rounding of template controls.","style-fill":"Choose solid or gradient button backgrounds.",
+ "style-panels":"Choose solid or translucent panels.","style-icons":"Change the template's icon appearance.",
+ "style-border":"Adjust the border thickness of template components.","reset-style":"Restore the original template style settings.",
+ "ai-theme":"Switch the resource pages between light and dark appearance.",
+ "ai-recalculate":"Recalculate recommended modules using your current environment, goals and guidance level.",
+ "ai-setup-done":"Mark the applicable one-time setup steps as completed; actual access will still be verified.",
+ "ai-download-package":"Download the selected framework documents and instructions as a ZIP.",
+ "ai-add-framework":"Add the configured project framework to the shared basket.",
+ "ai-open-workspace":"Launch Organon Workspace in a separate tab.",
+ "ai-google-download":"Download the self-contained Google Workspace edition and setup files.",
+ "ai-copy-prompt":"Copy the AI project instructions to your clipboard.",
+ "ai-prompt-text":"Read or select the generated project instructions.",
+ "ob-goal":"Optionally describe the subject, audience, content and requirements. This text is included in your AI prompt.",
+ "ob-prompt":"Read or select the generated instructions for your AI, including the exact selected package files.",
+ "ob-copy":"Copy the generated project prompt to your clipboard.",
+ "ob-download":"Download the selected assets, exact manifest and generated project instructions together as a ZIP.",
+ "il-search":"Filter illustrations by name or category keyword.",
+ "il-scale":"Resize the artwork within its transparent SVG canvas.",
+ "il-soft":"Adjust the rounding of supported corners in the illustration.",
+ "il-weight":"Adjust the thickness of the illustration's strokes.",
+ "il-copy":"Copy a transparent PNG of the currently customised illustration to your clipboard.",
+ "il-download":"Download the customised illustration as a static editable SVG file.",
+ "il-reset":"Restore the original illustration colours and appearance.",
+ "il-add-basket":"Add the current customised illustration to your basket.",
+ "ai-context-slider":"Change the amount of conversation context in the learning example.",
+ "ai-slide-prev":"Return to the previous learning slide.",
+ "ai-slide-next":"Continue to the next learning slide, or complete the module at the end.",
+ "ai-practice-prev":"Return to the previous practical exercise.",
+ "ai-practice-next":"Continue to the next practical exercise.",
+ "ai-copy-exercise":"Copy the practical exercise prompt for use with your AI.",
+ "ai-quiz":"Open the optional knowledge check.","ai-quiz-close":"Close the optional knowledge check.",
+ "ai-reset-learning":"Reset saved progress for the learning experience.",
+ "ai-practice-yes":"Continue to the optional practical module.",
+ "ai-practice-no":"Finish without starting the optional practical module.",
+ "ai-review":"Review the last learning slide.",
+ "source-url":"Enter the authorised raw JSON URL for your current project state.",
+ "source-load-url":"Load the project state from the entered JSON URL.",
+ "source-local":"Open a local project-state JSON file.","source-file":"Choose a project-state JSON file.",
+ "source-json":"Paste the updated project-state JSON supplied by your AI.",
+ "source-paste":"Load and display the pasted project state.","try-example":"Load a fictional example to explore Workspace.",
+ "gs-load":"Read the project state configured in Google Workspace.",
+ "gs-catalogue":"Read the shared public template catalogue.",
+ theme:"Switch Workspace between light and dark appearance.",
+ refresh:"Reload the current project state from its configured source.",
+ "copy-old":"Copy the earlier unsent answer draft to your clipboard.",
+ "clear-old":"Dismiss the earlier answer draft.","clear-options":"Clear selected answer options for this question.",
+ "answer-text":"Type your answer or add details to the selected options.",
+ mic:"Dictate your answer using the microphone where supported.",
+ "prev-question":"Go to the previous project question.","next-question":"Go to the next project question.",
+ "copy-answers":"Copy your collected answers to give back to your AI.",
+ "answer-json":"View the structured answers to supply to your AI."
+};
+const account={free:"Use an existing free AI account; available capabilities will be checked.",paid:"Use an existing paid AI subscription; available capabilities will be checked.",corporate:"Use an existing company or organisation AI account, subject to its approved tools and policies."};
+const views={previous:"Review the work completed and recorded by your AI.",current:"Review and answer the current project questions.",next:"See the upcoming work and next steps.",plan:"Review the recorded project plan and phases."};
+const selector='button,a[href],summary,input:not([type=hidden]),select,textarea,[role=button],[role=link],[role=tab],[role=checkbox],[role=radio],[contenteditable=true],label:has(input,select,textarea),label[for],[onclick]';
+const own=new WeakMap();
+const clean=s=>String(s||"").replace(/\s+/g," ").trim();
+const label=e=>clean(e?.textContent);
+function context(e){return label(e.closest(".ai-card,.card,.il-tile")?.querySelector("h3,.card-title,.il-item>span"))}
+function routeTip(h){if(!h?.startsWith("#"))return "";const path=h.slice(1),key=path.split("/")[0];if(path.includes("/")&&key==="ai-template")return "Open the selected AI project management document.";if(path.includes("/")&&key==="template-icons")return "Open this illustration in the customisation gallery.";if(path.includes("/")&&key==="ai-course")return "Open the selected interactive course or practical exercise.";return routes[key]||""}
+function fieldLabel(e){return clean(e.getAttribute("aria-label")||Array.from(e.labels||[]).map(label).join(" ")||e.closest("label")?.textContent||e.getAttribute("placeholder")||e.name||e.id).replace(/[:.]+$/,"")}
+function describe(e){
+ const d=e.dataset,id=e.id,t=label(e),name=fieldLabel(e),ctx=context(e),aria=clean(e.getAttribute("aria-label"));
+ if(ids[id])return ids[id];
+ if(d.route)return routes[d.route]||"Open "+t+".";
+ if(d.category)return categories[d.category]||"Browse "+t+".";
+ if(d.view)return views[d.view]||"Open the "+t+" view.";
+ if(d.device)return "Preview the template at "+d.device+" screen width.";
+ if(d.open)return "Open "+(ctx||aria||t||"the selected template")+" for preview and customisation.";
+ if(d.save!==undefined||d.saveAi!==undefined)return aria?aria+".":"Save or remove this template from your favourites.";
+ if(d.remove!==undefined)return aria?aria+".":"Remove this asset from the basket.";
+ if(d.addDesign!==undefined||d.addSavedAi!==undefined||d.basketTemplate!==undefined||d.addIcon!==undefined)return "Add "+(ctx||"this asset")+" to the combined project basket.";
+ if(d.iconPalette!==undefined||d.theme!==undefined)return e.matches(".il-theme-btn")?"Preview the illustration in "+d.theme+" mode.":"Apply "+(t||d.theme||"this")+" colour palette.";
+ if(d.filter!==undefined)return "Show illustrations in "+t+".";
+ if(e.matches(".il-item"))return "Select "+(t||aria)+" for customisation.";
+ if(e.matches(".gallery-drawer-backdrop"))return "Close the navigation menu.";
+ if(e.tagName==="SUMMARY"){
+  if(e.matches(".palette-trigger"))return e.closest("#style-menu")?"Open the template style customisation controls.":"Open the colour palette menu.";
+  if(e.closest(".il-palette-menu"))return "Choose a shared colour palette for the illustration.";
+  if(e.closest(".gallery-nav-group"))return "Expand or collapse the "+t.toLowerCase()+" navigation group.";
+  if(e.closest(".ob-file-details"))return "Expand or collapse the exact list of files in the ZIP.";
+  return "Expand or collapse "+(t||"these details")+".";
+ }
+ if(e.tagName==="LABEL"){const input=e.control||e.querySelector("input,select,textarea");return input?describe(input):""}
+ if(e.matches("input[type=radio],input[type=checkbox]")){
+  if(e.name==="provider")return "Use "+(name||e.value)+" as the AI service for your project.";
+  if(e.name==="account")return account[e.value]||"Select this account type.";
+  const help=clean(e.closest("label")?.querySelector("small")?.textContent);
+  return help?help:(e.type==="checkbox"?"Include or exclude ":"Choose ")+(name||e.value||"this option")+".";
+ }
+ if(e.matches("input[type=range],input[type=color]"))return "Adjust "+(name||"this setting")+".";
+ if(e.matches("input,select,textarea"))return (e.readOnly?"Read or select ":e.tagName==="SELECT"?"Choose ":"Enter ")+(name||"a value")+".";
+ if(e.matches(".brand"))return "Return to the Organon Gallery template collection.";
+ if(e.matches("a[href]")){
+  if(e.hasAttribute("download"))return "Download "+(ctx||t||"this file")+" to your device.";
+  if(t==="Read"&&ctx)return "Read "+ctx+".";
+  const rt=routeTip(e.getAttribute("href"));if(rt)return rt;
+  return "Open "+(aria||t||"this link")+(e.target==="_blank"?" in a new tab.":".");
+ }
+ if(e.matches(".dialog-close"))return "Close this dialog.";
+ if(/^Open$/.test(t)&&ctx)return "Open "+ctx+".";
+ if(/^Read$/.test(t)&&ctx)return "Read "+ctx+".";
+ if(/add to basket/i.test(t))return "Add "+(ctx||"this asset")+" to the combined project basket.";
+ return aria?aria+".":t?t.replace(/^[＋↻↓←→✓☀☾]+\s*/,"")+".":"Activate this control.";
+}
+function apply(e){
+ if(!e.matches(selector))return;
+ const prev=own.get(e),existing=e.getAttribute("title");
+ if(existing&&existing!==prev)return; // Retain authored, more specific help.
+ const tip=describe(e);
+ if(tip&&existing!==tip){e.setAttribute("title",tip);own.set(e,tip)}
+}
+function scan(root){if(root.nodeType===1)apply(root);root.querySelectorAll?.(selector).forEach(apply)}
+scan(document);
+new MutationObserver(records=>{for(const r of records){if(r.type==="attributes")apply(r.target);else{for(const n of r.addedNodes)if(n.nodeType===1)scan(n);const target=r.target.nodeType===1?r.target:r.target.parentElement;if(target){const control=target.closest(selector);if(control)apply(control)}}}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["aria-label","aria-pressed","href","data-route","data-category","data-view","data-open","data-theme"]});
+document.addEventListener("pointerover",e=>{const control=e.target.closest?.(selector);if(control)apply(control)},true);
+document.addEventListener("focusin",e=>{const control=e.target.closest?.(selector);if(control)apply(control)},true);
 })();
 
 </script></body></html>
