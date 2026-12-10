@@ -131,7 +131,11 @@ async function check(page,id){
  await page.locator('[data-add-design="image-carousel"]').click();
  await page.goto(origin+'/#template-icons/analytics');
  await page.locator('#il-add-basket').click();
- await page.locator('.il-theme-btn[data-theme="dark"]').click();
+ assert.equal(await page.locator('.il-theme-btn,#il-global-theme').count(),0);
+ const initialIconTheme=await page.locator('.icon-library').getAttribute('data-theme');
+ await page.locator('#ai-theme').click();
+ await page.locator('.icon-library[data-theme="'+(initialIconTheme==='dark'?'light':'dark')+'"]').waitFor();
+ assert.equal(await page.locator('#ai-theme').count(),1);
  await page.locator('#il-add-basket').click();
  await page.goto(origin+'/#ai-wizard');
  await page.evaluate(()=>localStorage.removeItem('organon-framework-wizard-v1'));
