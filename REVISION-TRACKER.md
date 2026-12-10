@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 12:52 Berlin.
+Updated 2026-12-10, 13:07 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -18,6 +18,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | R35–R36 | Icon library and gallery | 70 designs online; owner review ongoing |
 | R37 | Reuse illustrations with internal animation in training | Outstanding |
 | M01 | Mobile-only off-screen sidebar, left-edge handle, close on navigation/outside tap | Committed `05f3f2a`, `986a95a`; syntax checked; mobile review pending |
+| I01 | Compact icon colour controls plus shared Gallery palette dropdown | Committed `f2551a6`, `603a3ea`, `0344123`; 21 shared palettes and 70 icons; visual review pending |
 
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
@@ -31,3 +32,5 @@ No private project files or account details belong in this public tracker. Keep 
 - [AI framework wizard](https://cinaedvsstudios.github.io/OrganonGallery/#ai-wizard)
 
 Source readback confirms all seven inspected JS files parse, the asset loading order, existing shared ZIP wrapper, both basket routes, all five asset types, exact same-file-map prompt generation, 70 SVGs in seven groups of ten, five-across CSS, original transparent PNG Copy action, methodology chart and existing Pages public-directory inclusion. No new automated browser testing was added; existing repository CI is unchanged. Owner acceptance remains outstanding: add a design, element and several icons with differing settings; remove one; reload; choose presentation; compare the copied prompt against the extracted combined ZIP, and try individual downloads and AI framework selections. Desktop-only version/other edits cannot be fully audited while tunnel is offline. Do not copy stale local files over these remote changes.
+
+I01 uses palettes.js directly in both icon gallery entry points. Icon primary/accent/neutral map to the shared primary/secondary/tertiary roles respectively. Manual edits mark the palette Custom. Light/dark switches retain selected preset or custom role colours, while Organon default follows the theme. Reset restores the theme default. Existing icon SVG generation, copying and basket snapshot paths are retained. Verified 2940 SVG generation combinations in source evaluation, not browser rendering. Local merge remains outstanding.
