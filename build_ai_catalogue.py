@@ -22,6 +22,7 @@ def generate():
     data = assigned(AI / "data.js", "window.OrganonAIData")
     catalogue = json.loads(read(AI / "catalogue.json"))
     site = catalogue["site"].rstrip("/") + "/"
+    catalogue["catalogueUrl"] = site+"ai-resources/catalogue.json"
     designs = read_assignment(ROOT / "catalog.js")
     courses = assigned(AI / "courses.js", "window.OrganonCourseData")["courses"]
     icon_groups = groups()
@@ -30,6 +31,7 @@ def generate():
     catalogue["designsAndElements"] = [
         dict(id=t["id"], title=t["name"], type="element" if t["category"] == "elements" else "design",
              category=t["category"], kind=t["kind"], description=t["description"], features=t["features"],
+             packageRole="additional-element" if t["category"] == "elements" else "base-template",
              downloadable=bool(t.get("ready")), page=site+"#"+t["id"],
              **({"packageSource":site+"package-data/"+t["id"]+".js"} if t.get("ready") else {}))
         for t in designs
