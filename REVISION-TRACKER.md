@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 16:05 Berlin.
+Updated 2026-12-10, 16:14 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -28,6 +28,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | N05 | Colour, gradients and hierarchy for What is Organon?, Recommended courses, Project prompt and Workspace; separate Workspace launch | Committed `596e0f6`, `5463cab`, `6a94fd6`, `5e7976e`, `9601dc9`, `82ad9f8`, `3b31243`; source checks passed; visual review pending |
 | N06 | Distinct bordered Workspace and Project prompt sidebar buttons, blue and teal gradient fills | Committed `c6d0c13`; visual review pending |
 | R38 | Framework wizard provider icons, account emphasis, differentiated environment and package gradients; Proven solutions and Getting started card grids | Committed `6638ae3`, `639839f`; source readback checked; browser visual acceptance pending |
+| R39 | Workflow gallery 3×2; faceted animated Double Diamond; site illustration motion; Project Prompt gradients and full-width output | Committed `f693de1`, `85f4838`, `2f6ebd8`, `66d38f4`, `1084f68`, `157f255`, `2e3aad0`; source checks passed; visual acceptance pending |
 
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
@@ -54,3 +55,6 @@ R37 uses the existing 70-icon library rather than new artwork. The semantic plac
 
 
 R38 adds eight local provider-specific illustrative marks (not official logo assets), a highlighted account-type group, distinct blue/teal/violet environment panels with shadows, and gradients on one-time preparation and selected package. Outcome controls and selection/package handlers remain unchanged. Proven solutions uses three columns on wide screens, two on narrower screens, and expands the selected solution across the grid for reading. Getting started retains six cards in two rows of three, with compact mobile spacing and equal-width actions. Source readback checked all anchors and six cards; JavaScript parse: passed. Browser acceptance and desktop reconciliation remain outstanding.
+
+
+R39 preserves the six Workflow Gallery use cases and all module links; sets three columns with compact mobile spacing. Double Diamond retains its four phase labels and two explanatory captions, with faceted blue/teal diamonds, downward arrows and moving signal dots. Canonical on-site illustrations now use their existing internal motion on informational pages, All templates, icon gallery and standalone Workspace placements. Provider illustrations pulse; reduced-motion preferences are respected. PNG/SVG and basket exports remain static. Project Prompt now has Desired result left, Selected assets right, and Your generated prompt across both columns beneath; narrower screens stack in that order. Distinct blue, teal and violet gradients and coloured actions are scoped to Project Prompt, leaving the ordinary basket unchanged. Five JavaScript files parse; CSS balance, layout anchors and static export paths checked. Actual rendered browser appearance and local reconciliation remain outstanding.
