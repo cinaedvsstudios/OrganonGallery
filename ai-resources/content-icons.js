@@ -57,6 +57,7 @@ const flowIds={
 const labelOf=e=>Array.from(e.childNodes).filter(n=>!(n.nodeType===1&&(n.matches("[data-org-content-icon],.ai-symbol")||n.tagName==="B"&&e.classList.contains("ai-node")))).map(n=>n.textContent).join(" ").replace(/\s+/g," ").trim();
 function themeOf(e){return e.closest('[data-dark="true"]')||document.documentElement.dataset.dark==="true"||e.closest(".topbar")&&document.documentElement.dataset.aiDark==="true"?"dark":"light"}
 function art(holder,id,animated=false,theme=null){
+ animated=true; // All on-site canonical illustrations use their existing internal motion.
  if(!valid.has(id))return;const useTheme=theme||themeOf(holder),key=id+"|"+useTheme+"|"+animated;if(holder.dataset.orgContentIcon===key)return;
  holder.dataset.orgContentIcon=key;holder.classList.add("org-content-icon");holder.setAttribute("aria-hidden","true");holder.innerHTML=lib.make(id,{theme:useTheme,animated}).replace(/<title>[\s\S]*?<\/title>/g,"");
 }
