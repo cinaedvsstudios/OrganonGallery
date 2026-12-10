@@ -56,10 +56,11 @@ function nav(){
  if(ai)galleryNavOpen.ai=true;else galleryNavOpen.design=true;
  const design=categories.map(([id,ico,label])=>`${id==='saved'?'<div class="nav-divider"></div>':''}<button class="nav-item ${!ai&&!prompt&&category===id?'active':''}" data-category="${id}" ${!ai&&!prompt&&category===id?'aria-current="page"':''}>${icon(ico)}<span>${label}</span><span class="count">${id==='all'?templates.length:id==='saved'?saved.size:templates.filter(t=>t.category===id).length}</span></button>${id==='elements'?`<button class="nav-item ${prompt?'active':''}" id="project-prompt-link" ${prompt?'aria-current="page"':''}>${icon('app')}<span>Project prompt</span></button>`:''}`).join('');
  const resources=(window.OrganonAIResources?.links||[]).map(([id,ico,label])=>`<button class="nav-item ${ai&&activeAI===id?'active':''}" data-ai-route="${id}" ${ai&&activeAI===id?'aria-current="page"':''}>${icon(ico)}<span>${label}</span></button>`).join('');
- document.querySelector('#navigation').innerHTML=`<details class="gallery-nav-group" data-nav-group="design" ${galleryNavOpen.design?'open':''}><summary>DESIGN TEMPLATES</summary><div>${design}</div></details><details class="gallery-nav-group" data-nav-group="ai" ${galleryNavOpen.ai?'open':''}><summary>AI LEARNING & RESOURCES</summary><div>${resources}</div></details>`;
+ document.querySelector('#navigation').innerHTML=`<details class="gallery-nav-group" data-nav-group="design" ${galleryNavOpen.design?'open':''}><summary>DESIGN TEMPLATES</summary><div>${design}<div class="nav-divider"></div><button class="nav-item" id="template-icons-link">${icon("grid")}<span>Template Icons</span><span class="count">50</span></button></div></details><details class="gallery-nav-group" data-nav-group="ai" ${galleryNavOpen.ai?'open':''}><summary>AI LEARNING & RESOURCES</summary><div>${resources}</div></details>`;
  document.querySelectorAll('[data-nav-group]').forEach(d=>d.addEventListener('toggle',()=>galleryNavOpen[d.dataset.navGroup]=d.open));
  document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;search='';location.hash='';delete document.documentElement.dataset.aiSection;renderGallery()});
  document.querySelector('#project-prompt-link').onclick=()=>{location.hash='project-prompt'};
+ document.querySelector('#template-icons-link').onclick=()=>{location.href="./ai-resources/icons/"};
  document.querySelectorAll('[data-ai-route]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.aiRoute});
 }
 const lines='<div class="mini-line"></div><div class="mini-line short"></div>';
