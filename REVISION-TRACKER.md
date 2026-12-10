@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 13:30 Berlin.
+Updated 2026-12-10, 13:35 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -16,7 +16,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | B10 | Reconcile local v1.3.2 and online changes after desktop reconnects; recover any additional desktop-only edits | Blocked: local access |
 | R01–R34 | Remaining visual redesign and course work from private project revision plan | Outstanding; not part of basket transfer |
 | R35–R36 | Icon library and gallery | 70 designs online; owner review ongoing |
-| R37 | Reuse illustrations with internal animation in training | Outstanding |
+| R37 | Reuse canonical Template Icons in informational pages and training | Committed `21b2700`, `66a1c43`, `df7caf0`, `ee06d12`, `2d05e0d`, `732b079`; source checked; visual acceptance pending |
 | M01 | Mobile-only off-screen sidebar, left-edge handle, close on navigation/outside tap | Committed `05f3f2a`, `986a95a`; syntax checked; mobile review pending |
 | I01 | Compact icon colour controls plus shared Gallery palette dropdown | Committed `f2551a6`, `603a3ea`, `0344123`; 21 shared palettes and 70 icons; visual review pending |
 | B11 | Basket visual redesign: package summary, prompt and downloads left; grouped selected assets right | Committed `25e98ae`, `28a0f70`; syntax and integration anchors checked; visual review pending |
@@ -48,3 +48,5 @@ B11 is a presentation-only change. Existing basket storage, removal, prompt gene
 F01 preserves the existing organon-saved localStorage key and existing design favourites. AI module IDs use the ai-template/ namespace to avoid collisions. Both kinds appear in the Saved templates collection and contribute to its count. Saved AI cards retain Read, Markdown download and basket actions. The dedicated #saved-templates route can be opened directly. Horizontal dividers separate Saved templates and the groups on both sides of AI Templates. Review actual save/unsave, reload, combined count and mobile drawer before acceptance.
 
 N01 interprets All templates literally as all 140 individual downloadable assets. AI template cards retain favourite, read, download and basket actions. Icon cards open the specific illustration in the existing customisation gallery. N05 preserves the existing methodology data and project prompt logic; Workspace opens in a separate tab and its standalone and Google-edition styles match. Header controls share a 40px height; button widths follow their labels. Source readback confirms all counts, JSON link, direct icon route, help copy, scoped styling and generated Google package parity. Actual browser acceptance and desktop merge remain outstanding. This refinement does not complete the entire private R01–R34 visual/course plan.
+
+R37 uses the existing 70-icon library rather than new artwork. The semantic placement map references 47 existing illustrations; all IDs resolve. All 45 course slide headings have an illustration (two use the general learning artwork); all 117 existing flow/grid nodes have specific artwork mappings. Lesson illustrations use the library's internal animation mode; ordinary resource pages are static. Added placements cover Getting started, methodology, AI template cards and documents, wizard outcomes/modules, solution details, workflow gallery, recommended courses, course catalogue, basket/project prompt, help and standalone Workspace. The downloadable Google Workspace edition embeds the relevant canonical geometry and renderer, with no external asset dependency; generated package matches its Index.html. Existing text, charts, controls and saved project records were retained. Source syntax and mapping checks passed, but browser visual review and desktop reconciliation remain outstanding. This does not constitute completion of the full lesson redesign backlog.
