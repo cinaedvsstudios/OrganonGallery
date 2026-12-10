@@ -206,6 +206,32 @@ async function check(page,id){
  assert.match(await page.locator('#status').textContent(),/did not return valid JSON/);
  assert.ok(await page.locator('#project').isVisible());
  console.log('Passed Workspace source selection, actual progress, draft restoration and invalid-import retention.');
+
+ // R07/R12/R22/R23: all methodology content remains reachable and solution links work.
+ await page.goto(origin+'/#ai-method');
+ await page.locator('.org-method-tabs').waitFor();
+ assert.equal(await page.locator('.org-method-tabs button').count(),5);
+ assert.equal(await page.locator('.org-method-section section.ai-panel').count(),10);
+ await page.getByRole('button',{name:'Framework comparisons',exact:true}).click();
+ await page.locator('.ai-double-diamond').waitFor({state:'visible'});
+ await page.getByRole('button',{name:'Education and programmes',exact:true}).click();
+ await page.locator('[data-method="0"]').click();
+ assert.match(await page.locator('#org-method-detail').textContent(),/4 institutions or programmes/);
+ await page.getByRole('button',{name:'Startup outcomes',exact:true}).click();
+ await page.getByText('Pipedrive:',{exact:true}).waitFor({state:'visible'});
+ await page.goto(origin+'/#ai-wizard');
+ await page.locator('.org-preparation-steps').waitFor();
+ assert.equal(await page.locator('.org-preparation-steps>div').count(),3);
+ await page.locator('.ai-setup-panel details summary').click();
+ assert.ok(await page.locator('.ai-setup-panel details .ai-document').isVisible());
+ await page.goto(origin+'/#ai-solutions');
+ assert.equal(await page.locator('.ai-solution-card').count(),14);
+ assert.equal(await page.locator('.ai-solution-family').count(),4);
+ await page.goto(origin+'/#ai-workflows');
+ assert.equal(await page.locator('.org-workflow-flow').count(),6);
+ await page.locator('a[href="#ai-solutions/SOL-011"]').click();
+ await page.locator('#SOL-011[open]').waitFor({state:'visible'});
+ console.log('Passed methodology section access, chart, setup, 14 solutions and six linked workflows.');
  assert.deepEqual(errors,[]);
  console.log('All four gallery downloads and desktop/mobile standalone controls passed. Pocket Panel native popup HTML also passed.');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();fs.rmSync(output,{recursive:true,force:true});});
