@@ -8,6 +8,9 @@ const copy=document.createElement("div");copy.className="gallery-header-copy";co
 const themeButton=document.createElement("button");themeButton.type="button";themeButton.className="button";themeButton.id="ai-theme";actions.insertBefore(themeButton,actions.querySelector("#help-button"));
 function updateThemeButton(){const dark=window.OrganonAIResources.getDark();themeButton.textContent=dark?"☀ Light mode":"☾ Dark mode";themeButton.setAttribute("aria-pressed",String(dark));themeButton.title=dark?"Switch the Gallery to light mode":"Switch the Gallery to dark mode"}
 themeButton.onclick=()=>{window.OrganonAIResources.setDark(!window.OrganonAIResources.getDark());updateThemeButton()};updateThemeButton();
+window.addEventListener("storage",e=>{if(e.key==="organon-ai-dark"){let dark=false;try{dark=JSON.parse(e.newValue||"false")}catch{}if(!!dark!==window.OrganonAIResources.getDark())window.OrganonAIResources.setDark(dark);updateThemeButton()}});
+function syncCollectionIcons(){const dark=window.OrganonAIResources.getDark();for(const link of main.querySelectorAll(".all-icon-preview")){const id=link.getAttribute("href")?.split("/")[1];if(id)link.innerHTML=window.OrganonIcons.make(id,{theme:dark?"dark":"light",animated:true})}}
+new MutationObserver(syncCollectionIcons).observe(document.documentElement,{attributes:true,attributeFilter:["data-ai-dark"]});
 const text=(el)=>el?.textContent?.trim()||"";
 function promote(){
  const page=main.querySelector(":scope > .ai-page"),icons=main.querySelector(":scope > .icon-library"),basket=main.querySelector(":scope > .ob-page");
