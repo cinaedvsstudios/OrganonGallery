@@ -86,3 +86,36 @@ body>.sidebar #navigation>.nav-divider{display:block;margin:10px 6px;border-top:
 .saved-ai-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .saved-ai-actions .button{font-size:12px;padding:7px 9px;text-decoration:none}
 @media(max-width:760px){html.gallery-drawer-ready body>.sidebar #navigation>.nav-divider{margin:8px 4px}}
+
+/* N04 — consistent header controls, including dynamically promoted dark mode. */
+html[data-gallery-palette] .main-shell>.topbar .topbar-actions>:is(#basket-link,#ai-theme,#help-button,#top-download),
+.main-shell>.topbar .topbar-actions>:is(#basket-link,#ai-theme,#help-button,#top-download),
+.main-shell>.topbar .topbar-actions .palette-trigger{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:40px;min-height:40px;font:650 13px/1.1 system-ui,sans-serif;padding:0 12px;border:1px solid #ffffff50;border-radius:8px;white-space:nowrap;box-shadow:0 2px 5px #102a4230}
+html[data-gallery-palette] .main-shell>.topbar .topbar-actions>:is(#basket-link,#ai-theme,#help-button),
+.main-shell>.topbar .topbar-actions>:is(#basket-link,#ai-theme,#help-button){background:#ffffff17;color:#fff}
+.main-shell>.topbar .topbar-actions>#help-button{width:40px;padding:0;flex:0 0 40px;font-size:17px}
+.main-shell>.topbar .topbar-actions>#top-download[hidden]{display:none!important}
+.main-shell>.topbar .topbar-actions>:is(#basket-link,#ai-theme,#help-button):hover{background:#ffffff2e}
+.main-shell>.topbar .topbar-actions>#basket-link{gap:3px}
+.all-icon-card .all-icon-preview{display:grid;place-items:center;min-height:130px;padding:12px;background:linear-gradient(145deg,#f9fcff,#e6eff7);border-bottom:1px solid #b6cadd;text-decoration:none}
+.all-icon-card .all-icon-preview svg{width:105px;height:105px;max-width:100%}
+.all-icon-card .card-content{flex:1}
+@media(max-width:760px){.main-shell>.topbar .topbar-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.main-shell>.topbar .topbar-actions>.site-theme-lock{flex-basis:100%}.main-shell>.topbar .topbar-actions>#help-button{margin-left:auto}}
+/* N05 — visual hierarchy for methodology, recommended learning and Workspace. */
+#main .ai-page:is([data-resource-page=ai-method],[data-resource-page=ai-recommendations],[data-resource-page=ai-workspace]){--resource-blue:var(--ai-blue);--resource-teal:var(--ai-green);--resource-violet:#79559a;--resource-amber:#926020;--resource-tint:var(--ai-panel)}
+#main .ai-page[data-dark=true]{--resource-violet:#c4a6f0;--resource-amber:#e6bc7e}
+#main .ai-page:is([data-resource-page=ai-method],[data-resource-page=ai-recommendations],[data-resource-page=ai-workspace]) .ai-card{--card-accent:var(--resource-blue);border-top:3px solid var(--card-accent);background:linear-gradient(145deg,var(--ai-panel) 18%,color-mix(in srgb,var(--ai-panel) 89%,var(--card-accent)) 100%);box-shadow:0 3px 10px #16364f13}
+#main .ai-page:is([data-resource-page=ai-method],[data-resource-page=ai-recommendations],[data-resource-page=ai-workspace]) .ai-card:nth-child(4n+2){--card-accent:var(--resource-teal)}
+#main .ai-page:is([data-resource-page=ai-method],[data-resource-page=ai-recommendations],[data-resource-page=ai-workspace]) .ai-card:nth-child(4n+3){--card-accent:var(--resource-violet)}
+#main .ai-page:is([data-resource-page=ai-method],[data-resource-page=ai-recommendations],[data-resource-page=ai-workspace]) .ai-card:nth-child(4n+4){--card-accent:var(--resource-amber)}
+#main .ai-page:is([data-resource-page=ai-method],[data-resource-page=ai-recommendations],[data-resource-page=ai-workspace]) .ai-card h3,
+#main .ai-page:is([data-resource-page=ai-method],[data-resource-page=ai-recommendations],[data-resource-page=ai-workspace]) .ai-card .ai-kicker{color:var(--card-accent)}
+#main .ai-page[data-resource-page=ai-method]>.ai-panel{--section-accent:var(--resource-blue);border-left:4px solid var(--section-accent);background:linear-gradient(150deg,var(--ai-panel) 40%,color-mix(in srgb,var(--ai-panel) 94%,var(--section-accent)));padding:16px}
+#main .ai-page[data-resource-page=ai-method]>.ai-panel:nth-of-type(3n){--section-accent:var(--resource-teal)}
+#main .ai-page[data-resource-page=ai-method]>.ai-panel:nth-of-type(3n+1){--section-accent:var(--resource-violet)}
+#main .ai-page[data-resource-page=ai-method]>.ai-panel>h3{color:var(--section-accent);padding-bottom:8px;border-bottom:1px solid var(--ai-line)}
+#main .ai-page[data-resource-page=ai-recommendations]>.ai-muted{border-left:3px solid var(--resource-blue);border-radius:7px;background:var(--ai-soft);padding:10px 12px}
+#main .ai-page[data-resource-page=ai-recommendations]>h3{color:var(--resource-teal)}
+#main .ai-page[data-resource-page=ai-recommendations] .ai-card .ai-button{border-color:color-mix(in srgb,var(--card-accent) 65%,var(--ai-line));color:var(--card-accent);background:var(--ai-panel)}
+#main .ai-workspace-launch .ai-card{padding:18px;gap:10px}
+#main .ai-workspace-launch .ai-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:var(--card-accent);background:color-mix(in srgb,var(--ai-panel) 78%,var(--card-accent));border:1px solid var(--ai-line)}
