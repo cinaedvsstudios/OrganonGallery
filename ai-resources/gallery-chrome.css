@@ -1,11 +1,11 @@
 /* Compact shared Gallery chrome. Does not alter embedded template previews. */
-html[data-gallery-palette] body>.sidebar,html[data-ai-section="true"][data-ai-dark="true"] body>.sidebar,body>.sidebar{background:linear-gradient(165deg,#172e4a 0%,#1d4564 58%,#205e65 100%);color:#fff;border-color:#264c64;box-shadow:3px 0 12px #142f4520}
+html[data-gallery-palette] body>.sidebar,html[data-ai-section="true"][data-ai-dark="true"] body>.sidebar,body>.sidebar{background:linear-gradient(180deg,#183d6b 0px,#183d6b 160px,#1d4564 58%,#205e65 100%);color:#fff;border-color:#264c64;border-right:0;box-shadow:none}
 body>.sidebar .brand{padding-bottom:22px}
 html[data-gallery-palette] body>.sidebar :is(.brand,.brand-sub,.nav-item,.nav-label),body>.sidebar :is(.brand,.brand-sub,.nav-item,.nav-label){color:#eef5fb}
 html[data-gallery-palette] body>.sidebar .nav-item:hover,body>.sidebar .nav-item:hover{background:#ffffff19;color:#fff}
 html[data-gallery-palette] body>.sidebar .nav-item.active,html[data-ai-section="true"][data-ai-dark="true"] body>.sidebar .nav-item.active,body>.sidebar .nav-item.active{background:#ffffff26;color:#fff;box-shadow:inset 3px 0 #72d0d5,0 2px 6px #071e3526}
 body>.sidebar .gallery-nav-group{margin-bottom:8px}body>.sidebar .nav-divider{border-color:#ffffff30}
-html[data-gallery-palette] .main-shell>.topbar,html[data-ai-section="true"][data-ai-dark="true"] .main-shell>.topbar,.main-shell>.topbar{background:linear-gradient(112deg,#183d6b 0%,#245a96 53%,#277b87 100%);color:#fff;border-color:#245a75;min-height:76px;height:auto;padding:10px 24px;gap:14px;box-shadow:0 3px 12px #102e4c30}
+html[data-gallery-palette] .main-shell>.topbar,html[data-ai-section="true"][data-ai-dark="true"] .main-shell>.topbar,.main-shell>.topbar{background:linear-gradient(90deg,#183d6b 0%,#183d6b 12px,#245a96 53%,#277b87 100%);color:#fff;border-color:#245a75;border-left:0;min-height:76px;height:auto;padding:10px 24px;gap:14px;box-shadow:0 3px 12px #102e4c30}
 .main-shell>.topbar .gallery-header-copy{flex:1;min-width:0;align-self:center}
 html[data-gallery-palette] .main-shell>.topbar h1,.main-shell>.topbar h1{color:#fff;font-size:clamp(19px,2.1vw,27px);line-height:1.2;font-weight:650;margin:2px 0;letter-spacing:-.4px}
 .gallery-header-kicker{font-size:10px;font-weight:700;letter-spacing:1.15px;text-transform:uppercase;color:#bce6ed;line-height:1.25}
@@ -47,3 +47,6 @@ html[data-ai-section="true"] .main-shell>#main,html[data-icon-section=true] .mai
 .org-method-label{font-size:10px;line-height:1.2;overflow-wrap:anywhere;align-self:start;text-align:center}
 .org-method-detail{border:1px solid var(--ai-line);border-left:4px solid var(--ai-cyan);border-radius:8px;padding:10px 12px;background:var(--ai-soft);min-height:88px;margin:5px 0 0}
 .org-method-detail h4{margin:0 0 5px}.org-method-detail ul{margin:4px 0;padding-left:19px;font-size:13px}
+
+/* Clear separation between primary navigation entries and collapsible resource groups. */
+body>.sidebar #navigation>.nav-item{margin:4px 0 10px;font-weight:650}body>.sidebar #navigation>.gallery-nav-group>summary{color:#eef5fb;text-shadow:0 1px 2px #0e28434a}
