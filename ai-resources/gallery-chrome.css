@@ -185,3 +185,30 @@ body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="
 #main .ai-page[data-resource-page=ai-start] .ai-start-links .ai-card .ai-symbol{width:34px;height:34px}
 #main .ai-page[data-resource-page=ai-start] .ai-start-links .ai-card .ai-button{padding:7px 4px;font-size:12px}
 }
+
+
+/* R39 — Workflow Gallery, faceted Double Diamond and subtle provider motion. */
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-card{min-width:0;padding:16px;box-shadow:0 4px 12px #16364f1c}
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-row{margin-top:auto}
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#main .ai-double-diamond{display:block;width:100%;max-width:900px;margin:12px auto;overflow:visible}
+#main .ai-diamond-arrow{animation:ai-diamond-down 2.8s ease-in-out infinite}
+#main .ai-double-diamond>g:nth-child(2) .ai-diamond-arrow{animation-delay:.7s}
+#main .ai-diamond-signal{animation:ai-diamond-travel 4s ease-in-out infinite}
+#main .ai-double-diamond>g:nth-child(2) .ai-diamond-signal{animation-delay:2s}
+#main .ai-diamond-point{animation:org-icon-pulse 2.5s ease-in-out infinite}
+#main .ai-provider-icon>g,#main .ai-provider-icon>path{animation:ai-provider-breathe 3s ease-in-out infinite}
+#main .ai-option:nth-child(even) .ai-provider-icon>g,#main .ai-option:nth-child(even) .ai-provider-icon>path{animation-delay:.7s}
+@keyframes ai-diamond-down{0%,100%{transform:translateY(-3px);opacity:.7}50%{transform:translateY(7px);opacity:1}}
+@keyframes ai-diamond-travel{0%{transform:translateX(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateX(340px);opacity:0}}
+@keyframes ai-provider-breathe{0%,100%{opacity:1}50%{opacity:.62}}
+@media(max-width:600px){
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid{gap:7px}
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-card{padding:8px;gap:6px;overflow-wrap:anywhere}
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-card h3{font-size:13px}
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-card p,#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-card small{font-size:11px;line-height:1.35}
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-button{font-size:10px;padding:5px;width:100%}
+#main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-symbol{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){#main :is(.ai-diamond-arrow,.ai-diamond-signal,.ai-diamond-point),#main .ai-provider-icon>*{animation:none!important}}
