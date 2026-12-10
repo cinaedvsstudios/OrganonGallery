@@ -82,6 +82,7 @@ async function check(page,id){
  // R52: restart one course without changing another course's stored progress.
  await page.evaluate(()=>localStorage.setItem('organon-ai-learning-v1',JSON.stringify({intro:{index:4,complete:true,practiceComplete:true,practiceIndex:2},templates:{index:3,complete:false,practiceComplete:false,practiceIndex:0}})));
  await page.goto(origin+'/#ai-courses');
+ await page.reload();
  await page.locator('[data-restart-course="intro"]').waitFor();
  page.once('dialog',d=>d.accept());
  await page.locator('[data-restart-course="intro"]').click();
