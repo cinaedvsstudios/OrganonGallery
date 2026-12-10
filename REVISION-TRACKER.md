@@ -1,5 +1,5 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 16:22 Berlin.
+Updated 2026-12-10, 18:01 Berlin.
 Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
 
 | ID | Change | Status |
@@ -30,6 +30,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | R38 | Framework wizard provider icons, account emphasis, differentiated environment and package gradients; Proven solutions and Getting started card grids | Committed `6638ae3`, `639839f`; source readback checked; browser visual acceptance pending |
 | R39 | Workflow gallery 3×2; faceted animated Double Diamond; site illustration motion; Project Prompt gradients and full-width output | Committed `f693de1`, `85f4838`, `2f6ebd8`, `66d38f4`, `1084f68`, `157f255`, `2e3aad0`; source checks passed; visual acceptance pending |
 | R40 | Clarify Project Prompt labels and add shared descriptive hover tooltips to Gallery and standalone Workspace | Committed `2d9f940`, `5b62ac7`, `0c1a84f`, `4275773`; source checked; browser acceptance pending |
+| R41 | What is Organon? — practice-derived origins, seven phases, eight principles and adaptable approach | Committed `a9d00c2`, `05d49e2`, `38df9cf`; source checked; visual acceptance pending |
 
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
@@ -62,3 +63,6 @@ R39 preserves the six Workflow Gallery use cases and all module links; sets thre
 
 
 R40 changes only the presentation of prompt choices; all existing stored values and prompt-generation logic are retained. The seven desired-result choices and the conditional design, element, illustration and framework choices have explicit explanatory title tooltips. Shared tooltips.js supplies native hover descriptions for sidebar categories/routes, collapsible sections, buttons, links, input controls, favourites, basket actions, template controls, icon customisation, courses and standalone Workspace, including dynamically rendered controls. Existing authored title attributes are retained. Source syntax and integration checks passed. Embedded example templates and the downloadable Google Workspace package were not modified; exhaustive rendered hover verification and desktop reconciliation remain outstanding.
+
+
+R41 integrates the owner-supplied methodology description at the top of What is Organon? and revises Hybrid by design to distinguish the practical origins of Organon from subsequent benchmarking against HERMES, Double Diamond, Agile and Lean Startup. The 18-month retrospective is described without inventing a project count. All seven phase descriptions and eight principles are included, with existing animated illustrations for the four new section headings and responsive list layouts. Existing research, diagrams, citations, methodology chart data and chart handlers are retained. JavaScript syntax and source readback passed; rendered browser acceptance and local reconciliation remain outstanding.
