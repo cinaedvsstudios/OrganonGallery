@@ -2,6 +2,8 @@
 (()=>{"use strict";
 const main=document.getElementById("main"),title=document.getElementById("page-title"),bar=document.querySelector(".main-shell>.topbar"),actions=bar?.querySelector(".topbar-actions");
 if(!main||!title||!bar||!actions)return;
+// Keep sticky preview controls below the actual (possibly wrapped) header.
+const measureHeader=()=>document.documentElement.style.setProperty("--gallery-header-height",bar.getBoundingClientRect().height+"px");measureHeader();if(window.ResizeObserver)new ResizeObserver(measureHeader).observe(bar);window.addEventListener("resize",measureHeader);
 const copy=document.createElement("div");copy.className="gallery-header-copy";const kicker=document.createElement("div");kicker.className="gallery-header-kicker";const desc=document.createElement("p");desc.className="gallery-header-description";kicker.hidden=true;desc.hidden=true;title.before(copy);copy.append(kicker,title,desc);
 const themeButton=document.createElement("button");themeButton.type="button";themeButton.className="button";themeButton.id="ai-theme";actions.insertBefore(themeButton,actions.querySelector("#help-button"));
 function updateThemeButton(){const dark=window.OrganonAIResources.getDark();themeButton.textContent=dark?"☀ Light mode":"☾ Dark mode";themeButton.setAttribute("aria-pressed",String(dark));themeButton.title=dark?"Switch the Gallery to light mode":"Switch the Gallery to dark mode"}
