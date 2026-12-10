@@ -1,0 +1,17 @@
+.personality-wizard{max-width:760px;margin:0 auto;color:var(--g-text,#242837)}
+.personality-wizard .pw-panel{background:var(--g-surface,#fff);border:1px solid var(--g-border,#e7e9f0);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.personality-wizard .pw-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.personality-wizard h2{margin:0;font-size:clamp(20px,3vw,26px)}
+.personality-wizard .pw-caption{color:var(--g-muted,#757d91);font-size:13px;margin:0 0 12px}
+.personality-wizard .pw-wheel{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;touch-action:none;user-select:none;cursor:crosshair}
+.personality-wizard .pw-wheel text{font-size:12px;font-weight:650;fill:currentColor;pointer-events:none}
+.personality-wizard .pw-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin-top:12px}
+.personality-wizard .pw-label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.personality-wizard .pw-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--trait)}
+.personality-wizard .pw-info{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:1px solid var(--g-border,#ddd);border-radius:50%;background:transparent;color:inherit;font-size:12px;flex:none}
+.personality-wizard .pw-value{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+.personality-wizard .pw-slider{grid-column:1/-1;width:100%;margin:2px 0;accent-color:var(--trait);height:26px;cursor:pointer}
+.personality-wizard .pw-description{grid-column:1/-1;font-size:13px;color:var(--g-muted,#757d91);line-height:1.55;margin:0;padding:9px 12px;background:var(--g-soft,#f1f3f8);border-radius:8px}
+.personality-wizard .pw-mode{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--g-border,#ddd);padding-bottom:10px;margin-bottom:8px;font-size:12px;color:var(--g-muted,#757d91)}
+.personality-wizard .pw-wheel [data-handle]{pointer-events:none}
+@media(max-width:480px){.personality-wizard .pw-panel{padding:14px}.personality-wizard .pw-heading{align-items:flex-start}.personality-wizard .pw-wheel text{font-size:11px}}
