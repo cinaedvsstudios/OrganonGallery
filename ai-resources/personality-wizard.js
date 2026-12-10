@@ -4,6 +4,7 @@
 const engine=window.OrganonPersonalityEngine;
 let traits=[],traitDetails={},currentModule=null;
 let step=0,level=null,manualState={},automaticSettings={},autoSeed=0,profile=null,fullSettings=null,variationSeed=0,displayName='Custom personality';
+let customText={},profileSignature=null,generatedPrompt='';
 const neutral=()=>({values:[50,50,50,50,50],point:{x:0,y:0},manual:false});
 function chosen(){return engine.manualIds(level)}
 function selectModule(){
@@ -14,12 +15,14 @@ function selectModule(){
  values=state.values.slice();point={...state.point};manual=state.manual;
 }
 function saveCurrent(){manualState[currentModule.module_id]={values:values.slice(),point:{...point},manual}}
+function configurationSignature(){return JSON.stringify([level,autoSeed,chosen().map(id=>[id,manualState[id]?.values||neutral().values,customText[id]||''])])}
 function buildProfile(reuseAuto){
  const configured=Object.fromEntries(Object.entries(manualState).map(([id,s])=>[id,s.values]));
  fullSettings=engine.fillSettings(level,configured,autoSeed,reuseAuto?automaticSettings:{});
  automaticSettings=Object.fromEntries(Object.entries(fullSettings).filter(([id])=>!chosen().includes(id)));
  variationSeed=engine.seed();
- profile=engine.generate({tier:level,settings:fullSettings,seed:variationSeed,auto_seed:autoSeed,display_name:displayName});
+ profile=engine.generate({tier:level,settings:fullSettings,seed:variationSeed,auto_seed:autoSeed,display_name:displayName,custom_text:customText});
+ generatedPrompt=profile.context.runtime_prompt;profileSignature=configurationSignature();
 }
 const escapeText=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function art(id,cls='pw-art'){const svg=window.OrganonIcons?.make(id,{theme:'dark',animated:true})||'';return '<span class="'+cls+'" aria-hidden="true">'+svg.replace(/<title>[\s\S]*?<\/title>/g,'')+'</span>'}
@@ -44,7 +47,7 @@ function showLevels(container){
 }
 function showWheel(container){
  selectModule();
- container.innerHTML='<section class="personality-wizard"><div class="pw-panel"><div class="pw-heading"><div><h2>'+escapeText(currentModule.title)+'</h2><p class="pw-caption">'+levels.find(t=>t.n===level).label+' · Module '+(step+1)+' of '+level+'</p></div><button class="button" type="button" data-pw-reset>'+art('iteration')+'Reset</button></div><p class="pw-caption">Drag the point to blend characteristics, or adjust each slider independently.</p>'+wheelMarkup()+'<div class="pw-mode"><span data-pw-mode></span><span>0–100 per characteristic</span></div>'+traits.map((t,i)=>'<div class="pw-row" style="--trait:'+t.color+'"><div class="pw-label"><span class="pw-dot"></span>'+traitButton(t,'pw-trait-label',art(traitDetails[t.id].icon)+'<span>'+t.label+'</span><span class="pw-info-mark" aria-hidden="true">i</span>')+'</div><input class="pw-slider" id="pw-'+t.id+'" aria-label="'+t.label+'" type="range" min="0" max="100" step="1" value="'+values[i]+'"><output class="pw-value" for="pw-'+t.id+'"></output></div>').join('')+'<div class="pw-actions"><button type="button" class="button" data-pw-back>'+art('compass')+'← Back</button><button type="button" class="button primary" data-pw-next>'+art(step===level-1?'delivery':'progress')+(step===level-1?'Generate personality':'Next →')+'</button></div></div><dialog class="pw-detail-dialog" aria-labelledby="pw-detail-title"><div class="pw-detail-header"><div class="pw-detail-art"></div><h2 id="pw-detail-title"></h2><button type="button" class="pw-detail-close" aria-label="Close characteristic details" title="Close">×</button></div><p class="pw-detail-short"></p><p class="pw-detail-text"></p><h3>Example behaviour</h3><p class="pw-detail-example"></p></dialog></section>';
+ container.innerHTML='<section class="personality-wizard"><div class="pw-panel"><div class="pw-heading"><div><h2>'+escapeText(currentModule.title)+'</h2><p class="pw-caption">'+levels.find(t=>t.n===level).label+' · Module '+(step+1)+' of '+level+'</p></div><button class="button" type="button" data-pw-reset>'+art('iteration')+'Reset</button></div><p class="pw-caption">Drag the point to blend characteristics, or adjust each slider independently.</p>'+wheelMarkup()+'<div class="pw-mode"><span data-pw-mode></span><span>0–100 per characteristic</span></div>'+traits.map((t,i)=>'<div class="pw-row" style="--trait:'+t.color+'"><div class="pw-label"><span class="pw-dot"></span>'+traitButton(t,'pw-trait-label',art(traitDetails[t.id].icon)+'<span>'+t.label+'</span><span class="pw-info-mark" aria-hidden="true">i</span>')+'</div><input class="pw-slider" id="pw-'+t.id+'" aria-label="'+t.label+'" type="range" min="0" max="100" step="1" value="'+values[i]+'"><output class="pw-value" for="pw-'+t.id+'"></output></div>').join('')+'<div class="pw-actions"><button type="button" class="button" data-pw-back>'+art('compass')+'← Back</button><button type="button" class="button" data-pw-custom aria-haspopup="dialog" title="Add your own conversational instructions to this module">'+art('note-taking')+'<span data-pw-custom-label></span></button><button type="button" class="button primary" data-pw-next>'+art(step===level-1?'delivery':'progress')+(step===level-1?'Generate personality':'Next →')+'</button></div></div><dialog class="pw-detail-dialog" aria-labelledby="pw-detail-title"><div class="pw-detail-header"><div class="pw-detail-art"></div><h2 id="pw-detail-title"></h2><button type="button" class="pw-detail-close" aria-label="Close characteristic details" title="Close">×</button></div><p class="pw-detail-short"></p><p class="pw-detail-text"></p><h3>Example behaviour</h3><p class="pw-detail-example"></p></dialog><dialog class="pw-detail-dialog pw-custom-dialog" aria-labelledby="pw-custom-title"><div class="pw-detail-header">'+art('note-taking')+'<h2 id="pw-custom-title">Custom text — '+escapeText(currentModule.title)+'</h2><button type="button" class="pw-detail-close" data-pw-custom-close aria-label="Close custom text">×</button></div><p class="pw-caption">Add any extra instructions for how this personality should respond.</p><textarea class="pw-custom-text" aria-label="Custom instructions for '+escapeText(currentModule.title)+'" placeholder="Type your own personality instructions here…"></textarea><div class="pw-actions"><button type="button" class="button primary" data-pw-custom-done>Done</button></div></dialog></section>';
  const root=container.querySelector('.personality-wizard'),svg=root.querySelector('.pw-wheel'),handle=svg.querySelector('[data-handle]'),sliders=[...root.querySelectorAll('input[type=range]')],outputs=[...root.querySelectorAll('output')];
  function sync(){sliders.forEach((s,i)=>{s.value=values[i];s.style.setProperty('--fill',values[i]+'%');outputs[i].textContent=values[i]+'%'});handle.setAttribute('cx',cx+point.x*r);handle.setAttribute('cy',cy+point.y*r);handle.style.opacity=manual?'.45':'1';root.querySelector('[data-pw-mode]').textContent=manual?'Custom slider configuration':'Wheel configuration';}
  function blend(x,y){const d=Math.hypot(x,y);if(d>1){x/=d;y/=d}point={x,y};manual=false;values=angles.map(a=>clamp(50+50*(x*Math.cos(a)+y*Math.sin(a))));sync()}
@@ -52,7 +55,7 @@ function showWheel(container){
  svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();svg.setPointerCapture(e.pointerId);move(e)});
  svg.addEventListener('pointermove',e=>{if(svg.hasPointerCapture(e.pointerId))move(e)});
  sliders.forEach((s,i)=>s.addEventListener('input',()=>{values[i]=clamp(Number(s.value));manual=true;sync()}));
- const dialog=root.querySelector('.pw-detail-dialog');
+ const dialog=root.querySelector('.pw-detail-dialog:not(.pw-custom-dialog)');
  let trigger=null;
  root.querySelectorAll('[data-pw-trait]').forEach(button=>button.addEventListener('click',()=>{
   const t=traits.find(t=>t.id===button.dataset.pwTrait),d=traitDetails[t.id];trigger=button;
@@ -66,19 +69,35 @@ function showWheel(container){
  dialog.querySelector('.pw-detail-close').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}});
  dialog.addEventListener('close',()=>trigger?.focus());
- root.querySelector('[data-pw-reset]').addEventListener('click',()=>blend(0,0));root.querySelector('[data-pw-back]').addEventListener('click',()=>{saveCurrent();if(step>0){step--;showWheel(container)}else showLevels(container)});root.querySelector('[data-pw-next]').addEventListener('click',()=>{saveCurrent();if(step<level-1){step++;showWheel(container)}else{buildProfile(true);showResult(container)}});sync();
+ const customButton=root.querySelector('[data-pw-custom]'),customDialog=root.querySelector('.pw-custom-dialog'),customField=customDialog.querySelector('.pw-custom-text'),moduleId=currentModule.module_id;
+ function customLabel(){const filled=Boolean(customText[moduleId]?.trim());customButton.querySelector('[data-pw-custom-label]').textContent=filled?'Edit custom text':'Add custom text';customButton.classList.toggle('pw-has-custom',filled)}
+ customLabel();
+ customButton.addEventListener('click',()=>{customField.value=customText[moduleId]||'';customDialog.showModal();customField.focus()});
+ customField.addEventListener('input',()=>{customText[moduleId]=customField.value;customLabel()});
+ customDialog.querySelector('[data-pw-custom-close]').addEventListener('click',()=>customDialog.close());
+ customDialog.querySelector('[data-pw-custom-done]').addEventListener('click',()=>customDialog.close());
+ customDialog.addEventListener('close',()=>customButton.focus());
+ root.querySelector('[data-pw-reset]').addEventListener('click',()=>blend(0,0));root.querySelector('[data-pw-back]').addEventListener('click',()=>{saveCurrent();if(step>0){step--;showWheel(container)}else showLevels(container)});root.querySelector('[data-pw-next]').addEventListener('click',()=>{saveCurrent();if(step<level-1){step++;showWheel(container)}else{if(!profile||profileSignature!==configurationSignature())buildProfile(true);showResult(container)}});sync();
 }
 function showResult(container){
  const count=profile.modules.reduce((n,m)=>n+m.selected_instructions.length,0);
- container.innerHTML='<section class="personality-wizard"><div class="pw-panel"><div class="pw-heading"><h2>Generated personality</h2></div><p class="pw-caption">'+level+' manually configured · '+(10-level)+' automatically configured · '+count+' selected instructions</p><label class="pw-name">Personality name <input type="text" data-pw-name maxlength="100" value="'+escapeText(displayName)+'"></label><textarea class="pw-result" readonly aria-label="Generated personality prompt"></textarea><div class="pw-actions pw-result-actions"><button type="button" class="button" data-pw-back>'+art('compass')+'← Back</button><button type="button" class="button" data-pw-regenerate>'+art('iteration')+'Generate another variation</button><button type="button" class="button primary" data-pw-copy>'+art('prompt')+'Copy prompt</button><button type="button" class="button primary" data-pw-download>'+art('delivery')+'Download JSON</button></div><p class="pw-caption" role="status" data-pw-status></p><details class="pw-generated-settings"><summary>View all ten module settings</summary><div>'+engine.modules().map(m=>{const p=profile.modules.find(x=>x.id===m.module_id);return '<div class="pw-summary-module"><strong>'+escapeText(m.title)+' · '+p.configuration+'</strong><span>'+m.traits.map(t=>escapeText(t.label)+': '+p.settings[t.id]).join(' · ')+'</span></div>'}).join('')+'</div></details><p class="pw-caption">Psychology-informed conversational preferences, not a psychological assessment.</p></div></section>';
+ container.innerHTML='<section class="personality-wizard"><div class="pw-panel"><div class="pw-heading"><h2>Generated personality</h2></div><p class="pw-caption">'+level+' manually configured · '+(10-level)+' automatically configured · '+count+' selected instructions</p><label class="pw-name">Personality name <input type="text" data-pw-name maxlength="100" value="'+escapeText(displayName)+'"></label><p class="pw-caption">Edit the final personality directly below. Generating another variation replaces the text.</p><textarea class="pw-result" aria-label="Editable personality prompt"></textarea><div class="pw-actions pw-result-actions"><button type="button" class="button" data-pw-back>'+art('compass')+'← Back</button><button type="button" class="button" data-pw-regenerate>'+art('iteration')+'Generate another variation</button><button type="button" class="button primary" data-pw-copy>'+art('prompt')+'Copy prompt</button><button type="button" class="button primary" data-pw-download>'+art('delivery')+'Download JSON</button></div><p class="pw-caption" role="status" data-pw-status></p><details class="pw-generated-settings"><summary>View all ten module settings</summary><div>'+engine.modules().map(m=>{const p=profile.modules.find(x=>x.id===m.module_id);return '<div class="pw-summary-module"><strong>'+escapeText(m.title)+' · '+p.configuration+'</strong><span>'+m.traits.map(t=>escapeText(t.label)+': '+p.settings[t.id]).join(' · ')+'</span></div>'}).join('')+'</div></details><p class="pw-caption">Psychology-informed conversational preferences, not a psychological assessment.</p></div></section>';
  const root=container.querySelector('.personality-wizard'),field=root.querySelector('.pw-result'),status=root.querySelector('[data-pw-status]');
  field.value=profile.context.runtime_prompt;
- function rename(){displayName=root.querySelector('[data-pw-name]').value;profile=engine.generate({tier:level,settings:fullSettings,seed:variationSeed,auto_seed:autoSeed,display_name:displayName});field.value=profile.context.runtime_prompt}
+ function savePrompt(){profile.context.runtime_prompt=field.value;profile.context.prompt_edited=field.value!==generatedPrompt}
+ field.addEventListener('input',savePrompt);
+ function rename(){
+  const old=profile.display_name;displayName=root.querySelector('[data-pw-name]').value;
+  const name=displayName.trim().slice(0,100)||'Custom personality',prefix='AI personality: '+old+'\n';
+  const replaceHeader=text=>text.startsWith(prefix)?'AI personality: '+name+'\n'+text.slice(prefix.length):text;
+  generatedPrompt=replaceHeader(generatedPrompt);
+  field.value=replaceHeader(field.value);profile.display_name=name;savePrompt();
+ }
  root.querySelector('[data-pw-name]').addEventListener('input',rename);
- root.querySelector('[data-pw-back]').addEventListener('click',()=>{step=level-1;showWheel(container)});
+ root.querySelector('[data-pw-back]').addEventListener('click',()=>{savePrompt();step=level-1;showWheel(container)});
  root.querySelector('[data-pw-regenerate]').addEventListener('click',()=>{buildProfile(true);showResult(container)});
- root.querySelector('[data-pw-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(field.value);status.textContent='Prompt copied.'}catch{field.focus();field.select();let ok=false;try{ok=document.execCommand('copy')}catch{}status.textContent=ok?'Prompt copied.':'Prompt selected. Press Ctrl+C.'}});
- root.querySelector('[data-pw-download]').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(profile,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=(profile.display_name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'personality')+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);status.textContent='JSON download requested.'});
+ root.querySelector('[data-pw-copy]').addEventListener('click',async()=>{savePrompt();try{await navigator.clipboard.writeText(field.value);status.textContent='Prompt copied.'}catch{field.focus();field.select();let ok=false;try{ok=document.execCommand('copy')}catch{}status.textContent=ok?'Prompt copied.':'Prompt selected. Press Ctrl+C.'}});
+ root.querySelector('[data-pw-download]').addEventListener('click',()=>{savePrompt();const blob=new Blob([JSON.stringify(profile,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=(profile.display_name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'personality')+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);status.textContent='JSON download requested.'});
 }
 function mount(container){
  const result=engine?.validate();

@@ -79,4 +79,13 @@
 .personality-wizard .pw-summary-module span{color:var(--g-muted,#757d91);line-height:1.45}
 .personality-wizard .pw-trait-label>span:not(.pw-art):not(.pw-info-mark){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:540px){.personality-wizard .pw-result-actions{gap:5px}.personality-wizard .pw-result-actions .button{font-size:11px;padding:5px 8px}.personality-wizard .pw-result-actions .pw-art{width:17px;height:17px}}
+/* Per-module custom text; keep the main wheel compact. */
+.personality-wizard .pw-custom-dialog .pw-custom-text{display:block;width:100%;height:clamp(115px,30vh,220px);resize:vertical;box-sizing:border-box;padding:10px;font:14px/1.5 system-ui,sans-serif;background:var(--g-soft,#f1f3f8);color:var(--g-text,#242837);border:1px solid var(--g-border,#ddd);border-radius:8px}
+.personality-wizard .pw-custom-dialog .pw-actions{justify-content:flex-end}
+.personality-wizard [data-pw-custom].pw-has-custom{border-color:#449e92}
+.personality-wizard .pw-actions:has([data-pw-custom]){flex-wrap:wrap;align-items:center}
+.personality-wizard .pw-actions:has([data-pw-custom]) [data-pw-next]{margin-left:0}
+.personality-wizard .pw-result:focus,.personality-wizard .pw-custom-text:focus{outline:2px solid #4b84bf;outline-offset:1px}
+@media(max-width:540px){.personality-wizard .pw-actions:has([data-pw-custom]) .button{font-size:11px;padding:5px 7px}.personality-wizard .pw-actions:has([data-pw-custom]) .pw-art{width:17px;height:17px}}
+
 
