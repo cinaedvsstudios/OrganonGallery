@@ -10,6 +10,7 @@
 .stage-position .og-carousel-thumbnails button{width:42px;height:30px;display:grid;place-items:center;overflow:hidden;padding:0;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--text);opacity:.7}
 .stage-position .og-carousel-thumbnails button[aria-pressed="true"]{border:2px solid var(--accent);opacity:1}
 .stage-position .og-carousel-thumbnails button img{width:100%;height:100%;object-fit:cover}
+.stage-position .og-carousel-thumbnails button svg{display:block;width:100%;height:100%;fill:var(--accent);opacity:.8}.stage-position .og-carousel-thumbnails button svg path{fill:var(--tertiary,var(--accent))}
 .photo-grid.og-configured-gallery{grid-template-columns:repeat(var(--og-gallery-columns),minmax(0,1fr));gap:var(--og-gallery-spacing)}
 @media(min-width:1001px){.ogx-map-layout.og-split-ratio:not(.og-split-stacked){grid-template-columns:minmax(150px,calc((100% - 220px) * var(--og-split-share))) minmax(0,1fr) 220px}}
 @media(min-width:681px) and (max-width:1000px){.ogx-map-layout.og-split-ratio:not(.og-split-stacked){grid-template-columns:minmax(150px,calc(100% * var(--og-split-share))) minmax(0,1fr)}}
