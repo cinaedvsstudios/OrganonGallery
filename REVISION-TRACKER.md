@@ -7,12 +7,12 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | B01 | Expose existing styled template file map for combined ZIP; preserve individual downloads | Committed `f3e97d0`; syntax checked |
 | B02 | Add shared free basket state, removal, customised asset snapshots and exact file manifest | Committed `a9b862a`; syntax checked |
 | B03 | Add adaptive project prompt and combined ZIP interface, including full path list | Committed `e3d4c42`, `3d0ce46`; UI source ready |
-| B04 | Publish basket assets and connect top-bar basket and project prompt routes | Pending |
-| B05 | Add design template and element selection controls | Pending |
-| B06 | Add icon basket controls, preserving all 70 designs, customisation and PNG copy | Pending |
-| B07 | Add AI document and selected framework basket controls | Pending |
-| B08 | Update existing help text and navigation links; preserve separate Workspace menu | Pending |
-| B09 | Verify source integration, Pages deployment and owner functional review | Pending |
+| B04 | Publish basket assets and connect top-bar basket and project prompt routes | Committed `2e96fcd`, `e59fe42`, `ee4c556`; routes and assets checked |
+| B05 | Add design template and element selection controls | Committed `ef4918e`; design and element controls connected |
+| B06 | Add icon basket controls, preserving all 70 designs, customisation and PNG copy | Committed `a4715b5`, `5d8408d`; all 70 icons and PNG copy preserved |
+| B07 | Add AI document and selected framework basket controls | Committed `a000ee2`; individual documents and configured frameworks connected |
+| B08 | Update existing help text and navigation links; preserve separate Workspace menu | Committed `f2cb3fb`; help updated, online menu and gradient retained |
+| B09 | Verify source integration, Pages deployment and owner functional review | Source checks passed; Pages and owner review pending |
 | B10 | Reconcile local v1.3.2 and online changes after desktop reconnects; recover any additional desktop-only edits | Blocked: local access |
 | R01–R34 | Remaining visual redesign and course work from private project revision plan | Outstanding; not part of basket transfer |
 | R35–R36 | Icon library and gallery | 70 designs online; owner review ongoing |
@@ -21,3 +21,12 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 Implementation decision: basket.js, basket-ui.js and basket.css are placed in ai-resources/ (already included in Pages output) instead of desktop root files. This avoids changing the existing deployment workflow. The local connector still returned tunnel-client offline on this turn; online code is reconstructed from the prior desktop implementation recorded in conversation, not byte-identical verified copies.
 
 No private project files or account details belong in this public tracker. Keep individual ZIP downloads, existing template packages and source references. No payment or login. No full-library bundle by default. Each completed batch records the relevant commit and distinguishes source checks from browser acceptance. Existing deployment workflow retained.
+
+## Review the transferred basket features
+- [Basket](https://cinaedvsstudios.github.io/OrganonGallery/#basket)
+- [Project prompt](https://cinaedvsstudios.github.io/OrganonGallery/#project-prompt)
+- [Design templates](https://cinaedvsstudios.github.io/OrganonGallery/#design-templates)
+- [Template Icons](https://cinaedvsstudios.github.io/OrganonGallery/#template-icons)
+- [AI framework wizard](https://cinaedvsstudios.github.io/OrganonGallery/#ai-wizard)
+
+Source readback confirms all seven inspected JS files parse, the asset loading order, existing shared ZIP wrapper, both basket routes, all five asset types, exact same-file-map prompt generation, 70 SVGs in seven groups of ten, five-across CSS, original transparent PNG Copy action, methodology chart and existing Pages public-directory inclusion. No new automated browser testing was added; existing repository CI is unchanged. Owner acceptance remains outstanding: add a design, element and several icons with differing settings; remove one; reload; choose presentation; compare the copied prompt against the extracted combined ZIP, and try individual downloads and AI framework selections. Desktop-only version/other edits cannot be fully audited while tunnel is offline. Do not copy stale local files over these remote changes.
