@@ -35,7 +35,7 @@ html[data-ai-section="true"] .main-shell>#main,html[data-icon-section=true] .mai
 @media(max-width:1000px){.main-shell>.topbar{flex-wrap:wrap}.main-shell>.topbar .topbar-actions{flex:0 1 auto}}
 @media(max-width:760px){.main-shell>.topbar{padding:10px 14px;gap:8px}.main-shell>.topbar .gallery-header-copy{flex-basis:100%}.main-shell>.topbar .topbar-actions{display:flex;width:100%;flex-wrap:wrap;justify-content:flex-start}.main-shell>.topbar #help-button{margin-left:auto}.gallery-header-description{font-size:12px}.main-shell>#main{padding-top:12px}body>.sidebar .brand{padding-bottom:12px}}
 /* Institutional-method counts: one count per source in each documented topic. */
-.org-method-scroll{overflow-x:auto;padding:4px 0 8px}
+.org-method-scroll{overflow-x:auto;padding:22px 0 8px}
 .org-method-chart{display:grid;grid-template-columns:30px minmax(840px,1fr);gap:8px;min-width:890px}
 .org-method-axis{height:166px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;font-size:11px;color:var(--ai-muted);padding-bottom:0}
 .org-method-bars{display:grid;grid-template-columns:repeat(var(--method-count),minmax(48px,1fr));gap:5px;align-items:end;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--ai-line) calc(25% - 1px),var(--ai-line) 25%) top/100% 160px no-repeat}
