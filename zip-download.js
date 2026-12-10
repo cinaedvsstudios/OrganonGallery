@@ -5,7 +5,7 @@ const encoder=new TextEncoder();const crcTable=Array.from({length:256},(_,n)=>{f
 function zip(files){const locals=[],central=[];let offset=0;for(const [path,text] of Object.entries(files)){const name=encoder.encode(path),data=encoder.encode(text),sum=crc(data);const header=new Uint8Array(30+name.length),v=new DataView(header.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x0800,true);v.setUint16(12,33,true);v.setUint32(14,sum,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,name.length,true);header.set(name,30);locals.push(header,data);const record=new Uint8Array(46+name.length),c=new DataView(record.buffer);c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,33,true);c.setUint32(16,sum,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);record.set(name,46);central.push(record);offset+=header.length+data.length}const size=central.reduce((n,a)=>n+a.length,0),end=new Uint8Array(22),e=new DataView(end.buffer);e.setUint32(0,0x06054b50,true);e.setUint16(8,central.length,true);e.setUint16(10,central.length,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);return new Blob([...locals,...central,end],{type:'application/zip'})}
 // Shared encoder for selected AI project packages and Apps Script edition.
 window.createOrganonZip=zip;
-window.createStyledDownload=async(slug,theme,settings,elementConfig=null)=>{
+window.createStyledFiles=async(slug,theme,settings,elementConfig=null)=>{
  const source=await load(slug),files={...source},palette=window.ORGANON_PALETTES.find(p=>p.id===theme);
  if(!palette)throw Error('Choose a valid palette before downloading.');
  const selection='<!-- ORGANON-SELECTION:START -->\nSelected palette: '+palette.name+' ('+palette.id+')\nPalette swatches: '+palette.colors.join(', ')+'\nSelected style: '+JSON.stringify(settings)+(elementConfig?'\nSelected element configuration: '+JSON.stringify(elementConfig):'')+'\n<!-- ORGANON-SELECTION:END -->';
@@ -22,6 +22,7 @@ window.createStyledDownload=async(slug,theme,settings,elementConfig=null)=>{
    files[name]=JSON.stringify(manifest,null,2)+'\n';
   }
  }
- return zip(files);
+ return files;
 };
+window.createStyledDownload=async(...args)=>zip(await window.createStyledFiles(...args));
 })();
