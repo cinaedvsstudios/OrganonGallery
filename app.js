@@ -49,20 +49,24 @@ function syncElementFullscreen(){
 function syncPreview(){const frame=document.querySelector('#preview');if(!frame)return;frame.contentWindow.postMessage({type:'organon-theme',theme:selectedTheme},location.protocol==='file:'?'*':location.origin);frame.contentWindow.postMessage({type:'organon-style',settings:selectedStyle},location.protocol==='file:'?'*':location.origin)}
 function persist(){try{localStorage.setItem('organon-saved',JSON.stringify([...saved]))}catch{}}
 function notify(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove('show'),3000)}
-const galleryNavOpen={design:true,ai:false};
+const galleryNavOpen={design:true,ai:false,learning:false};
 function nav(){
- const id=location.hash.slice(1),ai=window.OrganonAIResources?.match(id),prompt=id==="project-prompt",iconPage=id==="template-icons";
- const activeAI=id.startsWith("ai-template/")?"ai-templates":id.startsWith("ai-course/")?"ai-courses":id==="ai-google-workspace"?"ai-workspace":id;
- if(ai)galleryNavOpen.ai=true;else galleryNavOpen.design=true;
- const design=categories.map(([id,ico,label])=>`${id==='saved'?'<div class="nav-divider"></div>':''}<button class="nav-item ${!ai&&!prompt&&!iconPage&&category===id?'active':''}" data-category="${id}" ${!ai&&!prompt&&!iconPage&&category===id?'aria-current="page"':''}>${icon(ico)}<span>${label}</span><span class="count">${id==='all'?templates.length:id==='saved'?saved.size:templates.filter(t=>t.category===id).length}</span></button>${id==='elements'?`<button class="nav-item ${prompt?'active':''}" id="project-prompt-link" ${prompt?'aria-current="page"':''}>${icon('app')}<span>Project prompt</span></button>`:''}`).join('');
- const resources=(window.OrganonAIResources?.links||[]).map(([id,ico,label])=>`<button class="nav-item ${ai&&activeAI===id?'active':''}" data-ai-route="${id}" ${ai&&activeAI===id?'aria-current="page"':''}>${icon(ico)}<span>${label}</span></button>`).join('');
- document.querySelector('#navigation').innerHTML=`<details class="gallery-nav-group" data-nav-group="design" ${galleryNavOpen.design?'open':''}><summary>DESIGN TEMPLATES</summary><div>${design}<div class="nav-divider"></div><button class="nav-item ${iconPage?'active':''}" id="template-icons-link" ${iconPage?'aria-current="page"':''}>${icon("grid")}<span>Template Icons</span><span class="count">50</span></button></div></details><details class="gallery-nav-group" data-nav-group="ai" ${galleryNavOpen.ai?'open':''}><summary>AI LEARNING & RESOURCES</summary><div>${resources}</div></details>`;
+ const id=location.hash.slice(1),activeAI=id.startsWith("ai-template/")?"ai-templates":id.startsWith("ai-course/")?"ai-courses":id==="ai-google-workspace"?"ai-workspace":id;
+ const aiIds=["ai-templates","ai-wizard","ai-solutions","ai-workflows"],learningIds=["ai-method","ai-courses","ai-recommendations"],prompt=id==="project-prompt"||id==="ai-prompt",iconPage=id==="template-icons";
+ const isDesign=!id||id==="design-templates"||iconPage||templates.some(t=>t.id===id);
+ if(isDesign)galleryNavOpen.design=true;if(aiIds.includes(activeAI))galleryNavOpen.ai=true;if(learningIds.includes(activeAI))galleryNavOpen.learning=true;
+ const categoryButton=([key,ico,label])=>`<button class="nav-item ${isDesign&&!iconPage&&category===key?'active':''}" data-category="${key}" ${isDesign&&!iconPage&&category===key?'aria-current="page"':''}>${icon(ico)}<span>${label}</span><span class="count">${key==='all'?templates.length:key==='saved'?saved.size:templates.filter(t=>t.category===key).length}</span></button>`;
+ const routeButton=(key,ico,label,active=activeAI===key,count="")=>`<button class="nav-item ${active?'active':''}" data-route="${key}" ${active?'aria-current="page"':''}>${icon(ico)}<span>${label}</span>${count?'<span class="count">'+count+'</span>':''}</button>`;
+ const resources=window.OrganonAIResources?.links||[];
+ const group=(key,label,contents)=>`<details class="gallery-nav-group" data-nav-group="${key}" ${galleryNavOpen[key]?'open':''}><summary>${label}</summary><div>${contents}</div></details>`;
+ const resourceGroup=ids=>ids.map(key=>resources.find(r=>r[0]===key)).filter(Boolean).map(r=>routeButton(...r)).join('');
+ const design=categories.filter(r=>r[0]!=="saved").map(categoryButton).join("")+routeButton("template-icons","grid","Template Icons",iconPage,"50")+'<div class="nav-divider"></div>'+categories.filter(r=>r[0]==="saved").map(categoryButton).join("");
+ document.querySelector('#navigation').innerHTML=routeButton("ai-start","spark","Getting started")+group("design","DESIGN TEMPLATES",design)+group("ai","AI TEMPLATES",resourceGroup(aiIds))+group("learning","LEARNING RESOURCES",resourceGroup(learningIds))+routeButton("ai-workspace","desktop","Organon Workspace")+routeButton("project-prompt","app","Project prompt",prompt);
  document.querySelectorAll('[data-nav-group]').forEach(d=>d.addEventListener('toggle',()=>galleryNavOpen[d.dataset.navGroup]=d.open));
- document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;search='';location.hash='';delete document.documentElement.dataset.aiSection;delete document.documentElement.dataset.iconSection;renderGallery()});
- document.querySelector('#project-prompt-link').onclick=()=>{location.hash='project-prompt'};
- document.querySelector('#template-icons-link').onclick=()=>{location.hash="template-icons"};
- document.querySelectorAll('[data-ai-route]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.aiRoute});
+ document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{category=b.dataset.category;search='';location.hash='design-templates';delete document.documentElement.dataset.aiSection;delete document.documentElement.dataset.iconSection;renderGallery()});
+ document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.route});
 }
+
 const lines='<div class="mini-line"></div><div class="mini-line short"></div>';
 function newDesignMiniature(t){
  const k=t.kind;
