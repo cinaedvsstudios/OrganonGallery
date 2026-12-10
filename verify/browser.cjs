@@ -54,6 +54,67 @@ async function check(page,id){
   await page.setViewportSize({width:1280,height:800});
   console.log('Browser download and standalone interaction passed:',id);
  }
+
+ // R51: the same dark-mode switch stays available on original template routes.
+ await page.goto(origin+'/#ai-start');
+ await page.locator('#ai-theme').waitFor();
+ if(await page.locator('#ai-theme').getAttribute('aria-pressed')!=='true')await page.locator('#ai-theme').click();
+ await page.goto(origin+'/#design-templates');
+ await page.locator('#template-grid .card').first().waitFor();
+ assert.equal(await page.locator('html').getAttribute('data-ai-dark'),'true');
+ assert.equal(await page.locator('#main').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 29, 46)');
+ assert.equal(await page.locator('#template-grid .card').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(23, 40, 62)');
+ await page.goto(origin+'/#basic-site');
+ const frame=page.frameLocator('#preview');
+ await frame.locator('html[data-theme]').waitFor();
+ const chosen=await frame.locator('html').getAttribute('data-theme');
+ await page.locator('#ai-theme').click();
+ assert.equal(await page.locator('html').getAttribute('data-ai-dark'),'false');
+ assert.equal(await frame.locator('html').getAttribute('data-theme'),chosen);
+ await page.setViewportSize({width:375,height:800});
+ await page.locator('#ai-theme').click();
+ assert.equal(await page.locator('html').getAttribute('data-ai-dark'),'true');
+ await page.goto(origin+'/#saved-templates');
+ await page.locator('#ai-theme').waitFor({state:'visible'});
+ assert.equal(await page.locator('html').getAttribute('data-ai-dark'),'true');
+ await page.locator('#ai-theme').click();
+ await page.setViewportSize({width:1280,height:800});
+ // R52: restart one course without changing another course's stored progress.
+ await page.evaluate(()=>localStorage.setItem('organon-ai-learning-v1',JSON.stringify({intro:{index:4,complete:true,practiceComplete:true,practiceIndex:2},templates:{index:3,complete:false,practiceComplete:false,practiceIndex:0}})));
+ await page.goto(origin+'/#ai-courses');
+ await page.locator('[data-restart-course="intro"]').waitFor();
+ page.once('dialog',d=>d.accept());
+ await page.locator('[data-restart-course="intro"]').click();
+ await page.getByText('Module A · Slide 1',{exact:true}).waitFor();
+ const progress=await page.evaluate(()=>JSON.parse(localStorage.getItem('organon-ai-learning-v1')));
+ assert.deepEqual(progress.intro,{index:0,complete:false,practiceComplete:false,practiceIndex:0});
+ assert.equal(progress.templates.index,3);
+ await page.locator('#ai-slide-next').click();
+ await page.getByText('Module A · Slide 2',{exact:true}).waitFor();
+ page.once('dialog',d=>d.accept());
+ await page.locator('[data-restart-course="intro"]').click();
+ await page.getByText('Module A · Slide 1',{exact:true}).waitFor();
+ // L02: recovered working command actions and exclusive window states.
+ await page.goto(origin+'/#command-palette');
+ const command=page.frameLocator('#preview');
+ await command.locator('#og2-open').click();
+ await command.locator('#og2-query').fill('Search records');
+ await command.locator('#og2-query').press('Enter');
+ await command.locator('#og2-record-query').fill('Beta');
+ assert.equal(await command.locator('#og2-record-results').textContent(),'Beta');
+ await command.locator('#og2-open').click();
+ await command.locator('#og2-query').fill('Create note');
+ await command.locator('#og2-query').press('Enter');
+ await command.locator('#og2-note').fill('Recovery check');
+ await page.goto(origin+'/#floating-window-manager');
+ const windows=page.frameLocator('#preview');
+ const first=windows.locator('.og2-window').first();
+ await first.getByRole('button',{name:'Maximize',exact:true}).click();
+ assert.match(await first.getAttribute('class'),/maximized/);
+ await first.getByRole('button',{name:'Minimize',exact:true}).click();
+ assert.match(await first.getAttribute('class'),/minimized/);
+ assert.doesNotMatch(await first.getAttribute('class'),/maximized/);
+ console.log('Passed Gallery dark mode, individual course restart, command actions and window-state checks.');
  assert.deepEqual(errors,[]);
  console.log('All four gallery downloads and desktop/mobile standalone controls passed. Pocket Panel native popup HTML also passed.');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();fs.rmSync(output,{recursive:true,force:true});});
