@@ -1,6 +1,6 @@
 # Gallery revision tracker — incremental online integration
-Updated 2026-12-10, 18:01 Berlin.
-Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Local basket implementation is known from the conversation, but exact desktop parity must be checked after reconnection.
+Updated 2026-12-10, 18:11 Berlin.
+Owner requested small direct GitHub changes while local desktop access is unavailable. Preserve the current online UI, 70 icons, clipboard copying, gradient chrome, revised navigation and methodology chart. Do not overwrite with stale desktop files. Owner decision (10 December): remote main is authoritative; abandoned local changes must not be merged back. Verify the local repository and replace its abandoned tracked changes with the remote revision when local access returns.
 
 | ID | Change | Status |
 |---|---|---|
@@ -13,7 +13,7 @@ Owner requested small direct GitHub changes while local desktop access is unavai
 | B07 | Add AI document and selected framework basket controls | Committed `a000ee2`; individual documents and configured frameworks connected |
 | B08 | Update existing help text and navigation links; preserve separate Workspace menu | Committed `f2cb3fb`; help updated, online menu and gradient retained |
 | B09 | Verify source integration, Pages deployment and owner functional review | Source checks and Pages deployment passed (run 48538766596); owner review pending |
-| B10 | Reconcile local v1.3.2 and online changes after desktop reconnects; recover any additional desktop-only edits | Blocked: local access |
+| B10 | Replace abandoned local changes with authoritative remote main; verify correct repository and matching HEAD before further local edits | Approved; pending local reconnection |
 | R01–R34 | Remaining visual redesign and course work from private project revision plan | Outstanding; not part of basket transfer |
 | R35–R36 | Icon library and gallery | 70 designs online; owner review ongoing |
 | R37 | Reuse canonical Template Icons in informational pages and training | Committed `21b2700`, `66a1c43`, `df7caf0`, `ee06d12`, `2d05e0d`, `732b079`; source checked; visual acceptance pending |
@@ -66,3 +66,21 @@ R40 changes only the presentation of prompt choices; all existing stored values 
 
 
 R41 integrates the owner-supplied methodology description at the top of What is Organon? and revises Hybrid by design to distinguish the practical origins of Organon from subsequent benchmarking against HERMES, Double Diamond, Agile and Lean Startup. The 18-month retrospective is described without inventing a project count. All seven phase descriptions and eight principles are included, with existing animated illustrations for the four new section headings and responsive list layouts. Existing research, diagrams, citations, methodology chart data and chart handlers are retained. JavaScript syntax and source readback passed; rendered browser acceptance and local reconciliation remain outstanding.
+
+
+## Approved refinement backlog — 10 December 2026
+
+| ID | Owner-approved task | Status |
+|---|---|---|
+| R42 | Default to Getting started; add three prominent entry points: start a project, create something, learn about AI; explain free/no Organon account | Approved |
+| R43 | Align methodology descriptions across site and downloadable materials: practice-derived origins; retain HERMES, Double Diamond, Agile and Lean Startup comparisons as subsequent benchmarking. Add animated original seven-phase Organon lifecycle diagram, including iteration | Approved |
+| R44 | Improve Quick/Guided/Advanced audience descriptions; restore non-restrictive wizard progress indicator | Approved |
+| R45 | Add clear post-download guidance: ZIP, chosen AI, upload/extract, copy prompt, start project | Approved |
+| R46 | Use Organon Gallery itself as the real example of Organon in practice, not an invented additional project; document only supported facts | Approved |
+| R47 | Remember wizard selections and unsent Workspace answers; clear basket; explain recommended package contents; improve template sorting/filtering, related assets, download size estimate and shareable template links | Approved |
+| R48 | Expand the AI-readable index to the whole Gallery, with asset identifiers, links, capabilities and framework-selection instructions so an AI with an existing outline can recommend resources without manually running the wizard | Approved |
+| R49 | Review learning resources with owner before substantive course redesign | Deferred pending owner review |
+| R50 | Public identity, licensing, versioning and release presentation | Proposed, not approved for implementation yet |
+| B10 | Remote main supersedes abandoned local changes; inspect local state on reconnection and reset to verified remote main, not merge | Pending local reconnection |
+
+Do not invent a project count, alter the established methodology comparisons, add mandatory workflow gates, or represent unverified course or connector functionality as accepted. Continue only the approved items above; source checks do not substitute for browser acceptance.
