@@ -47,7 +47,7 @@
 .personality-wizard .pw-level{align-items:center}
 .personality-wizard .pw-level input{align-self:flex-start}
 .personality-wizard .pw-level>span.pw-level-art{display:block;flex:none}
-.personality-wizard .pw-wheel-wrap{width:clamp(280px,43vh,395px);max-width:100%;aspect-ratio:500/352}
+.personality-wizard .pw-wheel-wrap{width:clamp(280px,43vh,395px);max-width:100%;aspect-ratio:500/352;margin:7px auto 5px}
 .personality-wizard .pw-wheel-colors{left:26.2%;top:16.19318%;width:47.6%}
 .personality-wizard .pw-wheel-trait{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;border:0;padding:2px 3px;background:transparent;color:inherit;font-family:inherit;line-height:1.2;font-weight:600;font-size:11px;cursor:pointer;white-space:nowrap;z-index:2;border-radius:6px}
 .personality-wizard .pw-wheel-trait .pw-art{width:29px;height:29px}
@@ -67,3 +67,16 @@
 .personality-wizard .pw-detail-dialog h3{margin:14px 0 4px;font-size:14px}
 @media(max-width:540px){.personality-wizard .pw-wheel-wrap{width:clamp(265px,38vh,320px)}.personality-wizard .pw-wheel-trait .pw-art{width:24px;height:24px}.personality-wizard .pw-wheel-trait{font-size:10px}.personality-wizard .pw-row{grid-template-columns:130px minmax(0,1fr) 34px}.personality-wizard .pw-trait-label{gap:3px}.personality-wizard .pw-trait-label .pw-art{width:16px;height:16px}.personality-wizard .pw-level-art{width:34px;height:34px}}
 @media(max-height:650px){.personality-wizard .pw-wheel-wrap{width:clamp(265px,39vh,310px)}}
+/* Generated personality preview: compact within one wizard segment. */
+.personality-wizard .pw-name{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;margin:9px 0}
+.personality-wizard .pw-name input{flex:1;min-width:0;padding:7px 9px;border:1px solid var(--g-border,#ddd);border-radius:7px;color:var(--g-text,#242837);background:var(--g-surface,#fff);font:inherit}
+.personality-wizard .pw-result{display:block;width:100%;height:clamp(130px,40vh,350px);resize:vertical;box-sizing:border-box;padding:12px;font:12px/1.5 system-ui,sans-serif;background:var(--g-soft,#f1f3f8);color:var(--g-text,#242837);border:1px solid var(--g-border,#ddd);border-radius:8px}
+.personality-wizard .pw-result-actions{flex-wrap:wrap;justify-content:flex-end}
+.personality-wizard .pw-result-actions [data-pw-back]{margin-right:auto}
+.personality-wizard .pw-generated-settings{font-size:12px;margin:6px 0;border-top:1px solid var(--g-border,#ddd);padding-top:6px}
+.personality-wizard .pw-generated-settings summary{cursor:pointer;font-weight:600}
+.personality-wizard .pw-summary-module{display:grid;gap:3px;padding:6px 0;border-bottom:1px solid var(--g-border,#ddd)}
+.personality-wizard .pw-summary-module span{color:var(--g-muted,#757d91);line-height:1.45}
+.personality-wizard .pw-trait-label>span:not(.pw-art):not(.pw-info-mark){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:540px){.personality-wizard .pw-result-actions{gap:5px}.personality-wizard .pw-result-actions .button{font-size:11px;padding:5px 8px}.personality-wizard .pw-result-actions .pw-art{width:17px;height:17px}}
+

@@ -1,43 +1,50 @@
-/* AI Personality Wizard — single reasoning-style module prototype. */
+/* AI Personality Wizard — shared ten-module interface. */
 (function(){
 'use strict';
-const traits=[
- {id:'analytical',label:'Analytical',color:'#4b84bf',description:'Breaks problems into logical components, examines mechanisms, tests assumptions and prioritises evidence.'},
- {id:'intuitive',label:'Intuitive',color:'#9a2f4f',description:'Uses experience, impressions and pattern recognition to form conclusions, often before fully articulating the reasoning.'},
- {id:'creative',label:'Creative',color:'#e0a360',description:'Connects unrelated concepts, explores unconventional possibilities and generates imaginative interpretations.'},
- {id:'reflective',label:'Reflective',color:'#9275c7',description:'Considers competing perspectives, historical context and wider implications before reaching conclusions.'},
- {id:'pragmatic',label:'Pragmatic',color:'#449e92',description:'Prioritises achievable outcomes, practical constraints, costs and the consequences of decisions.'}
-];
-const traitDetails={
- analytical:{icon:'analytics',detail:'A highly analytical character breaks complicated problems into smaller parts, compares competing explanations, looks for evidence and checks whether a conclusion follows logically. At lower intensity, this may be an occasional tool rather than the default response. Strong analytical reasoning does not necessarily mean coldness or a lack of imagination.',example:'When a plan fails, the character examines the sequence of events, identifies the likely cause and tests possible corrections.'},
- intuitive:{icon:'thinking',detail:'An intuitive character draws on familiar patterns, experience and subtle impressions to form an initial understanding, even when they cannot immediately explain every step. At high intensity, instinct is frequently the starting point for reasoning. Intuition can be combined with evidence-checking and does not guarantee that an impression is correct.',example:'When hearing an unfamiliar story, the character notices that something feels inconsistent and then considers why.'},
- creative:{icon:'idea',detail:'A creative character connects ideas across different subjects, imagines alternatives and explores possibilities beyond conventional explanations. Higher intensity encourages more original associations, analogies and experiments; lower intensity makes these less prominent. Creativity can coexist with careful logic and practical judgement.',example:'When an ordinary solution fails, the character borrows an idea from a completely different field and adapts it.'},
- reflective:{icon:'reading',detail:'A reflective character considers context, competing interpretations, past experiences and longer-term implications. Higher intensity encourages deliberate consideration before committing to an interpretation, including ethical or philosophical questions where relevant. Reflection is distinct from simply being indecisive or slow.',example:'When two people disagree, the character examines the assumptions and circumstances behind both perspectives before reaching a view.'},
- pragmatic:{icon:'objectives',detail:'A pragmatic character weighs feasible actions, available resources, costs, effort and real-world consequences. Higher intensity favours useful, achievable results over theoretical perfection. Pragmatism need not exclude idealism or imagination; it shapes how ideas are applied.',example:'When comparing several solutions, the character considers which will actually work with the available time, money and tools.'}
-};
+const engine=window.OrganonPersonalityEngine;
+let traits=[],traitDetails={},currentModule=null;
+let step=0,level=null,manualState={},automaticSettings={},autoSeed=0,profile=null,fullSettings=null,variationSeed=0,displayName='Custom personality';
+const neutral=()=>({values:[50,50,50,50,50],point:{x:0,y:0},manual:false});
+function chosen(){return engine.manualIds(level)}
+function selectModule(){
+ currentModule=engine.modules().find(m=>m.module_id===chosen()[step]);
+ traits=currentModule.traits.map((t,i)=>({...t,color:engine.colors[i],description:t.short}));
+ traitDetails=Object.fromEntries(traits.map(t=>[t.id,{icon:engine.iconAliases[t.icon]||t.icon,detail:t.detail,example:t.example}]));
+ const state=manualState[currentModule.module_id]||(manualState[currentModule.module_id]=neutral());
+ values=state.values.slice();point={...state.point};manual=state.manual;
+}
+function saveCurrent(){manualState[currentModule.module_id]={values:values.slice(),point:{...point},manual}}
+function buildProfile(reuseAuto){
+ const configured=Object.fromEntries(Object.entries(manualState).map(([id,s])=>[id,s.values]));
+ fullSettings=engine.fillSettings(level,configured,autoSeed,reuseAuto?automaticSettings:{});
+ automaticSettings=Object.fromEntries(Object.entries(fullSettings).filter(([id])=>!chosen().includes(id)));
+ variationSeed=engine.seed();
+ profile=engine.generate({tier:level,settings:fullSettings,seed:variationSeed,auto_seed:autoSeed,display_name:displayName});
+}
 const escapeText=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function art(id,cls='pw-art'){const svg=window.OrganonIcons?.make(id,{theme:'dark',animated:true})||'';return '<span class="'+cls+'" aria-hidden="true">'+svg.replace(/<title>[\s\S]*?<\/title>/g,'')+'</span>'}
-const cx=250,cy=176,r=119,angles=traits.map((_,i)=>-Math.PI/2+i*Math.PI*2/traits.length);
+const cx=250,cy=176,r=119,angles=Array.from({length:5},(_,i)=>-Math.PI/2+i*Math.PI*2/5);
 const clamp=n=>Math.max(0,Math.min(100,Math.round(n)));
 const levels=[{n:3,label:'Basic',icon:'compass'},{n:5,label:'Intermediate',icon:'puzzle'},{n:8,label:'Advanced',icon:'workflow'},{n:10,label:'Comprehensive',icon:'decision'}];
-let values=traits.map(()=>50),point={x:0,y:0},manual=false,level=null;
+let values=[50,50,50,50,50],point={x:0,y:0},manual=false;
 function traitButton(t,cls,body,style=''){
  return '<button type="button" class="'+cls+'" data-pw-trait="'+t.id+'" aria-label="About '+t.label+'" aria-haspopup="dialog" title="'+escapeText(t.description)+'" '+style+'>'+body+'</button>';
 }
 function wheelMarkup(){
- const positions=[[50,8],[84,36],[72,89],[28,89],[16,36]];
+ const positions=[[50,6],[86,36],[73,92],[27,92],[14,36]];
  const buttons=traits.map((t,i)=>traitButton(t,'pw-wheel-trait',art(traitDetails[t.id].icon)+'<span>'+t.label+'</span>','style="--trait:'+t.color+';left:'+positions[i][0]+'%;top:'+positions[i][1]+'%"')).join('');
  const gradient=traits.map((t,i)=>t.color+' '+(i*100/traits.length)+'%').concat(traits[0].color+' 100%').join(',');
- return '<div class="pw-wheel-wrap"><div class="pw-wheel-colors" style="--wheel-gradient:conic-gradient(from 0deg,'+gradient+')"></div><svg class="pw-wheel" viewBox="0 0 500 352" role="img" aria-label="Reasoning style blending wheel. Independent accessible sliders below.">'+[1,2,3].map(n=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*n/3)+'" fill="none" stroke="white" stroke-opacity=".27"/>').join('')+'<circle data-handle cx="'+(cx+point.x*r)+'" cy="'+(cy+point.y*r)+'" r="10" fill="white" stroke="#181919" stroke-width="3"/></svg>'+buttons+'</div>';
+ return '<div class="pw-wheel-wrap"><div class="pw-wheel-colors" style="--wheel-gradient:conic-gradient(from 0deg,'+gradient+')"></div><svg class="pw-wheel" viewBox="0 0 500 352" role="img" aria-label="'+escapeText(currentModule.title)+' blending wheel. Independent accessible sliders below.">'+[1,2,3].map(n=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*n/3)+'" fill="none" stroke="white" stroke-opacity=".27"/>').join('')+'<circle data-handle cx="'+(cx+point.x*r)+'" cy="'+(cy+point.y*r)+'" r="10" fill="white" stroke="#181919" stroke-width="3"/></svg>'+buttons+'</div>';
 }
 function showLevels(container){
  container.innerHTML='<section class="personality-wizard"><div class="pw-panel"><div class="pw-heading"><h2>Level of control</h2></div><p class="pw-caption">Choose how many of the ten personality modules you want to configure yourself.</p><div class="pw-levels" role="group" aria-label="Level of control">'+levels.map(t=>'<label class="pw-level"><input type="radio" name="pw-level" value="'+t.n+'" '+(level===t.n?'checked':'')+'>'+art(t.icon,'pw-level-art')+'<span><strong>'+t.label+'</strong><span class="pw-level-detail">'+t.n+' of 10 modules · '+(t.n===10?'Full control':(10-t.n)+' automatically configured')+'</span><span class="pw-level-bars" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<i'+(i<t.n?' class="selected"':'')+'></i>').join('')+'</span></span></label>').join('')+'</div><div class="pw-actions"><button type="button" class="button primary" data-pw-next '+(level===null?'disabled':'')+'>'+art('progress')+'Next →</button></div></div></section>';
  const next=container.querySelector('[data-pw-next]');
- container.querySelectorAll('input[name=pw-level]').forEach(s=>s.addEventListener('change',()=>{level=Number(s.value);next.disabled=false}));
- next.addEventListener('click',()=>{if(level!==null)showWheel(container)});
+ container.querySelectorAll('input[name=pw-level]').forEach(s=>s.addEventListener('change',()=>{const nextLevel=Number(s.value);if(level!==nextLevel){automaticSettings={};autoSeed=engine.seed();profile=null}level=nextLevel;next.disabled=false}));
+ next.addEventListener('click',()=>{if(level!==null){step=0;showWheel(container)}});
 }
 function showWheel(container){
- container.innerHTML='<section class="personality-wizard"><div class="pw-panel"><div class="pw-heading"><div><h2>Reasoning style</h2><p class="pw-caption">'+levels.find(t=>t.n===level).label+' · '+level+' of 10 modules selected</p></div><button class="button" type="button" data-pw-reset>'+art('iteration')+'Reset</button></div><p class="pw-caption">Drag the point to blend characteristics, or adjust each slider independently.</p>'+wheelMarkup()+'<div class="pw-mode"><span data-pw-mode></span><span>0–100 per characteristic</span></div>'+traits.map((t,i)=>'<div class="pw-row" style="--trait:'+t.color+'"><div class="pw-label"><span class="pw-dot"></span>'+traitButton(t,'pw-trait-label',art(traitDetails[t.id].icon)+'<span>'+t.label+'</span><span class="pw-info-mark" aria-hidden="true">i</span>')+'</div><input class="pw-slider" id="pw-'+t.id+'" aria-label="'+t.label+'" type="range" min="0" max="100" step="1" value="'+values[i]+'"><output class="pw-value" for="pw-'+t.id+'"></output></div>').join('')+'<div class="pw-actions"><button type="button" class="button" data-pw-back>'+art('compass')+'← Back</button></div></div><dialog class="pw-detail-dialog" aria-labelledby="pw-detail-title"><div class="pw-detail-header"><div class="pw-detail-art"></div><h2 id="pw-detail-title"></h2><button type="button" class="pw-detail-close" aria-label="Close characteristic details" title="Close">×</button></div><p class="pw-detail-short"></p><p class="pw-detail-text"></p><h3>Example behaviour</h3><p class="pw-detail-example"></p></dialog></section>';
+ selectModule();
+ container.innerHTML='<section class="personality-wizard"><div class="pw-panel"><div class="pw-heading"><div><h2>'+escapeText(currentModule.title)+'</h2><p class="pw-caption">'+levels.find(t=>t.n===level).label+' · Module '+(step+1)+' of '+level+'</p></div><button class="button" type="button" data-pw-reset>'+art('iteration')+'Reset</button></div><p class="pw-caption">Drag the point to blend characteristics, or adjust each slider independently.</p>'+wheelMarkup()+'<div class="pw-mode"><span data-pw-mode></span><span>0–100 per characteristic</span></div>'+traits.map((t,i)=>'<div class="pw-row" style="--trait:'+t.color+'"><div class="pw-label"><span class="pw-dot"></span>'+traitButton(t,'pw-trait-label',art(traitDetails[t.id].icon)+'<span>'+t.label+'</span><span class="pw-info-mark" aria-hidden="true">i</span>')+'</div><input class="pw-slider" id="pw-'+t.id+'" aria-label="'+t.label+'" type="range" min="0" max="100" step="1" value="'+values[i]+'"><output class="pw-value" for="pw-'+t.id+'"></output></div>').join('')+'<div class="pw-actions"><button type="button" class="button" data-pw-back>'+art('compass')+'← Back</button><button type="button" class="button primary" data-pw-next>'+art(step===level-1?'delivery':'progress')+(step===level-1?'Generate personality':'Next →')+'</button></div></div><dialog class="pw-detail-dialog" aria-labelledby="pw-detail-title"><div class="pw-detail-header"><div class="pw-detail-art"></div><h2 id="pw-detail-title"></h2><button type="button" class="pw-detail-close" aria-label="Close characteristic details" title="Close">×</button></div><p class="pw-detail-short"></p><p class="pw-detail-text"></p><h3>Example behaviour</h3><p class="pw-detail-example"></p></dialog></section>';
  const root=container.querySelector('.personality-wizard'),svg=root.querySelector('.pw-wheel'),handle=svg.querySelector('[data-handle]'),sliders=[...root.querySelectorAll('input[type=range]')],outputs=[...root.querySelectorAll('output')];
  function sync(){sliders.forEach((s,i)=>{s.value=values[i];s.style.setProperty('--fill',values[i]+'%');outputs[i].textContent=values[i]+'%'});handle.setAttribute('cx',cx+point.x*r);handle.setAttribute('cy',cy+point.y*r);handle.style.opacity=manual?'.45':'1';root.querySelector('[data-pw-mode]').textContent=manual?'Custom slider configuration':'Wheel configuration';}
  function blend(x,y){const d=Math.hypot(x,y);if(d>1){x/=d;y/=d}point={x,y};manual=false;values=angles.map(a=>clamp(50+50*(x*Math.cos(a)+y*Math.sin(a))));sync()}
@@ -59,8 +66,24 @@ function showWheel(container){
  dialog.querySelector('.pw-detail-close').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}});
  dialog.addEventListener('close',()=>trigger?.focus());
- root.querySelector('[data-pw-reset]').addEventListener('click',()=>blend(0,0));root.querySelector('[data-pw-back]').addEventListener('click',()=>showLevels(container));sync();
+ root.querySelector('[data-pw-reset]').addEventListener('click',()=>blend(0,0));root.querySelector('[data-pw-back]').addEventListener('click',()=>{saveCurrent();if(step>0){step--;showWheel(container)}else showLevels(container)});root.querySelector('[data-pw-next]').addEventListener('click',()=>{saveCurrent();if(step<level-1){step++;showWheel(container)}else{buildProfile(true);showResult(container)}});sync();
 }
-function mount(container){showLevels(container)}
+function showResult(container){
+ const count=profile.modules.reduce((n,m)=>n+m.selected_instructions.length,0);
+ container.innerHTML='<section class="personality-wizard"><div class="pw-panel"><div class="pw-heading"><h2>Generated personality</h2></div><p class="pw-caption">'+level+' manually configured · '+(10-level)+' automatically configured · '+count+' selected instructions</p><label class="pw-name">Personality name <input type="text" data-pw-name maxlength="100" value="'+escapeText(displayName)+'"></label><textarea class="pw-result" readonly aria-label="Generated personality prompt"></textarea><div class="pw-actions pw-result-actions"><button type="button" class="button" data-pw-back>'+art('compass')+'← Back</button><button type="button" class="button" data-pw-regenerate>'+art('iteration')+'Generate another variation</button><button type="button" class="button primary" data-pw-copy>'+art('prompt')+'Copy prompt</button><button type="button" class="button primary" data-pw-download>'+art('delivery')+'Download JSON</button></div><p class="pw-caption" role="status" data-pw-status></p><details class="pw-generated-settings"><summary>View all ten module settings</summary><div>'+engine.modules().map(m=>{const p=profile.modules.find(x=>x.id===m.module_id);return '<div class="pw-summary-module"><strong>'+escapeText(m.title)+' · '+p.configuration+'</strong><span>'+m.traits.map(t=>escapeText(t.label)+': '+p.settings[t.id]).join(' · ')+'</span></div>'}).join('')+'</div></details><p class="pw-caption">Psychology-informed conversational preferences, not a psychological assessment.</p></div></section>';
+ const root=container.querySelector('.personality-wizard'),field=root.querySelector('.pw-result'),status=root.querySelector('[data-pw-status]');
+ field.value=profile.context.runtime_prompt;
+ function rename(){displayName=root.querySelector('[data-pw-name]').value;profile=engine.generate({tier:level,settings:fullSettings,seed:variationSeed,auto_seed:autoSeed,display_name:displayName});field.value=profile.context.runtime_prompt}
+ root.querySelector('[data-pw-name]').addEventListener('input',rename);
+ root.querySelector('[data-pw-back]').addEventListener('click',()=>{step=level-1;showWheel(container)});
+ root.querySelector('[data-pw-regenerate]').addEventListener('click',()=>{buildProfile(true);showResult(container)});
+ root.querySelector('[data-pw-copy]').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(field.value);status.textContent='Prompt copied.'}catch{field.focus();field.select();let ok=false;try{ok=document.execCommand('copy')}catch{}status.textContent=ok?'Prompt copied.':'Prompt selected. Press Ctrl+C.'}});
+ root.querySelector('[data-pw-download]').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(profile,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=(profile.display_name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'personality')+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);status.textContent='JSON download requested.'});
+}
+function mount(container){
+ const result=engine?.validate();
+ if(!result?.ok){container.textContent='The personality bank could not be loaded. Refresh the Gallery and try again.';console.error('Organon personality bank',result);return}
+ showLevels(container)
+}
 window.OrganonPersonalityWizard={mount};
 })();
