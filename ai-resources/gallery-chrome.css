@@ -275,3 +275,7 @@ html[data-ai-dark=true] #main .preview-viewport iframe{color-scheme:normal}
 html[data-ai-dark=true] #main .ob-page .ob-choice{color:var(--g-text)}
 html[data-ai-dark=true] #main .ob-page :is(textarea,pre){color:var(--g-text);background:var(--g-field);border-color:var(--g-border)}
 html[data-ai-dark=true] #main .card-description a{color:var(--g-link)}
+
+/* L08: avoid the sticky topbar covering the live preview after focus scrolling. */
+html{scroll-padding-top:calc(var(--gallery-header-height,76px) + 12px)}
+@media(min-width:761px){#main #preview-panel:not(.element-fullscreen):not(:fullscreen){top:calc(var(--gallery-header-height,76px) + 12px)}}
