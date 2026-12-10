@@ -212,3 +212,12 @@ body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="
 #main .ai-page[data-resource-page=ai-workflows] .ai-workflow-grid .ai-symbol{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){#main :is(.ai-diamond-arrow,.ai-diamond-signal,.ai-diamond-point),#main .ai-provider-icon>*{animation:none!important}}
+
+
+/* R41 — compact, readable methodology content, with mobile stacking. */
+#main .ai-page[data-resource-page=ai-method] .org-method-phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;padding-left:22px;margin:12px 0 16px}
+#main .ai-page[data-resource-page=ai-method] .org-method-phases li{padding:6px 6px 6px 2px;line-height:1.55}
+#main .ai-page[data-resource-page=ai-method] .org-method-phases li::marker{font-weight:750;color:var(--ai-blue)}
+#main .ai-page[data-resource-page=ai-method] .org-method-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;padding:0;list-style:none;margin:12px 0 5px}
+#main .ai-page[data-resource-page=ai-method] .org-method-principles li{padding:9px 12px;border-left:3px solid var(--ai-green);border-radius:6px;background:color-mix(in srgb,var(--ai-panel) 84%,var(--ai-soft));font-weight:600}
+@media(max-width:600px){#main .ai-page[data-resource-page=ai-method] :is(.org-method-phases,.org-method-principles){grid-template-columns:minmax(0,1fr)}}
