@@ -259,3 +259,19 @@ body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="
 #main .org-after-download li{padding:3px 0}
 @media(max-width:600px){#main .ai-page[data-resource-page=ai-start] .ai-start-entry{grid-template-columns:1fr}#main .org-wizard-progress{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#main .org-lifecycle .ai-phase::after,#main .org-lifecycle-loop>span{animation:none!important}}
+
+
+/* R51: Gallery chrome and original template collections share the resource theme.
+   Preview documents retain their chosen independent palette and export settings. */
+html[data-ai-dark=true]{color-scheme:dark;--g-bg:#101d2e!important;--g-surface:#17283e!important;--g-field:#1b3047!important;--g-text:#e5eff9!important;--g-muted:#b1c6db!important;--g-border:#36516e!important;--g-primary:#245a96!important;--g-primary-ink:#fff!important;--g-secondary:#65d1e5!important;--g-secondary-ink:#102334!important;--g-soft:#223e5b!important;--g-title:#e5eff9!important;--g-link:#8bbcff!important;--g-preview:#142338!important;--g-hover:#28445f!important}
+html[data-ai-dark=true] body,html[data-ai-dark=true] .main-shell,html[data-ai-dark=true] #main{background:var(--g-bg);color:var(--g-text)}
+html[data-ai-dark=true] #main :is(.empty,.catalog-heading,.detail-heading,.detail-side,.element-config-panel,.preview-panel,.card-content){color:var(--g-text)}
+html[data-ai-dark=true] #main :is(.detail-side section,.element-config-panel,.element-config,.element-settings){background:var(--g-surface);border-color:var(--g-border);color:var(--g-text)}
+html[data-ai-dark=true] #main :is(.element-config-panel,.element-config,.element-settings) :is(input:not([type=color]),select,textarea){background:var(--g-field);color:var(--g-text);border-color:var(--g-border)}
+html[data-ai-dark=true] #main :is(.feature-list li,.detail-side p,.collection-note,.collection-footer,.empty p,.element-config-note){color:var(--g-muted)}
+html[data-ai-dark=true] #main :is(.card,.preview-panel,.ob-panel){box-shadow:0 4px 14px #0005}
+html[data-ai-dark=true] #main .preview-viewport{background:var(--g-preview)}
+html[data-ai-dark=true] #main .preview-viewport iframe{color-scheme:normal}
+html[data-ai-dark=true] #main .ob-page .ob-choice{color:var(--g-text)}
+html[data-ai-dark=true] #main .ob-page :is(textarea,pre){color:var(--g-text);background:var(--g-field);border-color:var(--g-border)}
+html[data-ai-dark=true] #main .card-description a{color:var(--g-link)}
