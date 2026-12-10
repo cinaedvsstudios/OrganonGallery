@@ -23,7 +23,8 @@
    const n=label.match(/(\d+)$/);
    const cx=Number(svg.querySelector('circle')?.getAttribute('cx'));
    const variant=Number.isFinite(cx)?Math.round((cx-60)/7):0;
-   replaceArt(svg,n?Number(n[1])-1:variant);
+   const explicit=box.dataset.demoIndex;
+   replaceArt(svg,explicit!==undefined?Number(explicit):n?Number(n[1])-1:variant);
   });
   document.querySelectorAll('svg.photo-art:not([data-demo-image])').forEach(svg=>{
    const n=Number((svg.getAttribute('aria-label')||'').match(/(\d+)$/)?.[1]||1)-1;
