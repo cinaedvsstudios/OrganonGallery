@@ -119,3 +119,24 @@ html[data-gallery-palette] .main-shell>.topbar .topbar-actions>:is(#basket-link,
 #main .ai-page[data-resource-page=ai-recommendations] .ai-card .ai-button{border-color:color-mix(in srgb,var(--card-accent) 65%,var(--ai-line));color:var(--card-accent);background:var(--ai-panel)}
 #main .ai-workspace-launch .ai-card{padding:18px;gap:10px}
 #main .ai-workspace-launch .ai-symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:var(--card-accent);background:color-mix(in srgb,var(--ai-panel) 78%,var(--card-accent));border:1px solid var(--ai-line)}
+
+/* N06 — dedicated Workspace and Project prompt navigation buttons. */
+html[data-gallery-palette] body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="project-prompt"]),
+body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="project-prompt"]){
+ --nav-action-start:#345c88;--nav-action-end:#24466c;--nav-action-border:#84a9ce;
+ display:flex;align-items:center;width:100%;min-height:44px;padding:10px 12px;margin:9px 0;
+ border:1px solid var(--nav-action-border);border-radius:8px;
+ background:linear-gradient(145deg,var(--nav-action-start),var(--nav-action-end));
+ color:#fff;box-shadow:0 3px 8px #081e3b40,inset 0 1px 0 #ffffff17;
+ font-weight:650;text-align:left;cursor:pointer
+}
+html[data-gallery-palette] body>.sidebar #navigation>.nav-item[data-route="project-prompt"],
+body>.sidebar #navigation>.nav-item[data-route="project-prompt"]{
+ --nav-action-start:#287b80;--nav-action-end:#21565f;--nav-action-border:#81bdc4
+}
+html[data-gallery-palette] body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="project-prompt"]):is(:hover,.active),
+body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="project-prompt"]):is(:hover,.active){
+ background:linear-gradient(145deg,color-mix(in srgb,var(--nav-action-start) 80%,white),var(--nav-action-end));color:#fff;
+ border-color:#c0e8ee;box-shadow:0 3px 10px #081e3b50,inset 0 0 0 1px #ffffff38
+}
+body>.sidebar #navigation>.nav-item:is([data-route="ai-workspace"],[data-route="project-prompt"]) .icon{flex-shrink:0;color:#e0f4fc}
