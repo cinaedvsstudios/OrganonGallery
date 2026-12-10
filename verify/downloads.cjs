@@ -51,6 +51,9 @@ function checkHtml(files, entry, kind, palette, native=false){
   assert.ok(files[folder+'/BUILD-INSTRUCTIONS.md'].includes('Selected palette: '+palettes[1].name));
   assert.ok(files[folder+'/PROJECT-BRIEF.md']);
   assert.ok(files[folder+'/style-config.js'].includes('qa-custom'));
+  assert.equal(files[folder+'/element-config.css'],read('previews/element-config.css'),t.id+' shared configuration stylesheet drift');
+  if(files[folder+'/elements-v2.js'])assert.equal(files[folder+'/elements-v2.js'],read('previews/elements-v2.js'),t.id+' recovered renderer drift');
+  if(t.category==='extension')assert.equal(files[folder+'/extension/element-config.css'],read('previews/element-config.css'),t.id+' native configuration stylesheet drift');
   checkHtml(files,folder+'/index.html',t.kind,theme);
   if(t.category==='extension'){
    const manifest=JSON.parse(files[folder+'/extension/manifest.json']);assert.equal(manifest.manifest_version,3);
