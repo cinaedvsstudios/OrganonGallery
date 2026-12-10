@@ -9,6 +9,7 @@ This file is generated for the selected package, not a list of the whole library
 - Selected outcomes: [wizard selections]
 - Working environment: [reference to WIZARD-ANSWERS and CAPABILITY-ASSESSMENT]
 - Catalogue: https://cinaedvsstudios.github.io/OrganonGallery/
+- AI-readable catalogue: https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/catalogue.json
 
 | File | Module ID | Purpose | Authoritative content / destination |
 |---|---|---|---|
