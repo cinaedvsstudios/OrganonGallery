@@ -317,3 +317,14 @@ html{scroll-padding-top:calc(var(--gallery-header-height,76px) + 12px)}
 #main .org-flow-link:nth-child(4){animation-delay:.7s}
 @media(max-width:600px){#main .org-preparation-steps{grid-template-columns:1fr}#main .org-workflow-flow{flex-direction:column;align-items:stretch}#main .org-flow-link{align-self:center;transform:rotate(90deg);animation:none}}
 @media(prefers-reduced-motion:reduce){#main .org-flow-link{animation:none}}
+
+
+/* R56: keep collection filter and sorting controls inside narrow viewports. */
+@media(max-width:600px){
+ #main .toolbar,#main .toolbar-end,#main .search{min-width:0;max-width:100%}
+ #main .toolbar-end{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px}
+ #main .toolbar-end .result-count{flex:1 0 100%}
+ #main .toolbar-end .sort-control{flex:1 1 135px;min-width:0;max-width:100%}
+ #main .toolbar-end .sort-control select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+ #main .search input{min-width:0}
+}
