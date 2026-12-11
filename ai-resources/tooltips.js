@@ -8,6 +8,7 @@ const routes={
  "design-templates":"Browse the downloadable design templates and UI elements.",
  "template-icons":"Browse, customise, copy and download the 70 Organon illustrations.",
  "ai-templates":"Read or download individual AI project management documents.",
+ "ai-personality-wizard":"Create a custom conversational personality for an AI, edit its instructions and download the profile.",
  "ai-wizard":"Select your AI, account, storage and interaction method, then assemble a tailored project framework.",
  "ai-solutions":"Explore reusable solutions to common AI project challenges.",
  "ai-workflows":"Browse six example workflows and the relevant project templates.",
@@ -31,7 +32,7 @@ const ids={
  "style-shape":"Change the shape and rounding of template controls.","style-fill":"Choose solid or gradient button backgrounds.",
  "style-panels":"Choose solid or translucent panels.","style-icons":"Change the template's icon appearance.",
  "style-border":"Adjust the border thickness of template components.","reset-style":"Restore the original template style settings.",
- "ai-theme":"Switch the resource pages between light and dark appearance.",
+ "ai-theme":"Switch the entire Gallery between light and dark appearance.",
  "ai-recalculate":"Recalculate recommended modules using your current environment, goals and guidance level.",
  "ai-setup-done":"Mark the applicable one-time setup steps as completed; actual access will still be verified.",
  "ai-download-package":"Download the selected framework documents and instructions as a ZIP.",
@@ -92,6 +93,20 @@ function fieldLabel(e){return clean(e.getAttribute("aria-label")||Array.from(e.l
 function describe(e){
  const d=e.dataset,id=e.id,t=label(e),name=fieldLabel(e),ctx=context(e),aria=clean(e.getAttribute("aria-label"));
  if(ids[id])return ids[id];
+ if(d.pwNext!==undefined)return /Generate personality/i.test(t)?"Generate the personality from your selected characteristics and automatic module settings.":"Continue to the next personality module.";
+ if(d.pwBack!==undefined)return "Return to the previous personality configuration step.";
+ if(d.pwReset!==undefined)return "Reset the five characteristic sliders in this module to their neutral positions.";
+ if(d.pwRegenerate!==undefined)return "Generate a new variation using the same settings, replacing the edited prompt.";
+ if(d.pwCopy!==undefined)return "Copy the final edited personality prompt to your clipboard.";
+ if(d.pwDownload!==undefined)return "Download the personality profile and final prompt as a JSON file.";
+ if(d.pwName!==undefined)return "Choose the name displayed in the generated personality.";
+ if(d.pwAge!==undefined)return "Set an optional fictional persona age.";
+ if(d.pwGender!==undefined||d.pwCustomGender!==undefined)return "Set an optional fictional persona gender.";
+ if(d.pwCustomNationality!==undefined)return "Enter an optional custom or fictional nationality.";
+ if(d.pwCultural!==undefined)return "Edit the language and cultural expression instructions.";
+ if(e.matches(".pw-result"))return "Review or edit the final personality prompt before copying or downloading it.";
+ if(e.name==="pw-level")return "Configure "+e.value+" of the ten modules manually; the remaining modules are configured automatically.";
+
  if(d.route)return routes[d.route]||"Open "+t+".";
  if(d.category)return categories[d.category]||"Browse "+t+".";
  if(d.view)return views[d.view]||"Open the "+t+" view.";
@@ -120,7 +135,7 @@ function describe(e){
  }
  if(e.matches("input[type=range],input[type=color]"))return "Adjust "+(name||"this setting")+".";
  if(e.matches("input,select,textarea"))return (e.readOnly?"Read or select ":e.tagName==="SELECT"?"Choose ":"Enter ")+(name||"a value")+".";
- if(e.matches(".brand"))return "Return to the Organon Gallery template collection.";
+ if(e.matches(".brand"))return "Return to Getting started.";
  if(e.matches("a[href]")){
   if(e.hasAttribute("download"))return "Download "+(ctx||t||"this file")+" to your device.";
   if(t==="Read"&&ctx)return "Read "+ctx+".";
