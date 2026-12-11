@@ -1,0 +1,33 @@
+/* Character hints use the free space beside the unchanged 740px wizard. */
+.personality-wizard.pw-with-hints{max-width:1260px;container-type:inline-size}
+.pw-with-hints .pw-hint-layout{display:grid;grid-template-columns:minmax(0,740px);justify-content:center;gap:8px;align-items:start}
+.pw-with-hints .pw-hint-main{min-width:0}
+.pw-with-hints .pw-hint-card{box-sizing:border-box;min-width:0;background:var(--g-surface,#fff);border:1px solid var(--g-border,#ddd);border-radius:12px;padding:12px;border-top:3px solid var(--pw-hint-color)}
+.pw-with-hints .pw-hint-card[data-pw-hint-active=false]{display:none}
+.pw-with-hints .pw-hint-head,.pw-with-hints .pw-hint-mobile-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pw-with-hints .pw-hint-mobile-nav{padding:0 3px}
+.pw-with-hints .pw-hint-arrow{border:1px solid var(--g-border,#ddd);border-radius:6px;color:inherit;background:var(--g-soft,#f1f3f8);cursor:pointer;font:600 19px/1 system-ui,sans-serif;min-width:28px;min-height:28px;padding:4px 7px}
+.pw-with-hints .pw-hint-mobile-nav .pw-hint-arrow{font-size:12px;line-height:1.4}
+.pw-with-hints .pw-hint-arrow:hover{border-color:var(--g-secondary,#4b84bf)}
+.pw-with-hints .pw-hint-counter,.pw-with-hints .pw-hint-source,.pw-with-hints .pw-hint-version,.pw-with-hints .pw-hint-disclaimer{font-size:11px;line-height:1.35;color:var(--g-muted,#757d91)}
+.pw-with-hints .pw-hint-kicker{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.5px;margin:9px 0 4px}
+.pw-with-hints .pw-hint-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pw-hint-color);border:1px solid #536173}
+.pw-with-hints .pw-hint-name{font-size:17px;line-height:1.2;margin:0 0 3px;overflow-wrap:anywhere}
+.pw-with-hints .pw-hint-version{font-size:10px;margin-top:3px}
+.pw-with-hints .pw-hint-intro,.pw-with-hints .pw-hint-note{font-size:12px;line-height:1.45;margin:9px 0;overflow-wrap:anywhere}
+.pw-with-hints .pw-hint-values{display:grid;gap:6px}
+.pw-with-hints .pw-hint-value-label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11px;line-height:1.3}
+.pw-with-hints .pw-hint-value-label strong{font-variant-numeric:tabular-nums}
+.pw-with-hints .pw-hint-track{height:5px;border-radius:4px;overflow:hidden;background:var(--pw-track);margin-top:3px}
+.pw-with-hints .pw-hint-track span{display:block;height:100%;border-radius:4px;background:var(--pw-hint-color)}
+.pw-with-hints .pw-hint-disclaimer{margin:8px 0 0;font-size:10px}
+.pw-with-hints .pw-wheel [data-pw-reference]{pointer-events:none}
+@container (min-width:1080px){
+ .pw-with-hints .pw-hint-layout{grid-template-columns:minmax(158px,1fr) minmax(0,740px) minmax(158px,1fr);grid-template-areas:"a main b";gap:12px}
+ .pw-with-hints .pw-hint-main{grid-area:main}
+ .pw-with-hints .pw-hint-a{grid-area:a}
+ .pw-with-hints .pw-hint-b{grid-area:b}
+ .pw-with-hints .pw-hint-card[data-pw-hint-active=false]{display:block}
+ .pw-with-hints .pw-hint-mobile-nav{display:none}
+}
+@media(max-width:540px){.pw-with-hints .pw-hint-card{padding:10px}}
