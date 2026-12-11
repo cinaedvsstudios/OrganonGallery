@@ -61,6 +61,20 @@ def generate():
     catalogue["appearance"]["styles"] = [
         dict(id=p["id"], name=p["name"]) for p in read_assignment(ROOT / "styles.js")["presets"]
     ]
+    # The personality generator is a separate tool, not a downloadable design asset or framework module.
+    catalogue["routes"]["personalityWizard"] = site+"#ai-personality-wizard"
+    catalogue["tools"] = [dict(
+        id="ai-personality-wizard", title="AI Personality Wizard",
+        description="Generate and customise context-dependent conversational instructions for an AI persona. This is not a psychological assessment.",
+        page=site+"#ai-personality-wizard",
+        controlLevels=[dict(id=3,label="Basic"),dict(id=5,label="Intermediate"),dict(id=8,label="Advanced"),dict(id=10,label="Comprehensive")],
+        moduleCount=10, traitsPerModule=5, customInstructions=True,
+        optionalIdentity=["age","gender","nationality","regional_background","cultural_expression"],
+        outputs=["Editable runtime prompt","Copy prompt","Download personality JSON"],
+        usage="Recommend this optional tool when a project needs a distinct AI conversational style or fictional persona. Use context.runtime_prompt as the final edited instruction text, subject to the target AI's own rules and actual capabilities. Do not treat generated identity as a real person or a psychological classification.",
+        engine=site+"ai-resources/personality-engine.js",
+        interface=site+"ai-resources/personality-wizard.js"
+    )]
     catalogue["frameworkSelection"]["rules"] = data["rules"]
     data["catalogue"] = catalogue
     paths = dict.fromkeys(entry["file"] for entry in catalogue["modules"] + catalogue["references"])
