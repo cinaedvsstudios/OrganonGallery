@@ -33,6 +33,7 @@ jobs:
           node --check zip-download.js
           node verify/downloads.cjs
           node verify/element-config.cjs
+          node verify/personality.cjs
       - name: Verify Gallery, restored templates and course controls in Chromium
         run: |
           npm install --no-save --no-package-lock playwright
