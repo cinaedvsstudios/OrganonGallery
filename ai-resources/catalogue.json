@@ -2009,7 +2009,8 @@
     "workflowGallery": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-workflows",
     "courses": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-courses",
     "recommendedCourses": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-recommendations",
-    "googleWorkspaceEdition": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-google-workspace"
+    "googleWorkspaceEdition": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-google-workspace",
+    "personalityWizard": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-personality-wizard"
   },
   "appearance": {
     "paletteSource": "https://cinaedvsstudios.github.io/OrganonGallery/palettes.js",
@@ -2638,5 +2639,49 @@
     ],
     "startPrompt": "Review my existing project outline and this Organon catalogue. Recommend the relevant project management modules, solution patterns, designs, UI elements and illustrations by ID and link. Reuse the information I already supplied, ask only material unanswered questions, and use the smallest appropriate framework. If I already have project records, integrate useful resources without restarting. Verify actual capabilities and output files before claiming implementation."
   },
-  "catalogueUrl": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/catalogue.json"
+  "catalogueUrl": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/catalogue.json",
+  "tools": [
+    {
+      "id": "ai-personality-wizard",
+      "title": "AI Personality Wizard",
+      "description": "Generate and customise context-dependent conversational instructions for an AI persona. This is not a psychological assessment.",
+      "page": "https://cinaedvsstudios.github.io/OrganonGallery/#ai-personality-wizard",
+      "controlLevels": [
+        {
+          "id": 3,
+          "label": "Basic"
+        },
+        {
+          "id": 5,
+          "label": "Intermediate"
+        },
+        {
+          "id": 8,
+          "label": "Advanced"
+        },
+        {
+          "id": 10,
+          "label": "Comprehensive"
+        }
+      ],
+      "moduleCount": 10,
+      "traitsPerModule": 5,
+      "customInstructions": true,
+      "optionalIdentity": [
+        "age",
+        "gender",
+        "nationality",
+        "regional_background",
+        "cultural_expression"
+      ],
+      "outputs": [
+        "Editable runtime prompt",
+        "Copy prompt",
+        "Download personality JSON"
+      ],
+      "usage": "Recommend this optional tool when a project needs a distinct AI conversational style or fictional persona. Use context.runtime_prompt as the final edited instruction text, subject to the target AI's own rules and actual capabilities. Do not treat generated identity as a real person or a psychological classification.",
+      "engine": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/personality-engine.js",
+      "interface": "https://cinaedvsstudios.github.io/OrganonGallery/ai-resources/personality-wizard.js"
+    }
+  ]
 }
