@@ -236,6 +236,66 @@ async function check(page,id){
  await page.locator('a[href="#ai-solutions/SOL-011"]').click();
  await page.locator('#SOL-011[open]').waitFor({state:'visible'});
  console.log('Passed methodology section access, chart, setup, 14 solutions and six linked workflows.');
+
+ // R55 — all Personality Wizard levels, manual edits, identity, clipboard and JSON.
+ await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+ for(const tier of [3,5,8,10]){
+  await page.goto(origin+'/#ai-personality-wizard');await page.reload();
+  await page.locator('input[name="pw-level"][value="'+tier+'"]').check();
+  await page.locator('[data-pw-next]').click();
+  for(let i=0;i<tier;i++){
+   await page.locator('.pw-slider').first().waitFor();
+   assert.equal(await page.locator('.pw-slider').count(),5);
+   assert.match(await page.locator('.pw-heading .pw-caption').textContent(),new RegExp('Module '+(i+1)+' of '+tier));
+   if(i===0){
+    await page.locator('.pw-slider').first().fill('87');
+    assert.equal(await page.locator('.pw-value').first().textContent(),'87%');
+    await page.locator('.pw-trait-label').first().click();
+    await page.locator('.pw-detail-dialog[open]').waitFor();
+    assert.ok((await page.locator('.pw-detail-example').textContent()).trim());
+    await page.locator('.pw-detail-dialog[open] .pw-detail-close').click();
+    await page.locator('[data-pw-custom]').click();
+    await page.locator('.pw-custom-text').fill('Use clear arithmetic.');
+    await page.locator('[data-pw-custom-done]').click();
+    await page.locator('[data-pw-back]').click();
+    await page.locator('[data-pw-next]').click();
+    assert.equal(await page.locator('.pw-slider').first().inputValue(),'87');
+   }
+   await page.locator('[data-pw-next]').click();
+  }
+  await page.locator('.pw-result').waitFor();
+  assert.match(await page.locator('.pw-result').inputValue(),/Use clear arithmetic/);
+  await page.locator('[data-pw-name]').fill('QA profile '+tier);
+  await page.locator('[data-pw-age]').fill('42');
+  await page.locator('[data-pw-gender]').selectOption('custom');
+  await page.locator('[data-pw-custom-gender]').fill('Fictional identity');
+  await page.locator('#pw-nationality').fill('Germany');
+  await page.locator('#pw-nationality').press('ArrowDown');
+  await page.locator('#pw-nationality').press('Enter');
+  await page.locator('#pw-region').fill('Test region');
+  await page.locator('#pw-region').press('Enter');
+  await page.locator('[data-pw-cultural]').fill('Plain English');
+  await page.locator('[data-pw-regenerate]').click();
+  const basePrompt=await page.locator('.pw-result').inputValue();
+  assert.match(basePrompt,/Age: 42/);assert.match(basePrompt,/Fictional identity/);assert.match(basePrompt,/Test region/);
+  assert.match(basePrompt,/Plain English/);
+  const edited=basePrompt+'\nQA manual edit.';
+  await page.locator('.pw-result').fill(edited);
+  await page.locator('[data-pw-copy]').click();
+  await page.getByText('Prompt copied.',{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),edited);
+  const pending=page.waitForEvent('download');await page.locator('[data-pw-download]').click();
+  const download=await pending;assert.equal(download.suggestedFilename(),'qa-profile-'+tier+'.json');
+  const file=path.join(output,'persona-'+tier+'.json');await download.saveAs(file);
+  const profile=JSON.parse(fs.readFileSync(file,'utf8'));
+  assert.equal(profile.modules.length,10);
+  assert.equal(profile.questionnaire.selected_tier,tier);
+  assert.equal(profile.modules.filter(m=>m.configuration==='manual').length,tier);
+  assert.equal(profile.identity.age,42);assert.equal(profile.identity.nationality_code,'DE');
+  assert.equal(profile.context.runtime_prompt,edited);assert.equal(profile.context.prompt_edited,true);
+  assert.equal(profile.modules.find(m=>m.id==='reasoning_style').settings.analytical,87);
+ }
+ console.log('Personality browser: all four levels, custom text, identity, clipboard and JSON passed.');
  assert.deepEqual(errors,[]);
  console.log('All four gallery downloads and desktop/mobile standalone controls passed. Pocket Panel native popup HTML also passed.');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();fs.rmSync(output,{recursive:true,force:true});});
