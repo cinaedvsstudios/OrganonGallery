@@ -296,6 +296,7 @@ async function check(page,id){
   assert.equal(profile.modules.find(m=>m.id==='reasoning_style').settings.analytical,87);
  }
  console.log('Personality browser: all four levels, custom text, identity, clipboard and JSON passed.');
+ await require('./gallery-audit.cjs')(page,root,origin);
  assert.deepEqual(errors,[]);
  console.log('All four gallery downloads and desktop/mobile standalone controls passed. Pocket Panel native popup HTML also passed.');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();server.kill();fs.rmSync(output,{recursive:true,force:true});});
