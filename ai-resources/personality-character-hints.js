@@ -61,7 +61,11 @@ function mount(root,module){
    fill.style.width=values[i]+"%";track.append(fill);row.append(line,track);list.append(row);
   });
   const note=el("p","pw-hint-note",p.description);
-  content.replaceChildren(kicker,name,source,version,intro,list,note,el("p","pw-hint-disclaimer","Illustrative interpretation, not an official assessment."));
+  const identity=el("div","pw-hint-identity"),details=el("div","pw-hint-identity-text"),portrait=el("img","pw-hint-portrait"),portraitSource=g.OrganonCharacterPortraits?.[p.id];
+  portrait.alt="";portrait.width=56;portrait.height=56;portrait.dataset.pwPortrait=p.id;
+  if(portraitSource){portrait.src=portraitSource;identity.append(portrait)}
+  details.append(name,source,version);identity.append(details);
+  content.replaceChildren(kicker,identity,intro,list,note,el("p","pw-hint-disclaimer","Illustrative interpretation, not an official assessment."));
   const pos=projection(values),x=250+119*pos.x,y=176+119*pos.y;
   ring.setAttribute("cx",x);ring.setAttribute("cy",y);label.setAttribute("x",x+(side==="A"?-13:13));label.setAttribute("y",y-21);
  }

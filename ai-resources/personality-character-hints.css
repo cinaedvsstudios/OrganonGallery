@@ -14,6 +14,11 @@
 .pw-with-hints .pw-hint-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pw-hint-color);border:1px solid #536173}
 .pw-with-hints .pw-hint-name{font-size:17px;line-height:1.2;margin:0 0 3px;overflow-wrap:anywhere}
 .pw-with-hints .pw-hint-version{font-size:10px;margin-top:3px}
+.pw-with-hints .pw-hint-identity{display:flex;align-items:flex-start;gap:7px;min-width:0}
+.pw-with-hints .pw-hint-identity-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.pw-with-hints .pw-hint-portrait{display:block;width:56px;height:56px;flex:none;box-sizing:border-box;object-fit:cover;object-position:center 25%;border-radius:8px;border:1px solid var(--g-border,#ddd)}
+.pw-with-hints .pw-hint-portrait[data-pw-portrait=angelus]{object-position:70% 50%}
+
 .pw-with-hints .pw-hint-intro,.pw-with-hints .pw-hint-note{font-size:12px;line-height:1.45;margin:9px 0;overflow-wrap:anywhere}
 .pw-with-hints .pw-hint-values{display:grid;gap:6px}
 .pw-with-hints .pw-hint-value-label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:11px;line-height:1.3}
