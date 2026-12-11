@@ -34,6 +34,10 @@ module.exports=async function auditGallery(page,root,origin){
  }
  console.log('Gallery route audit:',JSON.stringify({routes:routes.length,viewports:2,missingFiles:[...missingFiles],unknownRoutes:[...unknownRoutes],overflow,missingTitles,genericTitles,emptyPages}));
  assert.deepEqual(emptyPages,[]);
+ assert.deepEqual(overflow,[],'Page-level horizontal overflow');
+ assert.deepEqual([...missingFiles],[],'Missing local link destinations');
+ assert.deepEqual([...unknownRoutes],[],'Unknown Gallery routes');
+ assert.deepEqual(missingTitles,[],'Missing hover descriptions on visible controls');
  await page.goto(origin+'/#ai-start');
  await page.locator('.gallery-drawer-handle').click();
  assert.equal(await page.locator('.gallery-drawer-handle').getAttribute('aria-expanded'),'true');
