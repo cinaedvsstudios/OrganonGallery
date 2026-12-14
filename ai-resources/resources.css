@@ -28,3 +28,51 @@ html[data-ai-section="true"] .topbar-actions{display:flex;justify-content:flex-e
 @media(max-width:760px){html[data-ai-section="true"] .topbar-actions{width:auto;margin-left:auto}html[data-ai-section="true"] .topbar h1{flex-basis:auto}}
 @media(prefers-reduced-motion:reduce){.ai-motion-dot{display:none!important}}
 
+/* R57: five reusable learning layouts; course data remains unchanged. */
+.ai-page .org-lesson{--lesson-accent:var(--ai-blue);--lesson-tint:color-mix(in srgb,var(--ai-panel) 87%,var(--lesson-accent));display:grid;grid-template-columns:minmax(0,1fr);align-content:center;align-items:center;gap:14px;padding:clamp(20px,3vw,38px);min-height:450px;background:var(--ai-panel);border-top:4px solid var(--lesson-accent)}
+.ai-page .org-lesson>*{min-width:0}
+.ai-page .org-lesson h2{margin:0;line-height:1.16;max-width:none}
+.ai-page .org-lesson-copy{margin:0;max-width:76ch;font-size:clamp(15px,1.4vw,18px);line-height:1.65}
+.ai-page .org-lesson-visual{min-width:0;width:100%;position:relative;padding:clamp(12px,2vw,24px);border:1px solid var(--ai-line);border-radius:16px;background:var(--lesson-tint)}
+.ai-page .org-lesson-visual p{font-size:13px;line-height:1.5;margin:10px 0 0}
+.ai-page .org-lesson[data-slide-layout=hero]{--lesson-accent:var(--ai-cyan);background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--lesson-accent) 15%,transparent),transparent 65%),var(--ai-panel);text-align:center;justify-items:center}
+.ai-page .org-lesson[data-slide-layout=hero] h2{font-size:clamp(27px,4vw,46px)}
+.ai-page .org-lesson[data-slide-layout=hero] .org-lesson-visual{background:transparent;border:0;padding:12px 0}
+.ai-page .org-lesson[data-slide-layout=split]{--lesson-accent:#398f86;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(16px,3vw,42px);row-gap:12px;align-content:center;background:linear-gradient(90deg,var(--ai-panel) 48%,var(--lesson-tint) 48%)}
+.ai-page .org-lesson[data-slide-layout=split]>.ai-kicker,.ai-page .org-lesson[data-slide-layout=split]>h2,.ai-page .org-lesson[data-slide-layout=split]>.org-lesson-copy{grid-column:1}
+.ai-page .org-lesson[data-slide-layout=split]>.org-lesson-visual,.ai-page .org-lesson[data-slide-layout=split]>.org-practice-prompt{grid-column:2;grid-row:1/4;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.ai-page .org-lesson[data-slide-layout=split] .ai-slide-visual{flex-direction:column;gap:9px}
+.ai-page .org-lesson[data-slide-layout=split] .ai-node{width:100%;max-width:230px;padding:9px 14px}
+.ai-page .org-lesson[data-slide-layout=split] .ai-slide-visual>span{transform:rotate(90deg)}
+.ai-page .org-lesson[data-slide-layout=cards]{--lesson-accent:#8c76bc;background:linear-gradient(145deg,var(--lesson-tint),var(--ai-panel) 65%)}
+.ai-page .org-lesson[data-slide-layout=cards]>.org-lesson-copy{padding:14px 18px;border-left:4px solid var(--lesson-accent);background:var(--ai-panel);border-radius:0 10px 10px 0}
+.ai-page .org-lesson[data-slide-layout=cards]>.org-lesson-visual{background:transparent;border:0;padding:0}
+.ai-page .org-lesson[data-slide-layout=cards] .ai-node{flex:1 1 125px;background:var(--ai-panel);box-shadow:0 4px 14px #17314c12;border-top:3px solid var(--lesson-accent)}
+.ai-page .org-lesson[data-slide-layout=cards] .ai-table{background:var(--ai-panel);border-radius:10px}
+.ai-page .org-lesson[data-slide-layout=process]{--lesson-accent:#c18c43;grid-template-columns:minmax(0,1fr);background:var(--ai-panel)}
+.ai-page .org-lesson[data-slide-layout=process]>.org-lesson-visual{border:0;border-top:2px solid var(--lesson-accent);border-bottom:2px solid var(--lesson-accent);border-radius:0;background:linear-gradient(90deg,transparent,var(--lesson-tint),transparent)}
+.ai-page .org-lesson[data-slide-layout=process] .ai-node{flex:1 1 110px;background:var(--ai-panel);border-color:color-mix(in srgb,var(--lesson-accent) 45%,var(--ai-line));border-radius:8px}
+.ai-page .org-lesson[data-slide-layout=spotlight]{--lesson-accent:var(--ai-green);background:radial-gradient(ellipse at 50% 0%,var(--lesson-tint),var(--ai-panel) 70%);text-align:center;justify-items:center}
+.ai-page .org-lesson[data-slide-layout=spotlight]>h2{font-size:clamp(26px,3.8vw,42px)}
+.ai-page .org-lesson[data-slide-layout=spotlight]>.org-lesson-copy{font-size:clamp(16px,1.65vw,20px)}
+.ai-page .org-lesson[data-slide-layout=spotlight]>.org-lesson-visual{max-width:850px;background:var(--ai-panel);box-shadow:0 8px 26px #18344d12}
+.ai-page .org-lesson .ai-slide-visual>.ai-muted{color:var(--lesson-accent);font-size:24px;font-weight:650;animation:org-lesson-arrow 2.4s ease-in-out infinite}
+.ai-page .org-lesson .ai-slide-visual>.ai-muted:nth-of-type(2){animation-delay:.45s}
+.ai-page .org-lesson .ai-node{min-width:0;overflow-wrap:anywhere;animation:none}
+.ai-page .org-lesson .ai-context-bar i{position:relative;overflow:hidden}
+.ai-page .org-lesson .ai-context-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff30 50%,transparent 70%);animation:org-lesson-sweep 4s ease-in-out infinite}
+.ai-page .org-lesson-visual>svg path,.ai-page .org-lesson-visual>div>svg path{stroke-dasharray:8 4;animation:org-lesson-line 3s linear infinite}
+.ai-page .org-lesson-visual .ai-phase{border-top:3px solid var(--lesson-accent)}
+.ai-page .org-lesson-check{animation:org-icon-idle 2.8s ease-in-out infinite}
+.ai-page .org-practice-prompt{display:grid;gap:8px;padding:16px;border:1px solid var(--ai-line);border-radius:12px;background:var(--lesson-tint);width:100%;text-align:left}
+.ai-page .org-practice-prompt textarea{min-width:0;width:100%;min-height:210px}
+.ai-page .org-lesson-complete .ai-row{justify-content:center}
+.ai-page .org-lesson-complete #ai-quiz-area{width:100%;text-align:left}
+@keyframes org-lesson-arrow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes org-lesson-sweep{0%,15%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@keyframes org-lesson-line{to{stroke-dashoffset:-24}}
+@media(max-width:900px){.ai-page .org-lesson[data-slide-layout=split]{grid-template-columns:minmax(0,1fr);background:var(--ai-panel)}.ai-page .org-lesson[data-slide-layout=split]>.org-lesson-visual,.ai-page .org-lesson[data-slide-layout=split]>.org-practice-prompt{grid-column:1;grid-row:auto}.ai-page .org-lesson[data-slide-layout=split] .ai-slide-visual{flex-direction:row}.ai-page .org-lesson[data-slide-layout=split] .ai-slide-visual>span{transform:none}.ai-page .org-lesson[data-slide-layout=split] .ai-node{width:auto;flex:1 1 100px}}
+@media(max-width:600px){.ai-page .org-lesson{min-height:0;padding:16px;gap:12px}.ai-page .org-lesson-visual{padding:10px}.ai-page .org-lesson .ai-slide-visual{flex-direction:column;gap:5px}.ai-page .org-lesson .ai-slide-visual>.ai-node{width:100%;max-width:none;flex:auto;padding:10px}.ai-page .org-lesson .ai-slide-visual>span{transform:rotate(90deg)!important}.ai-page .org-lesson .ai-lifecycle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ai-page .org-lesson *,.ai-page .org-lesson *::after{animation:none!important;transition:none!important}}
+
+

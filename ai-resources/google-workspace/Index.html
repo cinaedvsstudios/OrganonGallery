@@ -62,6 +62,35 @@
 .workspace .tab .ico.org-content-icon{display:flex;width:38px;height:38px;margin:0 auto 4px}
 .workspace .question-title h3>.org-content-icon{width:32px;height:32px}
 @media(max-width:600px){.gallery-header-copy.org-has-header-icon{grid-template-columns:38px minmax(0,1fr);column-gap:8px}.gallery-header-copy>.org-content-icon{width:38px;height:38px}.ai-node>b.org-content-icon,.ai-node>.org-content-icon{width:45px;height:45px}.ai-slide>h2>.org-content-icon{width:36px;height:36px}.ai-card h3>.org-content-icon{width:32px;height:32px}}
+
+.org-training-icon [data-motion]{transform-box:fill-box;transform-origin:center}
+.org-training-icon [data-motion=pulse]{animation:org-icon-pulse 2.4s ease-in-out infinite}
+.org-training-icon [data-motion=pulse-delay]{animation:org-icon-pulse 2.4s .9s ease-in-out infinite}
+.org-training-icon [data-motion=blink]{animation:org-icon-blink 1.8s ease-in-out infinite}
+.org-training-icon [data-motion=travel],.org-training-icon [data-motion=nudge]{animation:org-icon-travel 2.6s ease-in-out infinite}
+.org-training-icon [data-motion=travel-back]{animation:org-icon-travel 2.6s ease-in-out infinite reverse}
+.org-training-icon [data-motion=scan]{animation:org-icon-scan 3s ease-in-out infinite}
+.org-training-icon [data-motion=rotate]{animation:org-icon-rotate 6s linear infinite}
+.org-training-icon [data-motion=rotate-back]{animation:org-icon-rotate 5s linear infinite reverse}
+.org-training-icon [data-motion=rise]{animation:org-icon-rise 2.2s ease-out infinite}
+.org-training-icon [data-motion=swing]{transform-origin:0% 100%;animation:org-icon-swing 3s ease-in-out infinite}
+.org-training-icon [data-motion=stride]{transform-origin:0% 0%;animation:org-icon-stride .8s ease-in-out infinite alternate}
+.org-training-icon [data-motion=stride-back]{transform-origin:100% 0%;animation:org-icon-stride .8s ease-in-out infinite alternate-reverse}
+.org-training-icon [data-motion=page]{transform-origin:left center;animation:org-icon-page 3s ease-in-out infinite}
+.org-training-icon [data-motion=confetti]{animation:org-icon-confetti 2.6s ease-in-out infinite}
+@keyframes org-icon-pulse{0%,100%{opacity:1}50%{opacity:.42}}@keyframes org-icon-blink{0%,100%{opacity:1}48%,58%{opacity:.12}}@keyframes org-icon-travel{0%,100%{transform:translateX(-2px)}50%{transform:translateX(5px)}}@keyframes org-icon-scan{0%,100%{transform:translateX(-3px)}50%{transform:translateX(4px)}}@keyframes org-icon-rotate{to{transform:rotate(360deg)}}@keyframes org-icon-rise{0%,100%{opacity:.25;transform:translateY(3px)}50%{opacity:1;transform:translateY(-3px)}}@keyframes org-icon-swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}@keyframes org-icon-stride{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}@keyframes org-icon-page{0%,100%{transform:scaleX(1);opacity:.65}50%{transform:scaleX(.17);opacity:.25}}@keyframes org-icon-confetti{0%,100%{transform:translateY(-3px)}50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.org-training-icon [data-motion]{animation:none!important}}
+/* R57 shared icon motion: small, consistent movement without shifting hit targets.
+   Existing canonical illustrations keep their own internal animations. */
+@keyframes org-icon-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes org-icon-detail{0%,100%{opacity:1}50%{opacity:.76}}
+.org-training-icon,svg.icon,svg.ai-provider-icon,.brand-symbol,.ai-symbol:not(:has(svg)),.ai-node>b:not(:has(svg)),.ob-type:not(:has(svg)),.workspace .ico:not(:has(svg)),.ai-slide .org-lesson-check{transform-origin:center;animation:org-icon-idle 2.8s ease-in-out infinite}
+.nav-item:nth-of-type(even) svg.icon,.ai-card:nth-of-type(even) .org-training-icon,.ai-node:nth-of-type(even) .org-training-icon{animation-delay:-1.4s}
+.ai-slide .ai-phase .org-training-icon{animation-delay:-.7s}
+.ai-slide .ai-phase:nth-child(even) .org-training-icon{animation-delay:-2.1s}
+.ai-slide .org-content-icon{overflow:visible}
+.ai-slide .ai-node .org-content-icon{margin:0 auto 6px}
+@media(prefers-reduced-motion:reduce){.org-training-icon,svg.icon,svg.ai-provider-icon,.brand-symbol,.ai-symbol,.ai-node>b,.ob-type,.workspace .ico,.ai-slide .org-lesson-check{animation:none!important}}
 </style></head>
 <body><main class="workspace">
 <header class="head"><div><div class="eyebrow">Organon · Project management</div><h1>Workspace</h1><p class="muted">Your AI maintains the project records. This interface displays the current state and collects your answers.</p></div><div class="row"><button id="theme" class="button" type="button">☾ Dark</button><button id="refresh" class="button primary" type="button">↻ Refresh</button></div></header>
