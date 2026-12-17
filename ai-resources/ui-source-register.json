@@ -1,0 +1,403 @@
+{
+  "title": "Organon shared UI source register",
+  "updated": "2026-12-15 23:43 Berlin",
+  "purpose": "Reusable design and component research for Organon Info, Gallery and other Organon apps; not the live Gallery catalogue or a dependency list.",
+  "rules": [
+    "Keep controlling project designs and exact palettes.",
+    "Prefer individual reusable HTML/CSS/JS components over adopting an entire framework.",
+    "Verify actual source version, license and per-asset notices before reuse; unverified licenses are reference-only.",
+    "Reuse or extend existing Gallery modules before making duplicates.",
+    "Gallery packages require working preview, theme compatibility, source attribution and desktop/mobile verification before ready status. No publishing or deployment from this register."
+  ],
+  "sources": [
+    {
+      "id": "8bitcn",
+      "name": "8bitcn/ui",
+      "category": "retro",
+      "website": "https://www.8bitcn.com/docs/blocks",
+      "source": "https://github.com/TheOrcDev/8bitcn-ui",
+      "license": "MIT (font OFL separately)",
+      "technology": "React / shadcn / Tailwind",
+      "components": "Pixel dashboard, cards, buttons, dialogs, tables and controls",
+      "assessment": "Adapt component styling to native HTML/CSS; approved reference",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "picard-pihole",
+      "name": "Pi-hole Star Trek Picard",
+      "category": "lcars",
+      "website": "https://github.com/MichalSvatos/pi-hole-star-trek-picard",
+      "source": "https://github.com/MichalSvatos/pi-hole-star-trek-picard",
+      "license": "MIT",
+      "technology": "CSS",
+      "components": "Modern Picard rails, menus, panels, palette and Antonio typography",
+      "assessment": "Controlling LCARS reference; preserve exact approved defaults",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "nes-css",
+      "name": "NES.css",
+      "category": "retro",
+      "website": "https://nostalgic-css.github.io/NES.css/",
+      "source": "https://github.com/nostalgic-css/NES.css",
+      "license": "MIT",
+      "technology": "HTML/CSS",
+      "components": "Pixel borders, buttons, dialogs, progress, form controls",
+      "assessment": "High priority; native CSS styling, no framework migration",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "rpgui",
+      "name": "RPGUI",
+      "category": "retro",
+      "website": "https://ronenness.github.io/RPGUI/",
+      "source": "https://github.com/RonenNess/RPGUI",
+      "license": "zlib",
+      "technology": "HTML/CSS/JS",
+      "components": "Inventory grids, framed panels, bars and controls",
+      "assessment": "Selective visual patterns; review bundled assets separately",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "98-css",
+      "name": "98.css",
+      "category": "retro",
+      "website": "https://jdan.github.io/98.css/",
+      "source": "https://github.com/jdan/98.css",
+      "license": "MIT",
+      "technology": "HTML/CSS",
+      "components": "Retro windows, status bars, fieldsets, tabs",
+      "assessment": "Gallery candidate; distinct from Game Boy default",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "arcanum-ui",
+      "name": "Arcanum UI",
+      "category": "retro",
+      "website": "https://github.com/Arcanum2D/arcanum-ui",
+      "source": "https://github.com/Arcanum2D/arcanum-ui",
+      "license": "MIT",
+      "technology": "CSS-first, no dependencies",
+      "components": "Pixel panels, native controls, CSS tokens",
+      "assessment": "Promising lightweight alternative; test fonts and CSS isolation",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "snes-css",
+      "name": "SNES.css",
+      "category": "retro",
+      "website": "https://github.com/devMiguelCarrero/snes.css",
+      "source": "https://github.com/devMiguelCarrero/snes.css",
+      "license": "MIT",
+      "technology": "CSS/Sass",
+      "components": "16-bit panels and controls",
+      "assessment": "Gallery reference; not default 8-bit style",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "pixelarticons",
+      "name": "Pixelarticons",
+      "category": "icons",
+      "website": "https://pixelarticons.com/",
+      "source": "https://github.com/halfmage/pixelarticons",
+      "license": "MIT for free set",
+      "technology": "SVG",
+      "components": "Pixel weather, calendar, transport, settings and general UI icons",
+      "assessment": "High priority; use free repository only, not Pro pack",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "openpixel",
+      "name": "OpenPixel icons",
+      "category": "icons",
+      "website": "https://openpixel.dev/icons",
+      "source": "https://openpixel.dev/icons",
+      "license": "MIT as stated by publisher",
+      "technology": "SVG/PNG",
+      "components": "Pixelated general-purpose icon set",
+      "assessment": "Alternate source; preserve license file and verify individual download",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "lcars-louh",
+      "name": "Responsive LCARS",
+      "category": "lcars",
+      "website": "https://github.com/louh/lcars",
+      "source": "https://github.com/louh/lcars",
+      "license": "Not yet verified",
+      "technology": "HTML/CSS/JS",
+      "components": "Responsive LCARS frame geometry",
+      "assessment": "Reference only until license verified; no palette substitution",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "lcars-css",
+      "name": "LCARS CSS framework",
+      "category": "lcars",
+      "website": "https://github.com/joernweissenborn/lcars",
+      "source": "https://github.com/joernweissenborn/lcars",
+      "license": "Not yet verified",
+      "technology": "HTML/CSS",
+      "components": "Elbow geometry and segmented controls",
+      "assessment": "Reference only until license verified; classic colors not default",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "lcars-core",
+      "name": "LCARS Core",
+      "category": "lcars",
+      "website": "https://github.com/openfantasymap/lcars-core",
+      "source": "https://github.com/openfantasymap/lcars-core",
+      "license": "Not yet verified",
+      "technology": "CSS/Stylus and JS runtime",
+      "components": "Themeable panel primitives and data binding",
+      "assessment": "Investigate selectively; no runtime replacement or palette substitution",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "framework7",
+      "name": "Framework7",
+      "category": "modern",
+      "website": "https://framework7.io/",
+      "source": "https://github.com/framework7io/framework7",
+      "license": "MIT",
+      "technology": "HTML/CSS/vanilla JS core; optional adapters",
+      "components": "iOS lists, sheets, navigation, toggles, dialogs",
+      "assessment": "Modern Neon interaction reference; avoid importing entire framework unless needed",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "fluent-emoji",
+      "name": "Fluent Emoji",
+      "category": "icons",
+      "website": "https://github.com/microsoft/fluentui-emoji",
+      "source": "https://github.com/microsoft/fluentui-emoji",
+      "license": "MIT",
+      "technology": "SVG/PNG assets",
+      "components": "Colorful emoji for weather, events, food and deliveries",
+      "assessment": "High priority Modern Neon; not Apple artwork; verify selected asset notices",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "farvist",
+      "name": "Farvist",
+      "category": "modern",
+      "website": "https://github.com/FloKuersten/farvist",
+      "source": "https://github.com/FloKuersten/farvist",
+      "license": "MIT",
+      "technology": "CSS",
+      "components": "Dark translucent cards, gradients and glass widgets",
+      "assessment": "Optional Gallery/Modern Neon patterns; check contrast and low-end device performance",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "tabler",
+      "name": "Tabler",
+      "category": "dashboard",
+      "website": "https://tabler.io/",
+      "source": "https://github.com/tabler/tabler",
+      "license": "MIT (verify chosen package/assets)",
+      "technology": "Bootstrap 5 HTML/CSS/JS",
+      "components": "Dashboard, charts, status cards, responsive data tables",
+      "assessment": "Useful Gallery patterns; no Bootstrap dependency assumed for Info",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "uiverse",
+      "name": "Uiverse / Galaxy",
+      "category": "general",
+      "website": "https://uiverse.io/",
+      "source": "https://github.com/uiverse-io/galaxy",
+      "license": "MIT as stated in repository",
+      "technology": "HTML/CSS or Tailwind",
+      "components": "Buttons, loaders, switches, inputs and small animated components",
+      "assessment": "High priority component discovery; record individual author/source/license",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "hyperui",
+      "name": "HyperUI",
+      "category": "general",
+      "website": "https://www.hyperui.dev/",
+      "source": "https://github.com/markmead/hyperui",
+      "license": "MIT",
+      "technology": "Tailwind HTML",
+      "components": "Copyable cards, tables, forms and navigation",
+      "assessment": "Reference and targeted adaptation; no Tailwind migration assumed",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "webawesome",
+      "name": "Web Awesome",
+      "category": "general",
+      "website": "https://webawesome.com/",
+      "source": "https://github.com/shoelace-style/webawesome",
+      "license": "MIT free core; Pro separate",
+      "technology": "Web components",
+      "components": "Accessible dialogs, tabs, select, buttons and tooltips",
+      "assessment": "Consider for reusable controls; do not assume Pro components free",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "open-props",
+      "name": "Open Props",
+      "category": "general",
+      "website": "https://open-props.style/",
+      "source": "https://github.com/argyleink/open-props",
+      "license": "MIT",
+      "technology": "CSS custom properties",
+      "components": "Reusable spacing, animation, shadow and other design tokens",
+      "assessment": "Selective use; preserve Organon Gallery palette roles",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "chartjs",
+      "name": "Chart.js",
+      "category": "dashboard",
+      "website": "https://www.chartjs.org/",
+      "source": "https://github.com/chartjs/Chart.js",
+      "license": "MIT",
+      "technology": "JavaScript/canvas",
+      "components": "Line, bar and ring charts",
+      "assessment": "Candidate for themeable chart module; accessible text/table alternative",
+      "status": "documentation-reviewed; no implementation test"
+    },
+    {
+      "id": "gridstack",
+      "name": "GridStack.js",
+      "category": "dashboard",
+      "website": "https://gridstackjs.com/",
+      "source": "https://github.com/gridstack/gridstack.js",
+      "license": "MIT",
+      "technology": "JavaScript/CSS",
+      "components": "Responsive moveable/resizable card grids",
+      "assessment": "Existing Info candidate; validate keyboard/touch, save/load and breakpoint layouts",
+      "status": "documentation-reviewed; no implementation test"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "pixel-ui-kit",
+      "name": "Pixel UI Kit",
+      "category": "elements",
+      "sources": [
+        "8bitcn",
+        "nes-css",
+        "arcanum-ui",
+        "pixelarticons"
+      ],
+      "scope": "Pixel card/frame, button, toggle, slider, segmented meter, modal, tabs; theme tokens and icon variants.",
+      "check_existing": [
+        "tabs-accordion",
+        "settings-designer"
+      ],
+      "priority": 1,
+      "status": "candidate; inspect existing Gallery modules before adding or extending"
+    },
+    {
+      "id": "picard-interface-kit",
+      "name": "Picard Interface Kit",
+      "category": "elements",
+      "sources": [
+        "picard-pihole",
+        "lcars-louh",
+        "lcars-css"
+      ],
+      "scope": "Reusable elbow rails, segmented header, status panel, technical readout and dialog. Exact approved Picard palette and Antonio font.",
+      "check_existing": [
+        "navigation-panel",
+        "settings-designer"
+      ],
+      "priority": 1,
+      "status": "candidate; inspect existing Gallery modules before adding or extending"
+    },
+    {
+      "id": "modern-widget-kit",
+      "name": "Modern Widget Kit",
+      "category": "elements",
+      "sources": [
+        "framework7",
+        "fluent-emoji",
+        "farvist"
+      ],
+      "scope": "Dark rounded metric widgets, gradient cards, colourful emoji, compact mobile controls.",
+      "check_existing": [
+        "overview",
+        "bottom-sheet-drawer"
+      ],
+      "priority": 1,
+      "status": "candidate; inspect existing Gallery modules before adding or extending"
+    },
+    {
+      "id": "customisable-card-dashboard",
+      "name": "Customisable Card Dashboard",
+      "category": "dashboard",
+      "sources": [
+        "gridstack",
+        "tabler"
+      ],
+      "scope": "Add/remove/move/resize cards, edit mode, localStorage and JSON import/export; reusable mock-data preview.",
+      "check_existing": [
+        "overview",
+        "resizable-split-workspace",
+        "month-dashboard"
+      ],
+      "priority": 1,
+      "status": "candidate; inspect existing Gallery modules before adding or extending"
+    },
+    {
+      "id": "theme-palette-picker",
+      "name": "Theme and Palette Picker",
+      "category": "elements",
+      "sources": [
+        "open-props",
+        "8bitcn"
+      ],
+      "scope": "Independent theme and palette choices, Gallery presets, individual colour overrides, reset, persistence.",
+      "check_existing": [
+        "settings-designer",
+        "palettes.js"
+      ],
+      "priority": 1,
+      "status": "candidate; inspect existing Gallery modules before adding or extending"
+    },
+    {
+      "id": "data-display-kit",
+      "name": "Data Display Kit",
+      "category": "elements",
+      "sources": [
+        "chartjs",
+        "tabler",
+        "pixelarticons"
+      ],
+      "scope": "Metric tiles, sparkline, segmented bars, countdowns, data tables, status and last-updated indicators.",
+      "check_existing": [
+        "overview",
+        "usage-analytics",
+        "social-reports",
+        "calendar-records"
+      ],
+      "priority": 2,
+      "status": "candidate; inspect existing Gallery modules before adding or extending"
+    },
+    {
+      "id": "information-card-kit",
+      "name": "Information Card Kit",
+      "category": "dashboard",
+      "sources": [
+        "gridstack",
+        "pixelarticons",
+        "fluent-emoji"
+      ],
+      "scope": "Weather, transport, clock, calendar and currency sample widgets with compact/expanded size variants; no live API dependency in reusable previews.",
+      "check_existing": [
+        "overview",
+        "month-dashboard",
+        "calendar-records",
+        "location-panel"
+      ],
+      "priority": 2,
+      "status": "candidate; inspect existing Gallery modules before adding or extending"
+    }
+  ]
+}
